@@ -5,6 +5,11 @@
 
 ## 1. 新人 clone 方法
 
+> **克隆后必做(Windows 真值复验场景)**:`git config core.autocrlf false` 与 `git config core.longpaths true`。
+> 本仓所有受保护文件字节与本地真值一致;Windows 全局 autocrlf=true 会把 LF 文件转出 CRLF,导致哈希复验误判。
+> 个别文件(如 `30_simulation/e15_ancf_certification/results/gate_summary.json`)依赖其自带 `.gitattributes` 的 `eol=crlf` 合同,完整克隆(含 .gitattributes)会自动还原正确字节。
+
+
 ```bash
 # 1) 安装 Git 与 Git LFS(https://git-lfs.com)
 git lfs install
