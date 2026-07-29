@@ -1,0 +1,12 @@
+Part Name,Description,Quantity,Note,Supplier_0,SKU_0,Supplier_1,SKU_1
+M2x6 ISO 14581,countersunk screw,32,,,,,
+M2x6 ISO 14579,socket head screw,24,,,,,
+M2x10 ISO 14579,socket head screw,2,"optional, for deployment switch",,,,
+M2x4 ISO 14579,socket head screw,60,"optional, for side panels",,,,
+Deployment Switch,,2,optional,Wuerth,5099201204,,
+Spring Plungers,,2,optional,RS Components,6160120,,
+frame A,,2,,,,,
+frame B,,2,,,,,
+frame C,,1,,,,,
+frame D,,1,,,,,
+side panel solid,,10,optional,,,,

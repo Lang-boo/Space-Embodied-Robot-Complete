@@ -1,0 +1,3 @@
+Artur Scholz <artur.scholz@librecube.org>
+Mohammadmehdi(Shervin) Peiro <shervin.peiro@iaas.uni-stuttgart.de>
+Jan Kolmas <jan.kolmas@gmail.com>

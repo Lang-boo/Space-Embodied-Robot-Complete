@@ -1,0 +1,63 @@
+schema_version: third-party-provenance-v1
+package_id: rebot_b601_hardware_notice
+recorded_on: "2026-07-23"
+status: LICENSE_AND_PROVENANCE_PORTABLE_SOURCE_ASSET_EXTERNAL
+
+upstream:
+  project: reBot-DevArm
+  organization: Seeed-Projects
+  repository_url: https://github.com/Seeed-Projects/reBot-DevArm.git
+  pinned_commit: 71a1a6e662c3935c83d46e11c8d610d1e92b0486
+  local_checkout_observed: F:/Robotic arm/High_performance_robotics_arm/vendor/reBot-DevArm
+  checkout_status_when_recorded: CLEAN
+
+license:
+  spdx_id: CERN-OHL-W-2.0
+  upstream_path: LICENSE
+  upstream_raw_sha256: 54cf85b09c46e5ba8229aec1ca631a1e4c522e1459f73c10114cf82ce40481f9
+  upstream_line_endings: CRLF
+  portable_path: 80_third_party/notices/rebot_b601/CERN-OHL-W-2.0.txt
+  portable_normalized_lf_sha256: e258a9c6833bfd17fb90252df8c33e29d13fabc2768508248927824c17878db7
+  text_equivalence_check: PASS_NORMALIZED_TEXT_EQUAL
+
+source_assets:
+  - asset_id: upstream_b601_step_candidate
+    upstream_relative_path: hardware/reBot_B601_DM/reBot_B601_DM_v1.1_20260425.step
+    observed_external_path: F:/Robotic arm/High_performance_robotics_arm/vendor/reBot-DevArm/hardware/reBot_B601_DM/reBot_B601_DM_v1.1_20260425.step
+    raw_sha256: 87a0537d1afd50c04fc441fde11dd4f2ebbb368fe27f6c10fda8567be696d968
+    bytes: 35114019
+    copied_into_project: false
+    modified_by_project: false
+    consumed_by_G0_host: false
+  - asset_id: accepted_project_b601_urdf
+    project_path: 20_engineering/cad/spacecraft_layout/arm_b601_v1/arm_b601_v1.urdf
+    raw_sha256: 1bc2b7483cd8025d08ba6eadfd9e1f3b0477121714e7cf4ddc1794d9e471c164
+    role: existing_candidate_kinematics_and_mass_source
+    generated_or_modified_in_this_stage: false
+
+modification_notice:
+  upstream_STEP_modified: false
+  upstream_STEP_distributed_in_project: false
+  license_text_modified: false
+  project_notice_created: true
+  project_provenance_record_created: true
+
+blocker_disposition:
+  DB-BLK-003:
+    G0_host_scope: DEPENDENCY_EXCLUDED_VENDOR_STEP_NOT_CONSUMED
+    future_A3_if_STEP_imported: REQUIRE_ASSET_IMPORT_MANIFEST_AND_LICENSE_REVIEW
+  DB-BLK-014:
+    license_text: PORTABLE
+    notice: PORTABLE
+    upstream_commit_and_hashes: PORTABLE
+    source_STEP_itself: EXTERNAL_NOT_PACKAGED
+    geometry_only_request_scope: CLOSED_FOR_LICENSE_PROVENANCE
+    distribution_scope: REQUIRES_FUTURE_REVIEW_IF_STEP_IS_COPIED_OR_MODIFIED
+
+claim_boundary:
+  allowed:
+    - B601_license_notice_and_source_provenance_are_portable
+  forbidden:
+    - vendor_STEP_is_packaged
+    - vendor_STEP_has_been_imported
+    - project_has_completed_a_CERN_OHL_distribution_review

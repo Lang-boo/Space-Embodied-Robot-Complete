@@ -1,0 +1,54 @@
+(kicad_sch (version 20230121) (generator eeschema)
+
+  (uuid 115bd2cd-7c08-4b54-867b-a326ee0699c1)
+
+  (paper "USLedger")
+
+  (title_block
+    (title "OreSat Solar Module (for Frame 2.0)")
+    (date "2023-12-20")
+    (rev "6.0")
+  )
+
+  (lib_symbols
+  )
+
+
+  (sheet (at 25.4 25.4) (size 12.7 3.81) (fields_autoplaced)
+    (stroke (width 0) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid 5c4415f1-d90e-44ce-bb2c-b4c8edead48f)
+    (property "Sheetname" "1u_panel-power" (at 25.4 24.3234 0)
+      (effects (font (size 2 2) bold) (justify left bottom))
+    )
+    (property "Sheetfile" "1u_panel-power.kicad_sch" (at 25.4 29.7946 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "1u_panel"
+        (path "/115bd2cd-7c08-4b54-867b-a326ee0699c1" (page "1"))
+      )
+    )
+  )
+
+  (sheet (at 25.4 40.64) (size 12.7 3.81) (fields_autoplaced)
+    (stroke (width 0) (type solid))
+    (fill (color 0 0 0 0.0000))
+    (uuid bfa81e66-0bc2-4d21-a09c-e64719ae80bc)
+    (property "Sheetname" "1u_panel-microcontroller" (at 25.4 39.5634 0)
+      (effects (font (size 2 2) bold) (justify left bottom))
+    )
+    (property "Sheetfile" "1u_panel-microcontroller.kicad_sch" (at 25.4 45.0346 0)
+      (effects (font (size 1.27 1.27)) (justify left top))
+    )
+    (instances
+      (project "1u_panel"
+        (path "/115bd2cd-7c08-4b54-867b-a326ee0699c1" (page "2"))
+      )
+    )
+  )
+
+  (sheet_instances
+    (path "/" (page "1"))
+  )
+)
