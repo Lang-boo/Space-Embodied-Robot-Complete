@@ -1,0 +1,65 @@
+# Preserve the byte-level VIZ-Gate 0 evidence contract across fresh worktrees.
+# The frozen snapshot intentionally contains a mix of LF and CRLF text files;
+# these per-file rules reproduce the SHA-256 values recorded at acceptance.
+
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/* text eol=lf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/*.png binary
+
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_ancf_attempts.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_ancf_crosschecks.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_ancf_legacy_attempts.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_ancf_legacy_retry_forensics.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_geometry_roll_details.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_results_72cases.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_top3_bdf_attempts.csv text eol=crlf
+40_evidence/artifacts/visualization/e15_gate_evidence_snapshot_20260714/results__sim_09_grasp_evaluator__e15_top3_bdf_crosschecks.csv text eol=crlf
+
+40_evidence/artifacts/visualization/viz_gate0_acceptance_report.md text eol=lf
+40_evidence/artifacts/visualization/VIZ_GATE0_FREEZE_20260714.md text eol=lf
+40_evidence/artifacts/visualization/viz_gate0_python_environment_20260714.txt text eol=lf
+70_tools/project_visualization/src/build_visual_dashboard.py text eol=lf
+70_tools/project_visualization/tests/run_all.py text eol=lf
+
+20_engineering/cad/spacecraft_layout/arm_b601_v1/meshes_b601_gripper/*.STL binary
+
+# ===================== Git LFS(迁移新增, 2026-07-30) =====================
+# CAD (SolidWorks / STEP / mesh)
+*.sldasm filter=lfs diff=lfs merge=lfs -text
+*.SLDASM filter=lfs diff=lfs merge=lfs -text
+*.sldprt filter=lfs diff=lfs merge=lfs -text
+*.SLDPRT filter=lfs diff=lfs merge=lfs -text
+*.slddrw filter=lfs diff=lfs merge=lfs -text
+*.SLDDRW filter=lfs diff=lfs merge=lfs -text
+*.step    filter=lfs diff=lfs merge=lfs -text
+*.STEP    filter=lfs diff=lfs merge=lfs -text
+*.stp     filter=lfs diff=lfs merge=lfs -text
+*.STP     filter=lfs diff=lfs merge=lfs -text
+*.stl     filter=lfs diff=lfs merge=lfs -text
+*.STL     filter=lfs diff=lfs merge=lfs -text
+*.glb     filter=lfs diff=lfs merge=lfs -text
+*.obj     filter=lfs diff=lfs merge=lfs -text
+*.x_t     filter=lfs diff=lfs merge=lfs -text
+*.x_b     filter=lfs diff=lfs merge=lfs -text
+*.igs     filter=lfs diff=lfs merge=lfs -text
+*.iges    filter=lfs diff=lfs merge=lfs -text
+# 场景/仿真二进制
+*.usd     filter=lfs diff=lfs merge=lfs -text
+*.usdz    filter=lfs diff=lfs merge=lfs -text
+*.h5      filter=lfs diff=lfs merge=lfs -text
+*.hdf5    filter=lfs diff=lfs merge=lfs -text
+*.npz     filter=lfs diff=lfs merge=lfs -text
+*.mat     filter=lfs diff=lfs merge=lfs -text
+*.mph     filter=lfs diff=lfs merge=lfs -text
+*.bag     filter=lfs diff=lfs merge=lfs -text
+# 媒体与压缩包
+*.mp4     filter=lfs diff=lfs merge=lfs -text
+*.mov     filter=lfs diff=lfs merge=lfs -text
+*.avi     filter=lfs diff=lfs merge=lfs -text
+*.mkv     filter=lfs diff=lfs merge=lfs -text
+*.zip     filter=lfs diff=lfs merge=lfs -text
+*.7z      filter=lfs diff=lfs merge=lfs -text
+*.rar     filter=lfs diff=lfs merge=lfs -text
+# 模型权重
+*.pth     filter=lfs diff=lfs merge=lfs -text
+*.ckpt    filter=lfs diff=lfs merge=lfs -text
+*.onnx    filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,14 @@
+# External spacecraft layout references
+80_third_party/external/spacecraft_layout_refs/*
+!80_third_party/external/spacecraft_layout_refs/librecube_notes/
+!80_third_party/external/spacecraft_layout_refs/librecube_notes/README.md
+
+# Python cache
+__pycache__/
+*.pyc
+
+# LIT-00 local literature and third-party source archives
+50_literature/pdf/
+80_third_party/vendor/
+*.pdf
+data/datasets/
