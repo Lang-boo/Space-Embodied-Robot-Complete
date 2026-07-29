@@ -1,0 +1,1023 @@
+RESEARCH FRAMEWORK PACKAGE
+                                   面向空间碎片清除与在轨建造任务的
+                                   自由漂浮空间具身智能机器人系统研究
+Physics                            基于物理约束世界模型、安全核与智能操作策略的空间服务机器人研究
+Gates
+Intelligence                        中心命题
+                                    智能层提出候选；物理模型预测后果；安全核控制授权；传统控制器执行。
+自由漂浮空间具身智能机器人                       UNKNOWN、过期、越域或缺证据状态不得获得 ALLOW。
+
+完整研究报告大纲
+技术路线∙创新点∙现状盘点
+                                     具身候选        物理世界模型             安全核     ALLOW / MODIFY   控制执行
+                                     Candidate   Physics Tool   SAFE / UNKNOWN               Controller
+
+
+  CURRENT CONTROL VERDICTS
+
+  B51_REVISE_INTERFACE_COLLISION
+
+  WAVE1_REPEAT
+
+
+
+
+V1.0 ∙2026-07-29                   文档定位：研究总体设计与证据盘点；不构成整机验收、飞行资格、实时数字孪生或自主在轨执行证明。
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                            RESEARCH FRAMEWORK V1.0
+
+
+
+
+00     如何阅读这份报告
+先确认权威和声明上限，再阅读研究架构、技术路线与创新点。
+
+
+
+
+     #       阅读模块                                                             解决的问题
+    01       执行结论、研究边界、科学问题                                                   研究到底要回答什么
+    02       10 章完整大纲与 20,000 字预算                                             正文如何写、如何衔接
+    03       系统、双任务与数字线程路线图                                                   各模块如何构成闭环    最高优先级
+                                                                                           机器 Gate JSON 高于摘要、旧报告、文件存在和视觉效果。
+    04       机械、仿真、控制、AI 与 Demo 盘点                                            现在真正做到哪里
+    05       五项创新及可信度分级                                                       哪些能作为贡献，哪些
+                                                                                           状态语义
+                                                                              仍是计划
+                                                                                           UNKNOWN/PLACEHOLDER/HOLD/REPEAT/BLOCKED 必须原样保留。
+    06       验证矩阵、反方质疑、七天工作包                                                  如何把框架变成可证伪
+                                                                              成果
+                                                                                           正文规模
+     A       证据索引和下一启动条件                                                      如何继续写正文而不丢
+                                                                                           完整正文预算 20,000 中文字，摘要约 500 字另计。
+                                                                              失真值
+
+                                                                                           当前里程碑
+                                                                                           OUTLINE_AND_RESEARCH_ARCHITECTURE_READY_FOR_REVIEW
+
+
+
+
+                                      ； ② 是否接受“AI 只提候选、物理与安全核控制执行权”
+    本报告的三个审阅问题： ① 是否接受“碎片清除主线 + 在轨建造扩展”                           ； ③ 是否接受当前机械和仿
+    真 Gate 的保守声明上限。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                             2 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                               RESEARCH FRAMEWORK V1.0
+
+
+
+
+01     执行结论
+把机械 CAD、动力学、安全、Demo 与具身智能统一为一条论文级证据链。
+
+
+
+
+    研究主线                                                                                                 1
+    智能层理解任务并提出候选技能；物理世界模型预测捕获后果、接触响应和资源需求；安全核基于证据状态                                                      主验证任务
+    进行 fail-closed 裁决；控制器只执行获得授权且版本一致的命令。                                                                空间碎片清除：承接现有物理证据脊柱
+
+
+
+
+                                                                                                         1
+ 研究资产                          当前已建立                                          仍待关闭                       扩展任务
+ 空间机器人本体                       accepted URDF、V2.2 工程候选、B5.1R1 G2、H10、T005、原生运动、BOM/包络                    在轨建造：共享平台，独立工具与 Gate
+
+                               部分中性见证
+ 捕获物理                          sim_05–12：动量、可行域、有限接触、策 柔性认证、参数来源、硬件适用性                                   5
+                               略                                                                         研究问题
+ 安全与控制                         SAFE-00 契约；CTRL-02 局部 provisional CTRL-01/Wave1 REPEAT、实时握手、故障            数字本体、捕获可行性、策略、安全、双任务
+
+                               证据                                             注入
+ 具身智能                          双任务架构、技能接口、Agent 规划合同                          VLA、Physics Tool 服务、实时闭环
+                                                                                                         5
+ Demo                          17/17 检查通过的 DT2 离线回放                           相机—识别—真实机械臂执行闭环            创新点
+                                                                                                         每项均给出证据成熟度与下一 Gate
+
+
+
+
+ CLAIM CEILING       当前成果属于“物理约束的离线数值证据、系统架构与局部 DT2 回放”，不构成硬件有效性、飞行认证、实时数字孪生或自主在轨执行证明。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                3 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                             RESEARCH FRAMEWORK V1.0
+
+
+
+
+01     题目、对象与声明边界
+同一平台统一两类任务，但不能用规划状态替代实现状态。
+
+
+
+
+                                                                                               允许写                      禁止升级为
+                                                                                               accepted                 实物称重/物理 BOM/原生运动
+                                                                                               URDF 数字真
+                                                                                               值
+                                                                                               冻结模型内的捕                  柔性、硬件或飞行全域可行
+    中文题目
+                                                                                               获可行域
+    面向空间碎片清除与在轨建造任务的自由漂浮空间具身智能机器人系统研究
+                                                                                               SAFE-00 离线契 生产安全认证或执行授权
+                                                                                               约 PASS
+    副标题
+    基于物理约束世界模型、安全核与智能操作策略的空间服务机器人研究
+                                                                                               双任务架构已形                  双任务系统已经实现
+                                                                                               成
+                                                                                               Agent/Physics            VLA、工具服务已部署
+    英文题目
+                                                                                               Tool 合同
+    Physics-Constrained Embodied Intelligence for Free-Flying Space Robots: A Unified Frame-
+   work for Orbital Debris Removal and On-Orbit Assembly                                       DT2 离线证据回 实时硬件抓取 Demo
+                                                                                               放
+
+    一句话定位
+    以 12U+B601 为载体，以碎片清除为主验证任务、在轨建造为扩展任务，研究“候选—预测—安全授
+                                                                                                控制性机械裁决
+    权—控制执行”的证据门控闭环。
+                                                                                                B51_REVISE_INTERFACE_COLLISION
+
+
+
+
+                                                                                                控制性集成裁决
+                                                                                                WAVE1_REPEAT
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                              4 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                             RESEARCH FRAMEWORK V1.0
+
+
+
+
+02     科学问题从哪里产生
+空间操作的核心不是“抓到”，而是候选动作能否在耦合物理与资源约束下安全执行。
+
+
+
+
+    非合作目标
+    质量/惯量未知、翻滚、接触时间短、抓取点敏感；几何接触后仍可能产生不可接受
+    的组合体角速度与动量。
+
+                                                                              总体科学问题
+    自由漂浮耦合
+    机械臂运动会反作用于基座；接触冲量、柔性振铃与姿控资源共同决定任务边界。                                       在目标动力学、接触过程、柔性响应、执行器资源和感知结果均存在不确定性的
+                                                                               条件下，如何让自由漂浮空间机器人只执行物理可行、资源允许且安全证据充分
+    端到端风险                                                                      的操作策略，并使该能力从非合作目标清除迁移到合作模块在轨建造？
+    若 VLA/策略网络直接输出执行命令，模型越域、状态过期或未建模物理可能被隐藏
+    在“高置信度”之后。
+                                                                                 空间任务需求
+                                                                               非合作清除 / 合作装配
+    双任务机会
+    碎片清除与在轨建造共享平台、状态、技能接口和安全机制；目标、接触、工具和成
+                                                                                任务理解与候选技能
+    功 Gate 又必须分化。
+
+
+
+                                                                               物理后果与资源可行性
+
+
+
+
+                                                                                 证据充分才授权
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                              5 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                RESEARCH FRAMEWORK V1.0
+
+
+
+
+02     五个研究问题
+每个问题都对应章节、证据输入和可证伪 Gate。
+
+
+
+
+     RQ        问题                                     要回答的核心                                           可证伪检验
+   RQ1         数字本体一致性                                URDF、CAD、仿真如何同源但不混权威？                            字段映射、版本锁、误差预算；
+                                                                                                       H10/T005
+   RQ2         捕获可行性                                  给定质量惯量、转速、抓点和接触时间，如何判定安全状态？                      参数扩域、接触/柔性复核、资
+                                                                                                       源 Gate
+   RQ3         策略选择                                   何时直接捕获、匹配、整形、推力辅助或中止？                            多策略对照；binding gate
+                                                                                                       是否预测最优策略
+   RQ4         智能安全边界                                 如何防止 AI 绕过物理和安全核直接执行？                            bypass、过期、越域、冲突与
+                                                                                                       故障注入
+   RQ5         双任务统一                                  哪些能力共享，哪些模型/工具/Gate 必须任务特定？                      装配最小闭环与跨任务迁移
+                                                                                                       对照
+
+
+
+    回答顺序                                                                        论文边界
+                 ；RQ2–RQ3 建立主任务方法；RQ4 控制执行权；RQ5 检验
+    RQ1 先锁定“用什么模型”                                                              任何研究问题都不能仅靠“架构图”回答；每个回答必须带模型适用域、负结果和下一
+    平台化价值。                                                                      验证 Gate。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                 6 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                      RESEARCH FRAMEWORK V1.0
+
+
+
+
+02     中心论点与论证蓝图
+不是让 AI 替代物理，而是让物理证据决定 AI 候选能否取得执行权。
+
+
+
+
+    中心论点
+    对高风险空间操作而言，具身智能的核心价值不是替代动力学与控制，而是把任务理解、候选生成和策略切换嵌入一条不可旁路的物理证据链。共享平台、世界模
+    型接口和安全契约可以统一碎片清除与在轨建造；接触工具、任务状态机和验收 Gate 必须保持任务特定。
+
+
+
+
+ 分论点                                当前支持                                      反方问题             下一证据
+ “抓到”不等于稳定                          sim_05–08 的基座、残余转速、接触和动量约束                模型是否过于理想？        认证接触/柔性 + 参数域
+ 最优策略随 Gate 改                       sim_12：A→S1、C→S3a、B/D→ABORT               是否只是 16 个案例偶然？   域随机化 + 外部验证集
+ 变
+ UNKNOWN 不能授                        SAFE-00：UNKNOWN→ALLOW=0，bypass=0          离线合同是否等于实时安全？    实时握手 + 故障注入
+ 权
+ 双任务可共享骨架                           架构/技能/状态映射已完成                             是否只是概念拼接？        装配最小闭环与迁移对照
+ 多表示必须分权威                           URDF/CAD/仿真权威已定义                          工程闭环是否完成？        H10、T005、G2/G3
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                       7 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                               RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     完整报告结构与字数预算
+正文目标 20,000 中文字；摘要约 500 字另计。
+
+
+
+
+      章          标题                                            字数             章节任务
+       1         绪论                                           1,700           建立问题、缺口、RQ 与贡献
+       2         总体架构                                         2,200           双任务、六层系统、权威与信息流
+       3         机器人平台                                        1,700           12U、B601、末端工具与当前边界
+       4         机械数字线程                                       2,000           L0/L1/L2 分层、映射、误差与 Gate
+       5         空间碎片清除                                       2,800           捕获动力学、可行域、策略和现有证据
+       6         在轨建造扩展                                       1,600           装配状态机、共享能力和任务特定 Gate
+       7         具身智能系统                                       2,400           感知、世界模型、技能与候选生成
+       8         物理安全核                                        2,400           状态、授权、UNKNOWN、控制握手
+       9         实验与 Demo                                     2,200           V1–V4 证据阶梯、对照与指标
+      10         结论与展望                                        1,000           回答 RQ、局限、下一 Gate
+
+
+                 合计                                          20,000           100%
+
+
+
+    写作原则
+    先写第 1–2 章冻结问题与系统边界，再写第 5 章证据主线；第 7 章 AI 与第 6 章装配不得越过当前实现状态。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                8 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                      RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 1–2 章详细大纲
+从“为什么需要物理约束”过渡到“系统如何组织控制权”。
+
+
+
+
+    第 1 章绪论∙1,700 字                                                           第 2 章总体架构∙2,200 字
+    目的：把 CAD 项目提升为高风险空间操作中的物理约束具身智能问题。                                        目的：给出共享平台、双任务状态机、六层功能和非旁路执行链。
+    小节：碎片风险；在轨服务/建造；自由漂浮耦合；传统规划与端到端策略不足；RQ；贡                                  小节：系统边界；一平台/两工具/两状态机；六层架构；候选合同；状态/决策语义；版
+    献。                                                                        本与适用域；运行模式。
+    核心图表：任务需求—物理风险链；双任务共性/差异；RQ 映射。                                           核心图表：系统架构；共享/特定能力矩阵；各层 I/O 与失败语义。
+    证据：E01、E03、E30–E40。                                                       证据：E03–E06、E37。
+
+
+
+
+    章节摘要                                                                      章节摘要
+    候选动作会同时改变基座姿态、组合体动量、接触冲击和执行器资源；因此智能规划不能成为唯一执行权威。                          安全核先输出 SAFE/UNSAFE/UNKNOWN 状态，再给出 ALLOW/MODIFY/WAIT/BACKOFF/ABORT 决策；控制器只接
+
+                                                                              收被授权命令。
+
+
+
+
+    过渡
+    第 1 章提出“为什么要物理约束”；第 2 章给出整体骨架；第 3 章开始说明这套骨架依托的真实平台和未闭合边界。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                            9 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 3–4 章详细大纲
+先描述物理平台，再建立不同数字表示之间的权威纪律。
+
+
+
+
+    第 3 章自由漂浮机器人平台∙1,700 字                                                            第 4 章机械数字线程∙2,000 字
+    小节：12U 功能构成；B601 拓扑与惯性；捕获/装配工具；感知、姿控、推进和计算接                                       小节：L0 URDF；L1 CAD；L2 仿真；质量/惯量/轴/零位/限制映射；误差预算；H10；
+    口；V2.2 双轨；机械/BOM/包络边界。                                                            T005；自动检查与证据包。
+    核心事实：10 links、9 joints、6R+1F+2P；数字模型质量 4.6955559493429862 kg。                     关键原则：一个表示的“完整外观”不能自动取得另一表示的权威。
+    图表：平台接口；数字/工程/物理量分层；B5.1 Gate 表。                                                  图表：L0→L1→L2；字段权威表；H10/T005 关闭条件。
+    证据：E10–E20。                                                                       证据：E10–E16、E02。
+
+
+
+ 表示层                           主要权威                                           可回答                        不能回答
+ L0                            accepted URDF                                  数字运动学/逐连杆惯性                物理称重、原生 Mate
+ L1                            工程 CAD                                         几何、装配、包络候选                 未经 Gate 的动力学/飞行资格
+ L2                            仿真模型                                           碰撞、视觉、控制表达                 自动覆盖 L0/L1 真值
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                10 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                    RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 5 章详细大纲∙主论文证据链
+空间碎片清除：从捕获前可行性到捕获后稳定与策略选择。
+
+
+
+
+                                                                              2,800
+                                                                              目标字数
+                                                                              全报告权重最高的任务章节
+
+
+1. 任务状态机：发现、接近、估计、选点、捕获、稳定、消旋；
+2. 自由漂浮多体动力学与动量交换；                                                            核心图
+3. 目标质量惯量、转速、抓点和接触时间不确定性；                                                     状态机；参数—响应—Gate 因果图；策略选择树；可行域图。
+
+4. 接触模型、有限带宽与柔性响应；
+5. 捕获后转速、姿态、轮系动量和推进资源 Gate；                                                   核心表
+6. 策略集：S1 直接捕获、S2 速度匹配、S3/S3a 动量整形、推力器辅助、ABORT；                               数值锚点；模型适用域；策略/场景矩阵；UNKNOWN 条件。
+
+7. binding gate 驱动的策略选择；
+8. sim_05–12、SAFE、CTRL 与 Wave1 证据综合；                                          禁止
+9. 适用域、参数敏感性和待补实验。                                                            把单次仿真、刚体 Gate 或视觉抓取当作完整碎片清除证明。
+
+
+
+
+    核心结论候选： “抓取成功”不能由末端几何接触单独定义；最优策略取决于当前绑定 Gate，当
+    所有可执行策略均不满足约束时，ABORT 是正确的研究结果。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                    11 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                  RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 6–7 章详细大纲
+装配是扩展任务；具身智能是候选生成与状态表征，不是直接控制器。
+
+
+
+
+                                                                              第 7 章具身智能系统∙2,400 字
+                                                                              小节：RGB/RGB-D/IMU/力觉；对象—机器人—环境状态；刚体/接触/柔性/不确定性
+    第 6 章在轨建造扩展∙1,600 字                                                       世界模型；技能库；VLA/LLM/扩散策略候选接口；前置/后置条件；数据闭环；当前缺
+    小节：模块化任务分类；识别—抓取—搬运—对准—插入—锁紧—确认；接口与容差；                                    口。
+    柔顺接触；共享能力；任务特定工具/Gate；最小可信验证。                                             技 能：APPROACH、CAPTURE、STABILIZE、DETUMBLE、TRANSPORT、INSERT、
+    当前状态：ASM00_AG0_BLOCKED_BY_INTERFACE。                                      LOCK_AND_VERIFY、ABORT。
+    论证目标：证明“共享骨架 + 任务特定安全 Gate”比完全复用或完全重建更合理。                                 当前状态：PLANNED_NOT_IMPLEMENTED。
+
+
+
+    声明上限                                                                      声明上限
+    已形成双任务架构与工程映射；不得写成自主在轨建造已经启动或完成。                                          Physics Tool 仍是存在语义冲突的草案，无单一正式 SSOT 或运行服务。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                  12 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                 RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 8 章详细大纲∙物理安全核
+整篇报告最具辨识度的方法章节：把物理、资源与证据有效性变成控制权。
+
+
+
+
+ 小节                            核心内容
+ 威胁模型                          模型越域、状态过期、参数未知、候选冲突、绕过攻击                       47/47
+ 输入证据                          状态、时间戳、模型/配置版本、适用域、置信度、来源                      SAFE-00 测试
+                                                                              冻结合同内全部通过
+ 物理 Gate                       可达/碰撞、接触、捕获后转速、动量/推进、柔性/振铃、控制稳定性
+ 状态                            ‘SAFE / UNSAFE / UNKNOWN‘
+ 决策                            ‘ALLOW / MODIFY / WAIT / BACKOFF / ABORT‘
+                                                                              0
+                                                                              UNKNOWN→ALLOW
+ 执行接口                          授权令牌、控制器握手、状态漂移后的重裁决                           bypass success 同样为 0
+
+ 验证                            SAFE-00、CTRL-02、Wave1、故障注入与实时实现
+                                                                              关键限制
+                                                                              模块仍为 PENDING_REVIEW，next_stage_authorized=false；生
+                                                                              产密钥与实时系统未资格化。
+
+
+
+
+    关键写法：              SAFE-00 证明的是“冻结合同下 fail-closed 行为”，不是“所有空间工况都安全”，也不是“已经取得执行或飞行授权”。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                  13 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                        RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     第 9–10 章详细大纲
+用证据阶梯检验中心论点，再逐条回答研究问题和局限。
+
+
+
+
+    第 9 章实验与 Demo ∙2,200 字
+    Demo V1：固定机械臂 + 标志物/视觉 + IK + 抓取；
+    Demo V2：随机姿态 + 感知不确定性 + 抓点选择；
+    Demo V3：虚拟自由漂浮动力学 + 捕获风险预测；
+    Demo V4：候选—Physics Tool—安全核—机器人闭环。                                                     第 10 章结论与展望∙1,000 字
+    对照：无物理 Gate、无不确定性、单一策略、可旁路安全核。                                                         逐条回答 RQ1–RQ5；区分方法贡献、工程贡献和未解决问题；保留
+    指标：成功率、捕获后角速度、基座扰动、资源、接触/振铃、UNKNOWN 正确保持率、误授权率、任务时                                     B5.1、BOM、柔性/接触、VLA、装配、HIL 的真实限制；给出从当
+    间。                                                                                     前状态到硬件闭环的 Gate 路线。
+
+
+
+    当前真实起点                                                                                 最终检查
+    只有 DT2 离线证据回放被确认：17/17 检查通过，但 command_emitted=false、real_time_synchronization=false。                    “提出/设计/离线验证/局部
+                                                                                           结论中的每个动词必须匹配证据成熟度：
+                                                                                           验证/实现/认证”不能互换。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                        14 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                     RESEARCH FRAMEWORK V1.0
+
+
+
+
+03     章节转场与证据闭环
+目录不是堆模块；每章都为下一章交付可复核输入。
+
+
+
+
+                                                第1章                           第2章   第3章       第4章           第5章        第6章
+                                             问 题 与 RQ                    系统边界       物理平台     数字线程           碎片主线       装配扩展
+
+
+
+
+                                                                                    第 10 章     第9章          第8章        第7章
+                                                                                    回答与局限    验 证 与 Demo     安全授权       智能候选
+
+
+
+
+ 转场                                 上游交付                                                             下游使用
+ 1→2                                科学问题、范围与失败风险                                                     系统必须具备的层、权威与接口
+ 3→4                                本体、参数和未闭合物理量                                                     多表示的来源、映射与 Gate
+ 4→5                                可用模型及其适用域                                                        捕获物理和策略计算的输入
+ 5/6→7                              两类任务的技能与状态需求                                                     候选生成、状态表示与世界模型
+ 7→8                                候选及其证据元数据                                                        安全状态与授权决策
+ 8→9→10                             可执行判据和失败语义                                                       对照实验、RQ 回答与局限
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                     15 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                                           RESEARCH FRAMEWORK V1.0
+
+
+
+
+04     技术路线图 I ∙非旁路系统架构
+具身智能没有直达执行器的通路；安全核是控制权的唯一入口。
+
+
+
+
+                                                                      Embodied Candidate Layer
+                                                                                                                        Physics & Authorization
+
+
+                                                        感知与状态估计                          候选技能生成
+                   任务目标与约束                                                                               物理世界模型                            非旁路安全核                  WAIT / BACKOFF / ABORT
+                                                             Object /                    VLA / Agent
+                      碎片 / 装配                                                                          刚体 / 接触 / 柔性                         状态 + 决策                补证据或安全撤离
+                                                          Robot / Env                       / Policy
+
+                                                                                                                                                  ALLOW / MODIFY
+
+
+
+
+                                                                                          目标与环境           12U证+据 B601
+                                                                                                                 包                           传统控制器
+                                                                                           状态反馈        Log / Gate / Provenance
+                                                                                                         可换末端工具                          MPC / 阻抗 / OSC
+
+
+
+
+    共享核心                                                                                                  不可旁路规则
+    状态 schema、候选技能合同、Physics Tool 接口、安全状态/决策、授权令牌、证据回                                                     候选无版本/时间戳/适用域，物理结果 UNKNOWN，或状态漂移时：不得 ALLOW，必
+    写。                                                                                                    须重估计或中止。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                                                 16 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                                    RESEARCH FRAMEWORK V1.0
+
+
+
+
+04     技术路线图 II ∙一个平台、双任务
+共享的是骨架；工具、接触模型、状态机和任务 Gate 必须独立。
+
+
+
+
+                                                                                    共享平台
+                                                                                 12U + B601 + 感
+                                                                                 知 / 计算 / 姿控
+
+
+
+                                                                                    共享核心
+                                                                              状 态 表 征∙ 技 能 协 议∙ 世 界
+                                                                              模 型 接 口∙ 安 全 核∙ 证 据
+
+
+
+
+                                       任务 A ∙空间碎片清除                                                                                    任务 B ∙在轨建造
+                                           翻滚非合作目标                                                                                     合作模块与接口
+
+
+
+                                            捕获工具 / 捕获接触                                                                                 装配工具 / 精密插接
+                                              稳 定 与 消 旋 Gate                                                                           对 准、 锁 紧 与 确 认 Gate
+
+
+
+
+ 维度                               碎片清除∙主线                                                             在轨建造∙扩展
+ 目标                               未知/非合作/翻滚                                                           合作模块/已知接口
+ 感知重点                             姿态、角速度、惯量/置信度                                                       接口位姿、容差、结构状态
+ 接触重点                             捕获冲击、滑移、组合体稳定                                                       对准、柔顺插接、锁紧
+ 成功 Gate                          捕获后状态与资源可控                                                          插入/锁紧/结构确认
+ 当前状态                             冻结条件下有限证据已形成                                                        ASM00_AG0_BLOCKED_BY_INTERFACE
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                                    17 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                          RESEARCH FRAMEWORK V1.0
+
+
+
+
+04     技术路线图 III ∙权威分层数字本体
+L0、L1、L2 服务不同问题；任何反向覆盖都必须显式授权。
+
+
+
+
+                                         L0 ∙Accepted URDF                    受控映射        L1 ∙ 工 程 CAD             受控导出         L2 ∙ 仿 真 表 达
+                                     运动学 / 逐连杆惯性真值                                   几何 / 装配 / Mate / 包络候选                   碰撞 / 视觉 / 控制接口
+
+
+
+
+                                                                                            禁止静默反向覆盖
+
+
+                                                   字 段 锁                                      机 械 Gate                             模 型 Gate
+                                      link / joint / axis / limit / inertia              H10 / T005 / G2 / G3                 版本 / 简化 / 误差 / 适用域
+
+
+
+
+ 当前真值                                     已证实                                                                   仍未知/禁止
+ accepted URDF                            10 links、9 joints、6R+1F+2P；4.6955559493429862 kg 数字                   实物称重、CAD 质量覆盖
+                                          质量
+ B5.1R1 中性见证                              基线隔离、耐久测量、10-carrier q0 拓扑见证                                          原生 SLDASM、limit/Mate、T005
+ V2.2 双轨                                  显示/机构 366.0 mm；动力学保持 340.5/185.25 mm                                  12U/部署器飞行合规
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                          18 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                              RESEARCH FRAMEWORK V1.0
+
+
+
+
+05     仿真证据快照 I ∙从动量交换到任务可行域
+PASS 必须与模型限定一起写；数值锚点不能脱离适用域。
+
+
+
+
+ 证据                      裁决                                    精确锚点                                                声明上限
+ sim_05                   VERIFIED / LIMITED                   基座姿态峰值 19.20°；sim_11 复核相对差 7.772 × 10−6             动力学基准；q2=+60° 超 URDF 上限
+ sim_06                   VERIFIED / LIMITED                   150 kg：3.0633305°/s、3.6509926 N∙m∙s；22 kg：          理想刚性塑性捕获；惯量低置信
+                                                               1.3872062°/s
+ sim_07/e15               BLOCKED / REPEAT                     跨解算器最大差 5.637349% > 5%                              组件/指示性柔性；候选认证 REPEAT
+ sim_08                   PLANNED                              3°/s、900 s、0.17 m：H=3.65099 N∙m∙s；推力/推进剂为 全部执行机构数值为 placeholder CLASS
+                                                               暂定估算
+ sim_10                   VERIFIED / LIMITED                   9002 点：6323 wheels-only、1858 rate-infeasible、730 刚体/暂定资源范围；FLEX=UNKNOWN
+                                                               thruster-required、91 resource-infeasible
+
+    可以写                                                                                                   不能写
+    现有证据已证明捕获后转速、动量容量和接触假设会改变可行性与执行器类别。                                                                   sim_10 PASS 不意味着柔性已进入判据、硬件已选定或完整任务已安全。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                              19 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                          RESEARCH FRAMEWORK V1.0
+
+
+
+
+05     仿真证据快照 II ∙耦合、策略、安全与控制
+科学负结果必须保留，测试 PASS 不能覆盖 REPEAT。
+
+
+
+
+ 证据                      裁决                                    精确锚点                                        声明上限
+ sim_11                   PROVISIONAL PASS                     20 ms：基座 2.47163°/s、翼尖 2.07070 mm；主门加密变 接触时长/模态/阻尼仍 provisional
+                                                               化 0.4803%
+ sim_12                   VERIFIED / LIMITED                   16 cells；A→S1、C→S3a、B/D→ABORT；max ϵH =      仅冻结 Gate；无条件策略排名被否定
+                                                                              −16
+                                                              3.85 × 10
+ SAFE-00                  VERIFIED / LIMITED                   47/47；16/16；UNKNOWN→ALLOW=0；bypass=0        PENDING_REVIEW；不授权下游
+ CTRL-01-R                BLOCKED / REPEAT                     6 PASS / 4 REPEAT；关节裕度、奇异值、速度/加速度等负         末端跟踪未闭合
+                                                               结果保留
+ CTRL-02-R                PROVISIONAL                          7/16 稳定、9/16 不稳定；最坏残余 0.01077°/s            L0 硬件有效性未评估
+ Wave1                    BLOCKED / REPEAT                     测试 58/58、93/93、9/9；机器 verdict 仍 WAVE1_REPEAT next wave/merge 均未授权
+
+
+
+    可用于摘要的诚实表述： 已形成经机器 Gate 约束的自由漂浮动力学、捕获冲量、任务可行域、有限带宽耦合、策略选择与运行时安全证据链；但柔性候选认证、
+    末端控制和 Wave1 仍保持 REPEAT。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                          20 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                                       RESEARCH FRAMEWORK V1.0
+
+
+
+
+05      机械 Gate 盘点
+Phase1 已获授权，但“获准继续”不等于“接口、运动或收拢验收通过”。
+
+
+
+
+ Gate                             当前状态                                                    事实
+ Canonical B51                                                                            G2 失败控制最终裁决
+                                  B51_REVISE_INTERFACE_COLLISION
+                                                                                                                                      0/28
+ G2                               FAIL_GEOMETRY_REDESIGN_REQUIRED                         28 OPEN：8 unacceptable collision + 20 in-   H10 已关闭
+                                                                                          tended lap                                  replacement geometry 尚未逐行取得信用
+
+ G3                               HOLD_NO_ACCEPTED_6R_RUN_2P...                           无 accepted 6R run、2P 和原生 limit Mate
+ Phase1                           AUTHORIZED_WITH_FAIL_CLOSED_CONDITIONS                  已完成基线隔离、测量和中性见证                             4.6956 kg
+ H10                              H10_OPEN_0_OF_28                                        中性 STEP 对 H10 关闭信用为 0                       数字模型质量
+                                                                                                                                      不是实物称重，不进入物理 BOM
+ T005                             NOT_READY_NOT_RUN                                       A/B/C 均未运行，目标原生总装不存在
+ 12U/BOM                          UNSOURCED_BLOCKED                                       20 项物理质量均 placeholder
+                                                                                                                                      禁止声明
+                                                                                                                                      B51 accepted；完整原生 6R+2P；连续净空；结构/制造/发
+                                                                                                                                      射/飞行就绪。
+
+
+E12B51_GATE.json∙E13Phase1authorization∙E15H10current∙E16T005readiness∙E17‐‐E20physicalarchitecture
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                                       21 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                  RESEARCH FRAMEWORK V1.0
+
+
+
+
+05     具身智能、Physics Tool 与 Demo 现状
+体系设计已形成；运行服务、实时闭环和硬件抓取均未被当前证据确认。
+
+
+
+
+ 对象                                  当前判定                                     已有资产                                     缺口
+ 双任务架构                               CONFIRMED_ARCHITECTURE_ONLY              平台、六层架构、两状态机、技能映射                        双任务实现与实验
+ 完整碎片清除                              PLANNED_NOT_CONFIRMED                    捕获可行域、策略和安全 Gate                         自主感知、同步制导、完整消旋/离轨
+ 在轨装配                                PLANNED_SCOPE_FROZEN_EXECUTION_BLOCKED   文献—工程映射、状态机                              ASM-00 接口、工具、插接/锁紧闭环
+ VLA / Agent                         PLANNED_NOT_IMPLEMENTED                  候选技能与 Agent 合同                           模型、训练、运行时集成
+ Physics Tool                        DRAFT_CONFLICTS_OPEN_NOT_IMPLEMENTED     schema 与历史草案                             单一 SSOT、服务实现、版本/域测试
+ 当前 Demo                             CONFIRMED_OFFLINE_DT2_ONLY               17/17 离线证据回放                             实时同步、command、真实机械臂
+ 抓点评价                                LIMITED                                  72 cases、69 IK、24 admissible、16 Pareto   全局 verdict、formal-safe 候选
+
+
+
+    定位原则
+    Demo 不是“演示得越像飞行越好”，而是每一级只回答一个更强的证据问题；当前工作区没有可确认的相机—识别—真实机械臂执行闭环。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                  22 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                             RESEARCH FRAMEWORK V1.0
+
+
+
+
+06     实施路线与退出 Gate
+每一阶段只在前置证据关闭后升级，不用“计划”覆盖“未授权”。
+
+
+
+
+     阶段          目标                                 关键产物                                    退出 Gate                       当前
+      P0         证据基线                               真值索引、机械/仿真 Gate                         来源、版本、状态可追溯                   已建立
+      P1         机械数字线程                             replacement geometry、原生装配、H10/T005      G2/G3 关闭；无静默改权威               进行中 / fail-closed
+      P2         世界模型接口                             状态 schema、工具 API、不确定性语义                 离线一致性与越域测试                    设计中
+      P3         碎片闭环                               Demo V3/V4、策略对照、SAFE/CTRL               误授权、资源、稳定指标达标                 部分仿真证据
+      P4         装配扩展                               接口模型、装配状态机、插接 Demo                      对准/插入/锁紧/确认闭环                 BLOCKED / 未授权
+      P5         硬件验证                               桌面/HIL、故障注入、复现包                         指定硬件 Gate 通过                  未开始
+
+
+
+                                 P0                                P1             P2            P3           P4         P5
+                              Evidence                       Mechanical       World Model   Debris Loop    Assembly   Hardware
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                              23 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                    RESEARCH FRAMEWORK V1.0
+
+
+
+
+07     创新点 I–II ∙主创新
+把策略选择和执行权都绑定到可解释、可复核的物理 Gate。
+
+
+
+
+    01 ∙Binding-Gate 预测式捕获决策
+    将目标质量惯量、转速、抓点、接触时间、组合体运动和执行器资源放入统
+                                                                              02 ∙不可旁路的物理约束具身智能
+    一预测链，以“哪一个 Gate 首先绑定”选择 S1/S2/S3/S3a、推力器辅助                                VLA/Agent 只生成候选；Physics Tool 计算后果；安全核检查资源、有效
+    或 ABORT。                                                                  期、模型版本、适用域和未知项；控制器只接收授权命令。
+
+     • 区别：不是固定轨迹后再检查，而是物理后果先决定策略；                                             • 区别：把“AI 是否聪明”转化为“候选能否经受证据审查”；
+     • 证据：sim_10–12 的可行域、接触窗口与 16-cell 策略结果；                                  • 证据：SAFE-00 fail-closed 契约；当前为离线验证；
+     • 成熟度：中高，限于冻结模型与 provisional 参数；                                         • 成熟度：方法较强，实时系统证据中等偏低；
+     • 安全表述：“在现有刚体/有限接触模型范围内验证”。                                              • 安全表述：“架构已建立并完成离线契约级验证”。
+
+
+
+
+    共同风险
+    Physics Tool 尚未实现为正式服务；实时控制器握手、故障注入、生产密钥和硬件接口仍待验证。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                    24 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                   RESEARCH FRAMEWORK V1.0
+
+
+
+
+07     创新点 III–V ∙平台化与证据方法
+三项创新都必须带“当前成熟度”和下一验证 Gate。
+
+
+
+
+ 创新                                          核心                                                            当前成熟度           下一 Gate
+ 03 权威分层数字本体                                 URDF/CAD/仿真分别承担动力学、几何、碰撞/感知权威；用版本锁和误差 中：分层已建，机械闭环                             H10、T005、G2/G3、同源
+                                             预算同源                                                          未完成             自动检查
+ 04 一平台双任务、任务特定                              共享平台、状态、技能和安全核；独立工具、接触、状态机和成功判据                               中低：架构资产已确认，装 ASM-00、装配工具、最小插
+ Gate                                                                                                      配受阻             接闭环
+ 05 证据成熟度 Demo                               V1 感知抓取、V2 不确定性、V3 自由漂浮、V4 安全闭环分别回答不同问题 中低：当前只有离线 DT2                         V1→V4 逐级验收与证据包
+                                                                                                           回放
+
+    新颖性                                                                                                          可信度
+    不是增加更多模块，而是明确每种表示、任务和 Demo                                                可复核性                               尚未实现的 VLA、装配和硬件闭环不作为已完成创新
+    的权威边界。                                                                    每项创新都有当前证据、反例、适用域和退出 Gate。         成果。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                   25 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                 RESEARCH FRAMEWORK V1.0
+
+
+
+
+08     验证矩阵与 Demo 证据阶梯
+每一级只回答一个更强问题；视觉效果不能跨级取得科学信用。
+
+
+
+
+                                                                                                                            V4
+                            当前已确认                                             V1          V2              V3
+                           DT2 离 线 回 放
+                                                                                                                        候 选 + Tool +
+                                                             视觉 + IK + 固定臂抓取         随机姿态 + 不确定性       虚拟自由漂浮物理
+                                                                                                                        SAFE + Robot
+
+
+
+
+ 级别                          回答的问题                                                 关键指标                        不能声称
+ 当前 DT2                      冻结证据能否按确定性脚本回放？                                       17/17 检查、日志和可重复展示           实时、command、硬件闭环
+ V1                          感知—IK—抓取链是否连通？                                        识别率、位姿误差、抓取成功率              自由漂浮任务安全
+ V2                          不确定性是否影响抓点与恢复？                                        置信度校准、误抓、恢复率                捕获后稳定
+ V3                          物理预测是否改变策略？                                           角速度、基座扰动、资源、Gate 翻转         硬件有效性
+ V4                          不安全候选能否被阻断？                                           UNKNOWN 保持率、误授权、bypass、延迟   飞行认证
+
+
+
+    必做消融
+    无物理 Gate；无不确定性；单一策略；安全核可旁路；接触窗口/模型保真度变化。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                 26 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                    RESEARCH FRAMEWORK V1.0
+
+
+
+
+08     预期质疑与回应策略
+用对照和声明边界回应，不用“愿景”回避证据缺口。
+
+
+
+
+ 质疑                                                 回应逻辑                                 必须补的证据
+ 只是把 AI、动力学和安全模块拼                                   创新在控制权契约、UNKNOWN 语义、binding gate 和不可旁 无 Gate/可旁路/单策略消融
+ 在一起？                                               路结构
+ 双任务是否摊薄碎片主线？                                       碎片是主验证，装配是共享骨架的外推；独立工具与 Gate         装配最小闭环，不借用碎片结论
+ CAD 未闭合，系统研究是否站不 区分方法验证、数字真值、工程候选和物理资格；机械 Gate 是                                        H10/T005/G2/G3 关闭
+ 住？                                                 前置条件
+ SAFE-00 是否等于系统安全？                                  只证明冻结合同下 fail-closed，不等于生产/飞行认证      实时握手、故障注入、生产密钥
+ 为什么不让 VLA 直接输出关节命 低容错、强耦合和资源约束需要可审计执行权；VLA 保留语义候 候选接口与物理审查的性能对照
+ 令？                                                 选优势
+
+
+
+    审稿底线
+    主动呈现 REPEAT、0 formal-safe、9/16 不稳定、H10 0/28 和 BLOCKED，比隐藏负结果更能建立可信度。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                    27 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                    RESEARCH FRAMEWORK V1.0
+
+
+
+
+09     七天工作包
+先冻结研究架构和证据语言，再写正文与实现闭环。
+
+
+
+
+ 时间                        工作包                                      交付                                  退出条件
+ Day 1–2                   01_SYSTEM_ARCHITECTURE                   双任务、六层架构、权威/执行边界、RQ 映射              每层 I/O/失败语义；AI 无直通；UNKNOWN 路径明确
+ Day 3–4                   02_DIGITAL_THREAD                        URDF–CAD–仿真映射；B5.1/H10/T005；误差预算    不混双轨；数字质量不入 BOM；T005 才支持原生运动
+ Day 5                     03_DEBRIS_REMOVAL                        问题定义、sim_05–12 矩阵、策略图、适用域           每个数值回到源；负结果进入正文
+ Day 6                     04_ON_ORBIT_ASSEMBLY                     状态机、共享/特定能力、工具/接口、最小实验              独立对准/插接/锁紧/确认 Gate；不写已完成
+ Day 7                     05_EMBODIED_AI_DEMO                      V1–V4 矩阵、创新点、三种派生版、审阅包              字数闭合；图表/数值/Gate 交叉检查
+
+    建议写作顺序                                                                                   不建议
+    先完成第 1–2 章正文和全套图表框架，再集中写第 5 章主证据链。                                                       继续孤立增加 CAD 细节、先写 VLA 愿景或用 Demo 画面替代当前 Gate。
+
+
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                    28 / 29
+PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE                                                                                                         RESEARCH FRAMEWORK V1.0
+
+
+
+
+A    证据入口与下一启动条件
+详细声明—路径—允许/禁止映射见同包 EVIDENCE_MAP.md。
+
+
+
+
+ 证据组                    首选入口
+ 研究架构
+                        10_research/on_orbit_assembly/dual_mission_literature_synthesis.md
+
+
+
+ 项目真值
+                        01_project/competition/PROJECT_ONBOARDING_PACKAGE/PROJECT_TRUTH_INDEX.json
+
+
+
+ B601 真值
+                        20_engineering/cad/spacecraft_layout/arm_b601_v1/arm_b601_v1.urdf
+
+
+
+ 机械 Gate                                                                                                         本 V1.0 已完成
+                        20_engineering/cad/B5_1_B601_interface_closure_candidate/07_VERIFICATION/B51_GATE.json   题目/范围；五个 RQ；中心论点；20,000 字大纲；三条技
+                                                                                                                 术路线；五项创新；现状与七天工作包。
+ 可行域
+                        30_simulation/sim_10_mission_feasibility/results/sim_10_gate_check.json
+
+
+
+ 耦合模型                                                                                                            下一工作包
+                        30_simulation/sim_11_coupled_dynamics/results/sim_11_gate_check.json                     确认研究优先级与声明上限后，先写第 1–2 章完整正文，
+                                                                                                                 同时建立全部图表和引用的证据映射；随后写第 5 章。
+ 策略选择
+                        30_simulation/sim_12_strategy_feasibility/results/sim_12_gate_check.json
+
+
+
+ 安全核                                                                                                             继续有效的裁决
+                        30_simulation/safety_00_runtime_gate/results/safety_00_gate_check.json                   B51_REVISE_INTERFACE_COLLISION
+
+
+ 集成裁决                                                                                                            WAVE1_REPEAT
+
+
+                        10_research/partner_requirement_closure/wave1_results/wave1_gate_check.json              ASM00_AG0_BLOCKED_BY_INTERFACE
+
+
+ 装配前置
+                        30_simulation/asm_00_interface_preflight/results/asm_00_gate_check.json
+
+
+
+
+PDF 由 XeLaTeX 生成；所有图形为原生矢量文字/图元。报告为导航与研究设计层，任何冲突均以当前机器 Gate JSON 为准。
+
+
+Research architecture only ∙Machine Gate JSON remains controlling authority                                                                                         29 / 29
+

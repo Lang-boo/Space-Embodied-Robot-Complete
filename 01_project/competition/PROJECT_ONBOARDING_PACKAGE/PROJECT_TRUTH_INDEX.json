@@ -1,0 +1,242 @@
+{
+  "schema_version": "project-truth-index-v1",
+  "generated_date": "2026-07-29",
+  "repository_branch": "kb/track-b",
+  "repository_head": "b75352c1c226c0f3e9a4bc9c469b766e06f41616",
+  "repository_state": "DIRTY_WITH_LOCAL_ONLY_EVIDENCE",
+  "authority_scale": {
+    "0": "accepted URDF, frozen CAD or machine Gate/SSOT",
+    "1": "PDR, mechanical report, interface contract or frozen architecture",
+    "2": "simulation result or bounded derived evidence",
+    "3": "candidate design, isolated staging or local progress snapshot",
+    "4": "exploratory concept or visualization"
+  },
+  "can_modify_semantics": "Whether a new member may directly edit this indexed source file. Parent-directory work requires a separate task authorization.",
+  "entries": [
+    {
+      "file": "PROJECT_MAP.md",
+      "sha256": "09dd9fa8ae5c712a8e9f0d7efbf9d5fa5d1e7722ca579b6f3e6894599dca7e5b",
+      "role": "repository_navigation",
+      "authority_level": 1,
+      "description": "目录职责、Gate 入口和根目录业务域规则；不替代科学 Gate。",
+      "can_modify": false
+    },
+    {
+      "file": "10_research/00_project_architecture/system_architecture.md",
+      "sha256": "cb3bd466b059207b01c453a4353234db3bf617ee807761a2a76849af4d9c653f",
+      "role": "frozen_system_architecture",
+      "authority_level": 1,
+      "description": "六层架构、竞赛证据主链和允许/禁止系统主张。",
+      "can_modify": false
+    },
+    {
+      "file": "10_research/knowledge_base/project_context/current_state.md",
+      "sha256": "e370dafdfea86369561ca25487a8e25c3cd2cd811a7f56b91489e5e181d49985",
+      "role": "current_state_pointer",
+      "authority_level": 1,
+      "description": "状态速查指针；冲突时必须回到原始 Gate。",
+      "can_modify": false
+    },
+    {
+      "file": "10_research/competition_convergence/competition_gate_check.json",
+      "sha256": "8b3cdbdaa09e9048262888f596bacc5a7ec543af55542256e8bce66de15a6200",
+      "role": "competition_delivery_gate",
+      "authority_level": 0,
+      "description": "竞赛离线交付链 17/17 与 COMPETITION_DEMO_READY 裁决；同时记录无命令输出和硬件阻塞。",
+      "can_modify": false
+    },
+    {
+      "file": "30_simulation/sim_10_mission_feasibility/results/sim_10_gate_check.json",
+      "sha256": "367078aa79853591b8da276f047c8c4fdbc4017e5136680fe90ad3432cc14265",
+      "role": "mission_feasibility_gate",
+      "authority_level": 0,
+      "description": "任务可行域 SIM10_GATES_PASS；刚体边界，FLEX=UNKNOWN_NOT_IN_CRITERIA。",
+      "can_modify": false
+    },
+    {
+      "file": "30_simulation/sim_11_coupled_dynamics/results/sim_11_gate_check.json",
+      "sha256": "287aa84824ced51fb4480dfc3d39e9dafc8ee41b37c9de0f73e2d927263fec10",
+      "role": "coupled_dynamics_gate",
+      "authority_level": 0,
+      "description": "有限接触带宽耦合模型；PASS_WITH_PROVISIONAL_PARAMS，帆板和接触时间等待转正。",
+      "can_modify": false
+    },
+    {
+      "file": "30_simulation/sim_12_strategy_feasibility/results/sim_12_gate_check.json",
+      "sha256": "a416c13481119bbdc61764d518a1abebc159a78bbd78fac132803069713dacd8",
+      "role": "strategy_selection_gate",
+      "authority_level": 0,
+      "description": "sim_12 Phase 1 策略选择 Gate；16 个证明单元与 binding-gate 结论。",
+      "can_modify": false
+    },
+    {
+      "file": "30_simulation/safety_00_runtime_gate/results/safety_00_gate_check.json",
+      "sha256": "ff56929dd8352e447afdb8b7d17c5ef0b248883c66bc4f00c16c50c6f4c46eee",
+      "role": "runtime_safety_gate",
+      "authority_level": 0,
+      "description": "SAFE-00 fail-closed Gate；PASS、PENDING_REVIEW、next_stage_authorized=false。",
+      "can_modify": false
+    },
+    {
+      "file": "30_simulation/asm_00_interface_preflight/results/asm_00_gate_check.json",
+      "sha256": "8eb4645aa5cfd7df5d155c97f3a117f20fd10eff3d4a102f66ce0b5daa0db186",
+      "role": "assembly_interface_preflight_gate",
+      "authority_level": 0,
+      "description": "ASM-00 预检；ASM00_AG0_BLOCKED_BY_INTERFACE，未授权 ASM-01/02。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/spacecraft_layout/arm_b601_v1/arm_b601_v1.urdf",
+      "sha256": "1bc2b7483cd8025d08ba6eadfd9e1f3b0477121714e7cf4ddc1794d9e471c164",
+      "role": "accepted_b601_urdf",
+      "authority_level": 0,
+      "description": "B601 10 links/9 joints、6R+1fixed+2P、质量/CoM/惯量的唯一动力学权威。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/config/geometry/service_spacecraft_v1.yaml",
+      "sha256": "8dd8f22ff1f893273de2215ea12819e4d41cc0e20b853adc0774052237881432",
+      "role": "service_spacecraft_geometry_ssot",
+      "authority_level": 0,
+      "description": "服务航天器几何场景 SSOT；不得外推为制造或部署器合规。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/stage1_spacecraft_layout/04_mass_inertia_budget/mass_inertia_budget_v1.csv",
+      "sha256": "073c802527e35c9495188eefd5d8ba51f524d326142cf2ab31e436bad0899392",
+      "role": "mass_inertia_status_ssot",
+      "authority_level": 0,
+      "description": "质量、质心和惯量字段状态入口；blocking_TBD 不得进入下游动力学。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_0/Assembly/Spacecraft_Service_Vehicle_V2_0.SLDASM",
+      "sha256": "df19707c8ce3af134013772490b9dcdbe6d90357c95e5fca6b5167643de616c7",
+      "role": "frozen_v2_0_native_cad",
+      "authority_level": 0,
+      "description": "封存的 V2.0 系统机械 CAD 原型；有物理限制，无制造/飞行权威。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_2_NATIVE/Assembly/Space_Embodied_Service_Spacecraft_V2_2.SLDASM",
+      "sha256": "30c09b50a0d2967ec1f48050caac34d12a43565c44978d54e3785595202def7a",
+      "role": "frozen_v2_2_native_cad",
+      "authority_level": 0,
+      "description": "B5.1R1 锁定的 V2.2 Native canonical 顶层装配。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_2_NATIVE/evidence/phase1_machine_verdict.json",
+      "sha256": "d0d55ab6e7e1c8e7e44b7bd693d0ced489a61cb8cd35e82125b1534217ed8f52",
+      "role": "v2_2_native_phase1_gate",
+      "authority_level": 0,
+      "description": "NATIVE01_PHASE1_BUILT_PASS；PENDING_HUMAN_REVIEW，next_stage_authorized=false。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_2/110_Layout_and_Deployment_01/design/layout_decision_contract.json",
+      "sha256": "b8551557a9e7e383f1cc995bdf6374ca24a6ee3029e8a1042b1c0dbce51594d2",
+      "role": "layout_interface_contract",
+      "authority_level": 1,
+      "description": "下置书页翼、顶部纵向收拢区和隔离 staging 的接口合同。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_2/110_Layout_and_Deployment_01/design/state_policy.json",
+      "sha256": "d45e3693cc41f8988fa85a5454eacdabd6ffcbd7485b07f1fac70dbe4f3098bf",
+      "role": "seven_state_policy",
+      "authority_level": 1,
+      "description": "STOWED、DEPLOYED、失效、PARTIAL 和 SERVICE 的状态及 claim limit。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_2/110_Layout_and_Deployment_01/V22_LAYOUT_AND_DEPLOYMENT_01_FINAL_GATE_REPORT.md",
+      "sha256": "069a245879d5e6aa85c66c27875c2c8a9c9921a68068b2e0d1701761d2cd2f27",
+      "role": "v2_2_layout_final_report",
+      "authority_level": 1,
+      "description": "隔离布局接受与结构、连续净空、native configuration 等工程 HOLD。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_0_B601_space_manipulator_candidate/07_VERIFICATION/GATE_STATUS.json",
+      "sha256": "96d22affbdb266bf4238974c70029e5cfcb3dfc85f98d7379e00a4a996d6b15b",
+      "role": "b5_0_machine_gate",
+      "authority_level": 0,
+      "description": "B5.0 固定 q0 vendor 几何参考与适配器参考包络的范围化裁决。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_0_B601_space_manipulator_candidate/07_VERIFICATION/ACCEPTANCE_REPORT.md",
+      "sha256": "bd4a675ea9910b590b3d721344f8ae1d972372fb2bb7a2a2d8720b705b7d95f5",
+      "role": "b5_0_acceptance_report",
+      "authority_level": 1,
+      "description": "PARTIAL_ACCEPTANCE_WITH_EXPLICIT_HOLDS 和后续接口闭环条件。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_1_B601_interface_closure_candidate/07_VERIFICATION/B51_GATE.json",
+      "sha256": "dd4286a1826ad6f47aef81c3685a047786430a6f5bb31d797c206a5a2a91f8d0",
+      "role": "b5_1_machine_gate",
+      "authority_level": 0,
+      "description": "B51_REVISE_INTERFACE_COLLISION；G2 失败，G3–G7 未闭合。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_1_B601_interface_closure_candidate/B51_CURRENT_STATUS.md",
+      "sha256": "03702bfbd71255e5a1b27c14ee27602612b43fa56d58079a979186530e655b5a",
+      "role": "b5_1_status_report",
+      "authority_level": 1,
+      "description": "B5.1 Gate 的人类可读状态、问题和下一动作。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_1R1_B601_interface_collision_and_articulation_rework_candidate/07_VERIFICATION/B51R1_GATE.json",
+      "sha256": "4e71e5871e3d5cf592ea3ff46c5e3395e5161106beebbead5908bf6b572ed31c",
+      "role": "b5_1r1_phase0_gate",
+      "authority_level": 0,
+      "description": "Phase 0 因果与合同基线完成；测量和几何执行仍 HOLD。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/B5_1R1_B601_interface_native_rework_candidate/07_VERIFICATION/B51R1_PHASE1_BASELINE_LOCK.json",
+      "sha256": "337851f8f10b1852e62362d6170119ff0efc7bdfeca5363f00d0c238554f3592",
+      "role": "b5_1r1_phase1_authorization_lock",
+      "authority_level": 0,
+      "description": "Phase 1 带 fail-closed 条件授权、21/21+108/108+5/5 锁定；reference containment 待冷启动审计。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/cad/Space_Embodied_Robot_CAD_V2_3_NATIVE_INTEGRATION/evidence/stage2_b601_three_rep/stage2_machine_verdict.json",
+      "sha256": "9794fcb67cc2444c063e6a01654e6f9af83d4e04fa4cb97e96e51278639f4328",
+      "role": "v2_3_candidate_stage2_gate",
+      "authority_level": 0,
+      "description": "对 V2.3 候选 Stage 2 的范围化权威：proxy/mass surrogate 通过，HIFI/三表示/顶层集成 HOLD。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/design_inputs/v2_2_physical_architecture/V2_2_PHYSICAL_ARCHITECTURE_FREEZE.md",
+      "sha256": "2155f46e5a8fc218ec03b5348ba4b4beea8edac2b8359e8cb4aca31ca27349a3",
+      "role": "v2_2_architecture_freeze_draft",
+      "authority_level": 3,
+      "description": "V2.2 pre-CAD 冻结候选和 UNKNOWN 清单；DOC_STATUS 仍为人工批准草案。",
+      "can_modify": false
+    },
+    {
+      "file": "20_engineering/design_review/V2_PDR_package/12_review/verification_report.md",
+      "sha256": "51ddf2443866c66526aa9904770643f5f5662f742fc32e9155a79f37dfcd1ef8",
+      "role": "mechanical_pdr_verification",
+      "authority_level": 1,
+      "description": "PDR_PRELIMINARY_DESIGN_ONLY；拓扑完成但物理 blocker 保留。",
+      "can_modify": false
+    },
+    {
+      "file": "10_research/mechanical_design_progress_gallery_20260729/MECHANICAL_DESIGN_PROGRESS_GALLERY_20260729.md",
+      "sha256": "179c603716b028593d8f3ca0d99a897540c2ba39bd48d66be3d15bcd5271ebd8",
+      "role": "local_mechanical_progress_snapshot",
+      "authority_level": 3,
+      "description": "2026-07-29 本地机械进展快照；用于导航，不覆盖机器 Gate。",
+      "can_modify": false
+    }
+  ]
+}
+

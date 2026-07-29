@@ -1,0 +1,40 @@
+{
+  "artifact": "PDF/Space_Embodied_Intelligence_Research_Framework_V1_0.pdf",
+  "generated_at": "2026-07-29",
+  "compiler": "XeLaTeX / TeX Live 2026",
+  "compile_command": "xelatex -cnf-line=main_memory=2000000 -interaction=nonstopmode -halt-on-error -file-line-error Space_Embodied_Intelligence_Research_Framework_V1_0.tex",
+  "pages": 29,
+  "page_size": "A4 landscape",
+  "file_size_bytes": 566231,
+  "sha256": "B053382E4E3708FFA3CA7F1D3FD5B5915EE8AA8F3E3CE0A781116333FFCEA4DE",
+  "compile_checks": {
+    "errors": 0,
+    "overfull_boxes": 0,
+    "underfull_boxes": 1,
+    "undefined_references": 0,
+    "fonts_embedded": true
+  },
+  "text_checks": {
+    "extraction_ok": true,
+    "extracted_text_bytes": 66285,
+    "required_terms_found": [
+      "B51_REVISE_INTERFACE_COLLISION",
+      "WAVE1_REPEAT",
+      "ASM00_AG0_BLOCKED_BY_INTERFACE",
+      "UNKNOWN→ALLOW=0",
+      "20,000",
+      "Physics Tool"
+    ]
+  },
+  "visual_checks": {
+    "rendered_pages": 29,
+    "blank_pages": 0,
+    "visible_clipping": 0,
+    "visible_overlaps": 0,
+    "missing_glyphs": 0,
+    "native_vector_diagrams": true
+  },
+  "claim_ceiling_preserved": true,
+  "libreoffice_required": false,
+  "runtime_note": "Ordinary XeTeX startup hit the current Windows paging/commit limit; reduced main_memory compiled successfully."
+}

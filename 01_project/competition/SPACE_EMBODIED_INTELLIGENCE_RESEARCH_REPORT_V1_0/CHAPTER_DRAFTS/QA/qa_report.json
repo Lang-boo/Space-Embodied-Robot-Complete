@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "artifact": "Space_Embodied_Intelligence_Ch5_Ch6_Draft_V1_1.pdf",
+  "sha256": "30A00A71C37FD6629DEB49F7BA45FBBADC83569A4B85F6CF5586B8F66E35F788",
+  "pages": 13,
+  "page_size": "A4",
+  "file_size_bytes": 461556,
+  "pdf_version": "1.7",
+  "generator": "XeLaTeX/xdvipdfmx",
+  "libreoffice_used": false,
+  "compile": {
+    "exit_status": "PASS",
+    "errors": 0,
+    "undefined_control_sequence": 0,
+    "overfull_hbox": 0,
+    "underfull_hbox": 35,
+    "undefined_references": 0,
+    "lastpage_unresolved": 0
+  },
+  "fonts": {
+    "font_rows": 12,
+    "non_embedded_rows": 0,
+    "all_subset_unicode": true
+  },
+  "text_checks": {
+    "WAVE1_REPEAT": 2,
+    "ASM00_AG0_BLOCKED_BY_INTERFACE": 3,
+    "B51_REVISE_INTERFACE_COLLISION": 1,
+    "OPEN_0_OF_28": 1,
+    "UNSOURCED_BLOCKED": 1,
+    "UNKNOWN": 8,
+    "NOT_RUN_UNAUTHORIZED": 1,
+    "2.1436": 1,
+    "5.637349": 1,
+    "9002": 1,
+    "2,699": 2,
+    "1,553": 2
+  },
+  "visual_review": {
+    "pages_rendered": 13,
+    "contact_sheet": "QA/contact_sheet.png",
+    "clipping_found": false,
+    "overlap_found": false,
+    "cover_contrast_pass": true,
+    "diagram_pages_pass": true,
+    "evidence_index_pass": true
+  },
+  "verdict": "PASS_FOR_RESEARCH_DRAFT_HANDOFF",
+  "claim_limit": "DOCUMENT_QA_ONLY_DOES_NOT_CHANGE_PROJECT_GATES"
+}

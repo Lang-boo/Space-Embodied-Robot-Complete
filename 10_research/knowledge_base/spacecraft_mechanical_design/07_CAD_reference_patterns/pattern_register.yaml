@@ -1,0 +1,109 @@
+schema_version: cad-reference-pattern-register-v0.1
+created_on: "2026-07-24"
+status: PRE_CAD_REFERENCE_PATTERNS_ONLY
+
+rules:
+  source_registry_is_authoritative: true
+  direct_external_geometry_copy_allowed: false
+  project_SSOT_overrides_reference_pattern: true
+  unknown_values_must_remain_null: true
+  pattern_requires_human_gate_before_CAD_authoring: true
+
+patterns:
+  - pattern_id: PAT-BUS-001
+    name: frame_panel_deck_separation
+    source_ids: [NASA_SMALLSAT_SOA_2026_LOCAL, ORESAT_STRUCTURE_FIXED]
+    transferable_principle:
+      - separate_primary_frame_from_removable_panels
+      - preserve_equipment_mounting_planes
+      - make_bay_boundaries_explicit
+    V2_transfer_status: DESIGN_PROPOSAL
+    V2_destination: cubesat_bus_patterns
+    forbidden_transfer:
+      - source_dimensions
+      - source_materials
+      - source_mass
+      - source_fasteners
+
+  - pattern_id: PAT-PANEL-001
+    name: removable_service_panel
+    source_ids: [NASA_SMALLSAT_SOA_2026_LOCAL, ORESAT_STRUCTURE_FIXED]
+    transferable_principle:
+      - separate_panel_from_primary_load_path
+      - reserve_tool_and_removal_direction
+      - expose_configuration_identity
+    V2_transfer_status: DESIGN_PROPOSAL
+    V2_destination: smallsat_panel_patterns
+    forbidden_transfer:
+      - unverified_panel_thickness
+      - unverified_latch_pattern
+      - manufacturing_claim
+
+  - pattern_id: PAT-PAYLOAD-001
+    name: payload_volume_interface_keepout_triplet
+    source_ids: [NASA_CUBESAT101_LOCAL, NASA_SMALLSAT_SOA_2026_LOCAL]
+    transferable_principle:
+      - distinguish_volume_owner_interface_plane_and_keepout
+      - retain_removal_path
+      - keep_mass_owner_separate
+    V2_transfer_status: DESIGN_PROPOSAL
+    V2_destination: payload_mount_patterns
+    forbidden_transfer:
+      - selected_hardware
+      - thermal_closure
+      - launch_qualification
+
+  - pattern_id: PAT-ROBOT-001
+    name: robot_reaction_load_path
+    source_ids: [NASA_OSAM1_CDR_ARCHITECTURE, JAXA_ETS_VII, DLR_DEOS]
+    transferable_principle:
+      - separate_bus_adapter_robot_interfaces
+      - trace_reaction_path_to_primary_structure
+      - keep_tools_vision_and_robot_as_distinct_subsystems
+    V2_transfer_status: DESIGN_PROPOSAL
+    V2_destination: robot_mount_patterns
+    forbidden_transfer:
+      - historical_mission_dimensions
+      - historical_mission_loads
+      - mission_success_as_project_evidence
+
+  - pattern_id: PAT-SOLAR-001
+    name: deployed_and_stowed_configuration_split
+    source_ids: [NASA_SMALLSAT_SOA_2026_LOCAL]
+    transferable_principle:
+      - separate_root_interface_from_deployed_panel_geometry
+      - keep_stowed_deployed_and_review_configurations_distinct
+      - reserve_hinge_release_lock_and_harness_owners
+    V2_transfer_status: DESIGN_PROPOSAL
+    V2_destination: solar_array_patterns
+    forbidden_transfer:
+      - hinge_geometry
+      - release_mechanism
+      - deployment_dynamics
+      - collision_safety_claim
+
+  - pattern_id: PAT-SERVICE-001
+    name: service_vehicle_function_decomposition
+    source_ids: [NASA_OSAM1_CURRENT_STATUS, NASA_OSAM1_CDR_ARCHITECTURE, JAXA_ETS_VII, DLR_DEOS]
+    transferable_principle:
+      - separate_bus_robot_perception_tool_target_and_ground_roles
+      - distinguish_rendezvous_capture_stabilization_and_transfer_phases
+      - distinguish_free_flying_from_free_floating_modes
+    V2_transfer_status: ARCHITECTURE_CONTEXT_ONLY
+    V2_destination: service_vehicle_architecture
+    forbidden_transfer:
+      - completed_flight_claim
+      - direct_scale_copy
+      - project_performance_claim
+
+known_conflicts:
+  - conflict_id: PROFILE_VS_REFERENCE_12U
+    project_profile_mm: [340.5, 226.3, 226.3]
+    reference_12U_mm: [366.0, 226.3, 226.3]
+    disposition: KEEP_PROJECT_PROFILE_NON_FLIGHT_AND_BLOCK_COMPLIANCE_CLAIM
+
+negative_results_to_preserve:
+  - id: DEPLOYED_REFERENCE_Q0_STATIC_INTERFERENCE
+    count: 10
+    classification: NEGATIVE_RESULT
+    global_collision_safety: BLOCKED

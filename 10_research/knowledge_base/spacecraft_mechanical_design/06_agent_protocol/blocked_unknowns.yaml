@@ -1,0 +1,97 @@
+schema_version: spacecraft-mechanical-design-blocked-unknowns-v0.1
+updated_on: "2026-07-24"
+status: OPEN_UNKNOWNS_PRESERVED
+
+unknowns:
+  - id: MECH-UNK-001
+    item: project_profile_vs_12U_standard_dimension_conflict
+    current_value: [340.5, 226.3, 226.3]
+    comparison_value_NASA_SOA_mm: [366.0, 226.3, 226.3]
+    owner: Standards_and_Geometry_Owner
+    disposition: KEEP_NON_FLIGHT_DISPLAY_PROFILE_UNTIL_CHANGE_CONTROL
+    blocks: [launch_compliance_claim, standard_12U_claim]
+
+  - id: MECH-UNK-002
+    item: CDS_Appendix_B_12U_manual_drawing_review
+    current_value: null
+    owner: Standards_and_Geometry_Owner
+    disposition: MANUAL_REVIEW_REQUIRED
+    blocks: [hard_standard_dimensions, rail_tab_and_keepout_freeze]
+
+  - id: MECH-UNK-003
+    item: rail_or_tab_reference_choice
+    current_value: null
+    owner: Spacecraft_Configuration_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [dispenser_interface, primary_load_boundary]
+
+  - id: MECH-UNK-004
+    item: T_SB
+    current_value: null
+    owner: Dynamics_Frame_Owner
+    disposition: UNKNOWN_BLOCKED
+    notes: T_SB_means_S_to_free_flyer_base_B_not_robot_mount
+    blocks: [free_floating_dynamics, aggregate_mass_reference]
+
+  - id: MECH-UNK-005
+    item: robot_mount_load_cases_F_M_and_M_M
+    current_value: null
+    owner: Loads_and_Dynamics_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [mount_stiffness_strength_modal_design]
+
+  - id: MECH-UNK-006
+    item: primary_structure_material_sections_and_joints
+    current_value: null
+    owner: Structural_Design_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [strength_stiffness_modal_mass_manufacturing]
+
+  - id: MECH-UNK-007
+    item: whole_vehicle_mass_com_inertia
+    current_value: null
+    owner: Mass_Properties_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [balance_free_floating_dynamics_control]
+
+  - id: MECH-UNK-008
+    item: launch_and_operational_structural_load_cases
+    current_value: null
+    owner: Verification_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [structural_qualification]
+
+  - id: MECH-UNK-009
+    item: solar_array_stowed_hinge_release_lock_and_harness
+    current_value: null
+    owner: Deployables_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [flight_configuration_deployment_collision]
+
+  - id: MECH-UNK-010
+    item: camera_package_T_SC_and_calibrated_FOV
+    current_value: null
+    owner: Perception_Hardware_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [sensor_CAD_occlusion_FOV_perception_claim]
+
+  - id: MECH-UNK-011
+    item: physical_TCP_and_T_E_TCP
+    current_value: null
+    owner: Capture_Interface_Owner
+    disposition: UNKNOWN_BLOCKED
+    blocks: [contact_grasp_target_integration]
+
+  - id: MECH-UNK-012
+    item: target_interface_T_ST_or_T_SD
+    current_value: null
+    owner: Mission_Target_Owner
+    disposition: EXCLUDED_CURRENT_PHASE
+    blocks: [active_target_assembly_contact_capture]
+
+preserved_negative_results:
+  - id: DEPLOYED_REFERENCE_Q0_STATIC_INTERFERENCE
+    count: 10
+    classification: NEGATIVE_RESULT
+    global_collision_safety: BLOCKED
+    prohibition: do_not_hide_suppress_or_relabel_as_pass

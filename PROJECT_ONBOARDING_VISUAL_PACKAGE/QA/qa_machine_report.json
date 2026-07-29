@@ -1,0 +1,174 @@
+{
+  "pdf": {
+    "pages": 26,
+    "landscape_pages": 26,
+    "blank_text_pages": [],
+    "text_chars": 12836,
+    "needles": {
+      "B5.1_REVISE_INTERFACE_COLLISION": true,
+      "B51_REVISE_INTERFACE_COLLISION": true,
+      "B5.2": true,
+      "PHASE1_IN_PROGRESS_FAIL_CLOSED": true,
+      "H10_OPEN_0_OF_28": true,
+      "WAVE1_REPEAT": true,
+      "CONCEPTUAL ONLY": true,
+      "69/69 MATCH": true
+    },
+    "chapters": {
+      "01 · 研究思路": true,
+      "02 · 12U 航天器": true,
+      "03 · B601 机械臂": true,
+      "04 · 数字线程": true,
+      "05 · B5.1 Gate Dashboard": true,
+      "06 · 问题图谱": true,
+      "07 · B5.2": true,
+      "08 · Future Work": true,
+      "09 · 团队角色": true,
+      "10 · 六条工程规则": true
+    },
+    "image_xobjects": 11
+  },
+  "docx": {
+    "zip_test": "PASS",
+    "paragraphs": 124,
+    "tables": 27,
+    "inline_shapes": 11,
+    "embedded_media": 11,
+    "landscape": true,
+    "page_width_cm": 29.7,
+    "page_height_cm": 21.0,
+    "toc_field_present": true,
+    "needles": {
+      "B5.1_REVISE_INTERFACE_COLLISION": true,
+      "B51_REVISE_INTERFACE_COLLISION": true,
+      "B5.2": true,
+      "PHASE1_IN_PROGRESS_FAIL_CLOSED": true,
+      "H10_OPEN_0_OF_28": true,
+      "WAVE1_REPEAT": true,
+      "CONCEPTUAL ONLY": true,
+      "69/69 MATCH": true
+    },
+    "chapters": {
+      "01 · 研究思路": true,
+      "02 · 12U 航天器": true,
+      "03 · B601 机械臂": true,
+      "04 · 数字线程": true,
+      "05 · B5.1 Gate Dashboard": true,
+      "06 · 问题图谱": true,
+      "07 · B5.2": true,
+      "08 · Future Work": true,
+      "09 · 团队角色": true,
+      "10 · 六条工程规则": true
+    }
+  },
+  "docx_word_render_pdf": {
+    "pages": 27,
+    "landscape_pages": 27,
+    "blank_text_pages": [],
+    "text_chars": 17262,
+    "needles": {
+      "B5.1_REVISE_INTERFACE_COLLISION": true,
+      "B51_REVISE_INTERFACE_COLLISION": true,
+      "B5.2": true,
+      "PHASE1_IN_PROGRESS_FAIL_CLOSED": true,
+      "H10_OPEN_0_OF_28": true,
+      "WAVE1_REPEAT": true,
+      "CONCEPTUAL ONLY": true,
+      "69/69 MATCH": true
+    },
+    "chapters": {
+      "01 · 研究思路": true,
+      "02 · 12U 航天器": true,
+      "03 · B601 机械臂": true,
+      "04 · 数字线程": true,
+      "05 · B5.1 Gate Dashboard": true,
+      "06 · 问题图谱": true,
+      "07 · B5.2": true,
+      "08 · Future Work": true,
+      "09 · 团队角色": true,
+      "10 · 六条工程规则": true
+    },
+    "image_xobjects": 11
+  },
+  "docx_libreoffice_render_pdf": {
+    "pages": 27,
+    "landscape_pages": 27,
+    "blank_text_pages": [],
+    "text_chars": 16947,
+    "needles": {
+      "B5.1_REVISE_INTERFACE_COLLISION": true,
+      "B51_REVISE_INTERFACE_COLLISION": true,
+      "B5.2": true,
+      "PHASE1_IN_PROGRESS_FAIL_CLOSED": true,
+      "H10_OPEN_0_OF_28": true,
+      "WAVE1_REPEAT": true,
+      "CONCEPTUAL ONLY": true,
+      "69/69 MATCH": true
+    },
+    "chapters": {
+      "01 · 研究思路": true,
+      "02 · 12U 航天器": true,
+      "03 · B601 机械臂": true,
+      "04 · 数字线程": true,
+      "05 · B5.1 Gate Dashboard": true,
+      "06 · 问题图谱": true,
+      "07 · B5.2": true,
+      "08 · Future Work": true,
+      "09 · 团队角色": true,
+      "10 · 六条工程规则": true
+    },
+    "image_xobjects": 297
+  },
+  "markdown": {
+    "chars": 7336,
+    "needles": {
+      "B5.1_REVISE_INTERFACE_COLLISION": true,
+      "B51_REVISE_INTERFACE_COLLISION": true,
+      "B5.2": true,
+      "PHASE1_IN_PROGRESS_FAIL_CLOSED": true,
+      "H10_OPEN_0_OF_28": true,
+      "WAVE1_REPEAT": true,
+      "CONCEPTUAL ONLY": true,
+      "69/69 MATCH": true
+    },
+    "chapters": {
+      "01 · 研究思路": true,
+      "02 · 12U 航天器": true,
+      "03 · B601 机械臂": true,
+      "04 · 数字线程": true,
+      "05 · B5.1 Gate Dashboard": true,
+      "06 · 问题图谱": true,
+      "07 · B5.2": true,
+      "08 · Future Work": true,
+      "09 · 团队角色": true,
+      "10 · 六条工程规则": true
+    },
+    "figure_links": 11
+  },
+  "rendered": {
+    "pdf_pages": 26,
+    "docx_pages": 27,
+    "docx_libreoffice_pages": 27,
+    "pdf_contacts": [
+      "QA/contact_sheets/pdf_01.png",
+      "QA/contact_sheets/pdf_02.png",
+      "QA/contact_sheets/pdf_03.png",
+      "QA/contact_sheets/pdf_04.png",
+      "QA/contact_sheets/pdf_05.png"
+    ],
+    "docx_contacts": [
+      "QA/contact_sheets/docx_01.png",
+      "QA/contact_sheets/docx_02.png",
+      "QA/contact_sheets/docx_03.png",
+      "QA/contact_sheets/docx_04.png",
+      "QA/contact_sheets/docx_05.png"
+    ],
+    "docx_libreoffice_contacts": [
+      "QA/contact_sheets/docx_libreoffice_01.png",
+      "QA/contact_sheets/docx_libreoffice_02.png",
+      "QA/contact_sheets/docx_libreoffice_03.png",
+      "QA/contact_sheets/docx_libreoffice_04.png",
+      "QA/contact_sheets/docx_libreoffice_05.png"
+    ]
+  }
+}

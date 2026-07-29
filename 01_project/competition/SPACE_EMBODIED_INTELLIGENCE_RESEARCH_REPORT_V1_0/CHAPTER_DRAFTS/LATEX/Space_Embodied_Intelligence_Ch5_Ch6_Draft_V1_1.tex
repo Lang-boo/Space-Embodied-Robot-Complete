@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper,fontset=none]{ctexart}
+
+\usepackage[top=23mm,bottom=23mm,left=24mm,right=24mm,headheight=18pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,calc,backgrounds}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{multicol}
+\usepackage{lastpage}
+\usepackage{seqsplit}
+\usepackage{etoolbox}
+
+\setmainfont{Microsoft YaHei}
+\setsansfont{Microsoft YaHei}
+\setmonofont{Consolas}[Scale=0.90]
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+
+\definecolor{Navy}{HTML}{102A43}
+\definecolor{Blue}{HTML}{1565A8}
+\definecolor{Sky}{HTML}{E1F0FC}
+\definecolor{Cyan}{HTML}{148A83}
+\definecolor{Mint}{HTML}{E3F4F1}
+\definecolor{Orange}{HTML}{D97818}
+\definecolor{Amber}{HTML}{FFF0D7}
+\definecolor{Red}{HTML}{B83243}
+\definecolor{Rose}{HTML}{FBE5E8}
+\definecolor{Green}{HTML}{2D7D46}
+\definecolor{PaleGreen}{HTML}{E7F4EA}
+\definecolor{Ink}{HTML}{17212B}
+\definecolor{Slate}{HTML}{526273}
+\definecolor{Mist}{HTML}{F2F5F8}
+\definecolor{Rule}{HTML}{CBD6E1}
+\definecolor{Purple}{HTML}{6B4EA0}
+\definecolor{PalePurple}{HTML}{EEE8F7}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Blue,
+  urlcolor=Blue,
+  citecolor=Blue,
+  pdfauthor={Space Embodied Robot Project},
+  pdftitle={第5–6章：空间碎片清除与在轨搭建服务},
+  pdfsubject={Physics-Constrained Embodied Intelligence Chapter Draft V1.1},
+  pdfkeywords={space debris removal, on-orbit assembly, free-floating robot, safety kernel}
+}
+
+\ctexset{
+  section={
+    format=\color{Navy}\bfseries\zihao{2},
+    beforeskip=0.8em,
+    afterskip=0.8em
+  },
+  subsection={
+    format=\color{Blue}\bfseries\zihao{4},
+    beforeskip=1.2em,
+    afterskip=0.55em
+  }
+}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.30em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=0.3em,topsep=0.35em}
+\setlength{\emergencystretch}{3em}
+\setlength{\headheight}{22pt}
+\sloppy
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Navy}\textbf{SPACE EMBODIED INTELLIGENCE}}
+\fancyhead[R]{\small\color{Slate}CHAPTER DRAFT V1.1}
+\fancyfoot[L]{\scriptsize\color{Slate}Machine Gate JSON remains controlling authority}
+\fancyfoot[R]{\scriptsize\color{Navy}\textbf{\thepage\ /\ \pageref*{LastPage}}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\tcbset{
+  enhanced,
+  boxrule=0pt,
+  arc=2mm,
+  left=4mm,
+  right=4mm,
+  top=3mm,
+  bottom=3mm
+}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\evid}[1]{\textsuperscript{\textcolor{Blue}{[\textbf{#1}]}}}
+\newcommand{\stat}[1]{%
+  \begingroup\ttfamily\scriptsize
+  \expandafter\seqsplit\expandafter{\detokenize{#1}}%
+  \endgroup
+}
+\newcommand{\InfoBox}[3]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1]
+    {\color{Navy}\bfseries #2}\par
+    {\color{Ink}\small #3}
+  \end{tcolorbox}
+}
+\newcommand{\ClaimBox}[2]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1]
+    {\color{Ink}\small #2}
+  \end{tcolorbox}
+}
+
+\AtBeginEnvironment{longtable}{\small}
+\setlength\LTleft{0pt}
+\setlength\LTright{0pt}
+
+\tikzset{
+  stage/.style={draw=Blue!35,fill=Sky,rounded corners=2mm,
+    text width=35mm,minimum height=11mm,align=center,font=\small\bfseries,text=Navy},
+  phys/.style={draw=Cyan!45,fill=Mint,rounded corners=2mm,
+    text width=35mm,minimum height=11mm,align=center,font=\small\bfseries,text=Navy},
+  safe/.style={draw=Red!40,fill=Rose,rounded corners=2mm,
+    text width=35mm,minimum height=11mm,align=center,font=\small\bfseries,text=Navy},
+  gate/.style={draw=Orange!45,fill=Amber,rounded corners=2mm,
+    text width=35mm,minimum height=11mm,align=center,font=\small\bfseries,text=Navy},
+  arrow/.style={-{Stealth[length=2.4mm]},line width=0.85pt,draw=Slate},
+  fail/.style={-{Stealth[length=2.4mm]},line width=0.8pt,draw=Red,dashed}
+}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Cover
+% ---------------------------------------------------------------------------
+\thispagestyle{empty}
+\pdfbookmark[0]{封面}{cover}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([yshift=-90mm]current page.north east);
+  \fill[Blue] ([yshift=-90mm]current page.north west) rectangle ([yshift=-95mm]current page.north east);
+  \fill[Mist] ([yshift=-95mm]current page.north west) rectangle (current page.south east);
+  \draw[Blue!12,line width=0.5pt] ([xshift=15mm,yshift=-112mm]current page.north west)
+    grid[xstep=12mm,ystep=12mm] ([xshift=-15mm,yshift=18mm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{8mm}
+{\color{white}\small\bfseries PHYSICS-CONSTRAINED EMBODIED INTELLIGENCE}\par
+\vspace{11mm}
+{\color{white}\bfseries\fontsize{27}{34}\selectfont
+第5–6章：空间碎片清除\\与在轨搭建服务}\par
+\vspace{4mm}
+{\color{white}\fontsize{13}{20}\selectfont
+自由漂浮空间具身智能机器人系统研究 · 正式初稿}\par
+
+\vspace{28mm}
+\begin{tcolorbox}[colback=white,colframe=Blue!20,boxrule=0.8pt]
+  {\color{Navy}\bfseries\large 本轮核心命题}\par
+  \vspace{2mm}
+  {\color{Ink}\large
+  捕获、稳定与消旋是三个不同的物理阶段；在轨搭建可以复用星臂耦合、
+  接触分析与安全机制，但必须重新建立接口、公差、卡滞、锁紧和结构确认 Gate。}
+\end{tcolorbox}
+
+\vspace{8mm}
+\noindent
+\begin{minipage}[t]{0.485\linewidth}
+  \begin{tcolorbox}[colback=Sky,width=\linewidth]
+    {\color{Navy}\bfseries 碎片清除控制结论}\par
+    {\small\stat{WAVE1_REPEAT}\\
+    策略优先级由 binding gate 决定。}
+  \end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+  \begin{tcolorbox}[colback=Rose,width=\linewidth]
+    {\color{Navy}\bfseries 在轨搭建控制结论}\par
+    {\small\stat{ASM00_AG0_BLOCKED_BY_INTERFACE}\\
+    后续 ASM-01/02 未获授权。}
+  \end{tcolorbox}
+\end{minipage}
+
+\vfill
+{\color{Slate}\small V1.1 · 2026-07-29}\par
+{\color{Slate}\scriptsize PHASE\_4\_SECTION\_DRAFT · XeLaTeX source-of-rendering}\par
+
+% ---------------------------------------------------------------------------
+% Document control
+% ---------------------------------------------------------------------------
+\clearpage
+\section*{文档控制与阅读说明}
+\addcontentsline{toc}{section}{文档控制与阅读说明}
+
+\noindent\begin{tabularx}{\linewidth}{L{34mm} Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{项目} & \color{white}\textbf{当前值}\\
+  文档类型 & 第5–6章工程研究正文初稿\\
+  \rowcolor{Mist}证据优先级 & 机器 Gate JSON $>$ 冻结输入/授权 $>$ 当前状态报告 $>$ 研究规划\\
+  篇幅 & 第5章约 2,699 CJK 字符；第6章约 1,553 CJK 字符\\
+  \rowcolor{Mist}允许结论 & 冻结模型内的物理约束捕获策略；已形成受阻的共平台装配方案\\
+  禁止结论 & 已完成自主清除、在轨装配、实时硬件闭环、飞行认证或 Physics Tool 服务\\
+\end{tabularx}
+
+\vspace{5mm}
+\InfoBox{Sky}{第5章回答的问题}{
+给定目标状态、抓点、接触时间和执行机构资源，候选捕获是否可行；
+哪一 Gate 首先绑定；应选择 S1、S2、S3a 还是 ABORT。}
+\InfoBox{Amber}{第6章回答的问题}{
+碎片清除中的星臂耦合、接触和安全机制如何迁移到合作模块装配；
+哪些接口、工具、连续接触和成功判据必须重新建立。}
+\InfoBox{Rose}{声明纪律}{
+\stat{UNKNOWN / PROVISIONAL / REPEAT / BLOCKED} 不得省略或升级。
+SAFE-00 的 PASS 只适用于冻结离线合同，不产生下游执行授权。}
+
+\vspace{3mm}
+\tableofcontents
+
+% ---------------------------------------------------------------------------
+% Visual map 1
+% ---------------------------------------------------------------------------
+\clearpage
+\section*{路线图 A：碎片清除状态机与退出路径}
+\addcontentsline{toc}{section}{路线图 A：碎片清除状态机与退出路径}
+
+\begin{center}
+\begin{tikzpicture}[node distance=6mm]
+  \node[stage] (obs) {OBSERVE / ESTIMATE\\目标状态与不确定性};
+  \node[stage,below=of obs] (sel) {SELECT GRASP\\AND STRATEGY};
+  \node[phys,below=of sel] (sync) {SYNCHRONIZE\\近距制导候选};
+  \node[phys,below=of sync] (pre) {COMPLIANT\\PRECONTACT};
+  \node[gate,below=of pre] (cap) {CAPTURE / CAGE\\抓持确认};
+  \node[gate,below=of cap] (rigid) {RIGIDIZE\\AND REIDENTIFY};
+  \node[safe,below=of rigid] (det) {DETUMBLE\\AND DESATURATE};
+  \node[stage,below=of det] (secure) {SECURE FOR TRANSFER\\后续任务另立 Gate};
+
+  \foreach \a/\b in {obs/sel,sel/sync,sync/pre,pre/cap,cap/rigid,rigid/det,det/secure}
+    {\draw[arrow] (\a)--(\b);}
+
+  \node[safe,right=24mm of pre,text width=33mm] (hold) {REOBSERVE / MODIFY\\WAIT / BACKOFF};
+  \node[safe,right=24mm of det,text width=33mm] (abort) {ABORT\\速率 / 资源 / 域外};
+  \draw[fail] (sel.east) -- ++(10mm,0) |- (hold.north);
+  \draw[fail] (pre.east) -- (hold.west);
+  \draw[fail] (det.east) -- (abort.west);
+\end{tikzpicture}
+\end{center}
+
+\vspace{4mm}
+\ClaimBox{Mint}{\textbf{可支持：}当前物理链覆盖 Approach、Capture、Stabilize 与 Detumble 的冻结数值证据。}
+\ClaimBox{Rose}{\textbf{不可支持：}真实视觉感知、自主接近、硬件捕获、统一消旋和离轨转移已经闭环。}
+
+% ---------------------------------------------------------------------------
+% Visual map 2
+% ---------------------------------------------------------------------------
+\clearpage
+\section*{路线图 B：binding-gate 决策链}
+\addcontentsline{toc}{section}{路线图 B：binding-gate 决策链}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[stage,text width=43mm] at (0,0) (state) {状态信封\\目标 / 抓点 / 接触 / 资源 / 版本};
+  \node[phys,text width=43mm] at (0,-1.9) (models) {物理求值\\动量 · 接触 · 柔性 · 执行机构};
+  \node[gate,text width=38mm] at (-2.9,-4.0) (rate) {RATE\\捕获后速率};
+  \node[gate,text width=38mm] at (2.9,-4.0) (resource) {RESOURCE\\轮组 / 推力器};
+  \node[gate,text width=38mm] at (-2.9,-6.2) (contact) {CONTACT\\冲量 / 反弹 / 滑移};
+  \node[gate,text width=38mm] at (2.9,-6.2) (flex) {FLEX\\适用域 / UNKNOWN};
+  \node[safe,text width=52mm] at (0,-8.6) (safe) {SAFE / UNSAFE / UNKNOWN\\ALLOW · MODIFY · WAIT · BACKOFF · ABORT};
+  \draw[arrow] (state)--(models);
+  \draw[arrow] (models)--(rate);
+  \draw[arrow] (models)--(resource);
+  \draw[arrow] (rate)--(contact);
+  \draw[arrow] (resource)--(flex);
+  \draw[arrow] (contact)--(safe);
+  \draw[arrow] (flex)--(safe);
+\end{tikzpicture}
+\end{center}
+
+\vspace{4mm}
+\noindent\begin{tabularx}{\linewidth}{L{30mm} Y Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{策略} & \color{white}\textbf{局部收益} & \color{white}\textbf{不能覆盖}\\
+  S1 被动捕获 & 低速、低资源场景下路径短 & 速率、抓持与资源 Gate\\
+  \rowcolor{Mist}S2 速度匹配 & 降低接触瞬态 & 总角动量和执行器代价\\
+  S3a 轮组预置 & 改变捕获前动量分配 & 轮容量、方向扫掠与后续卸载\\
+  \rowcolor{Mist}ABORT & 防止无可行候选取得执行权 & 不是“算法失败”，而是正确边界\\
+\end{tabularx}
+
+% ---------------------------------------------------------------------------
+% Visual map 3
+% ---------------------------------------------------------------------------
+\clearpage
+\section*{路线图 C：在轨搭建状态机与九项裁决}
+\addcontentsline{toc}{section}{路线图 C：在轨搭建状态机与九项裁决}
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+  \node[stage,text width=42mm] (g) {GRASP MODULE};
+  \node[stage,text width=42mm,below=of g] (p) {MOVE TO PREASSEMBLY};
+  \node[phys,text width=42mm,below=of p] (a5) {APPROACH 5D};
+  \node[phys,text width=42mm,below=of a5] (align) {ALIGN};
+  \node[gate,text width=42mm,below=of align] (insert) {COMPLIANT INSERT};
+  \node[gate,text width=42mm,below=of insert] (lock) {LOCK 6D};
+  \node[safe,text width=42mm,below=of lock] (verify) {VERIFY ASSEMBLY\\九项单源 evaluator};
+  \node[stage,text width=42mm,below=of verify] (release) {RELEASE / RETREAT};
+  \foreach \a/\b in {g/p,p/a5,a5/align,align/insert,insert/lock,lock/verify,verify/release}
+    {\draw[arrow] (\a)--(\b);}
+  \node[safe,right=24mm of insert,text width=38mm] (engaged) {ENGAGED + 数据过期\\冻结保持 / 降载};
+  \node[safe,right=24mm of a5,text width=38mm] (preengage) {PREENGAGE + 退路安全\\受保护 BACKOFF};
+  \draw[fail] (insert)--(engaged);
+  \draw[fail] (a5)--(preengage);
+\end{tikzpicture}
+\end{center}
+
+\vspace{3mm}
+\noindent\begin{tabularx}{\linewidth}{Y Y Y}
+  \rowcolor{Navy}
+  \color{white}最终位置 / 姿态 / 插入深度 &
+  \color{white}锁扣几何 / 接触载荷 / 资源 &
+  \color{white}柔性 / provenance / 接触历史\\
+\end{tabularx}
+\vspace{3mm}
+\ClaimBox{Rose}{当前机器裁决：\stat{ASM00_AG0_BLOCKED_BY_INTERFACE}。
+HAG-A/B/I 缺失，接口参数与 raw-hash binding 未闭合，科学接口资格化未运行。}
+
+% ---------------------------------------------------------------------------
+% Body
+% ---------------------------------------------------------------------------
+\clearpage
+\input{chapter_body.tex}
+
+\end{document}

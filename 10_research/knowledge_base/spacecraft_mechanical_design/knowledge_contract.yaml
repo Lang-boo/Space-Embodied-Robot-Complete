@@ -1,0 +1,57 @@
+schema_version: spacecraft-mechanical-design-kb-v0.1
+knowledge_base_id: SPACECRAFT_MECHANICAL_DESIGN_KB
+created_on: "2026-07-24"
+status: LOCAL_ENGINEERING_KNOWLEDGE_BASE_READY
+authority: NAVIGATION_AND_DESIGN_TRANSFER_ONLY
+
+truth_order:
+  - HUMAN_AUTHORIZATION_AND_NAMED_GATE
+  - RAW_GATE_CONFIG_HASH_AND_EVIDENCE
+  - COORDINATE_FRAME_SSOT
+  - ACCEPTED_B601_URDF_STL_AND_A4_B1_SEAL
+  - STAGE1_LAYOUT_AND_MASS_REGISTRY
+  - OFFICIAL_STANDARD_OR_AGENCY_PRIMARY_SOURCE
+  - PEER_REVIEWED_OR_FIXED_OPEN_REFERENCE
+  - DERIVED_LOCAL_KNOWLEDGE_CARD
+  - VISUAL_NARRATIVE_OR_CONVERSATION_MEMORY
+
+evidence_states:
+  EVIDENCE_BOUND: exact_project_source_or_verified_primary_fact
+  DESIGN_PROPOSAL: project_owned_architecture_not_yet_physically_qualified
+  UNKNOWN_BLOCKED: required_truth_missing_and_must_not_be_guessed
+  EXCLUDED: deliberately_outside_current_active_model_or_scope
+
+source_tiers:
+  S1_STANDARD_PRIMARY: issued_standard_or_formal_specification
+  S2_AGENCY_PRIMARY: official_agency_mission_or_technical_page
+  S3_PEER_REVIEWED: peer_reviewed_article_or_archive
+  S4_FIXED_OPEN_REFERENCE: version_fixed_open_hardware_or_CAD_reference
+  S5_DERIVED_LOCAL: local_extraction_mapping_or_review
+
+allowed_operations:
+  - locate_and_summarize_bound_sources
+  - compare_source_patterns_without_scale_copy
+  - build_project_owned_design_proposals
+  - expose_conflicts_and_unknowns
+  - draft_taskbooks_interface_contracts_and_review_checklists
+  - prepare_human_gate_requests
+
+forbidden_operations:
+  - create_or_modify_CAD_without_named_human_gate
+  - change_URDF_geometry_config_gate_or_simulation
+  - infer_material_mass_com_inertia_load_or_strength_from_visuals
+  - convert_historical_case_success_into_project_evidence
+  - describe_OSAM1_as_active_or_completed_flight_demonstration
+  - describe_project_profile_as_12U_launch_compliant
+  - auto_close_unknowns_or_self_authorize_next_stage
+
+mandatory_output_fields:
+  - work_mode
+  - sources_read
+  - exact_status
+  - evidence_bound_facts
+  - design_proposals
+  - unknown_blockers
+  - prohibited_claims
+  - files_changed
+  - next_human_gate

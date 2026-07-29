@@ -1,0 +1,125 @@
+schema_version: spacecraft-mechanical-design-source-registry-v0.1
+updated_on: "2026-07-24"
+hash_algorithm: SHA-256
+
+sources:
+  - source_id: CDS_REV14_1_LOCAL
+    title: CubeSat Design Specification Rev. 14.1
+    source_tier: S1_STANDARD_PRIMARY
+    authority: CubeSat Program_Cal_Poly
+    local_path: 20_engineering/stage1_spacecraft_layout/01_standards/CubeSat_Design_Specification_Rev14_1_2022-02-09.pdf
+    url: https://www.cubesat.org/s/CDS-REV14_1-2022-02-09.pdf
+    sha256: 221FBBBD4F632B16F3E219D1A5E2C2B04E1998C12025B793E6DFC6181AF66B5D
+    acquisition_status: LOCAL_HASH_MATCH
+    extraction_status: PARTIAL_APPENDIX_B_DRAWING_TEXT_FAILED
+    usable_for: [initial_envelope_interface_keepout_mass_com_fit_check_rules]
+    not_usable_for: [claiming_launch_provider_compliance, unreviewed_appendix_B_dimensions]
+
+  - source_id: NASA_CUBESAT101_LOCAL
+    title: NASA CubeSat 101
+    source_tier: S2_AGENCY_PRIMARY
+    authority: NASA
+    local_path: 20_engineering/stage1_spacecraft_layout/01_standards/NASA_CubeSat_101_Basic_Concepts_First_Time_Developers.pdf
+    url: https://www3.nasa.gov/sites/default/files/atoms/files/nasa_csli_cubesat_101_508.pdf
+    sha256: 57D2783457CB94B69136476CA341DDF4C7DC23BF61682606E37A048E9E5AE592
+    acquisition_status: LOCAL_HASH_MATCH
+    usable_for: [systems_engineering_reviews_configuration_control_verification]
+    not_usable_for: [specific_V2_geometry_or_flight_qualification]
+
+  - source_id: NASA_SMALLSAT_SOA_2026_LOCAL
+    title: State-of-the-Art of Small Spacecraft Technology 2026
+    source_tier: S2_AGENCY_PRIMARY
+    authority: NASA Small Spacecraft Systems Virtual Institute
+    local_path: 20_engineering/stage1_spacecraft_layout/01_standards/NASA_Small_Spacecraft_Technology_SOA_2026.pdf
+    url: https://www.nasa.gov/smallsat-institute/sst-soa/
+    sha256: 3272266C06740C6FC9EE20AAC0EAB8A69FA1C8D6F3057B8D5CD7238D8B8D0AE0
+    acquisition_status: LOCAL_HASH_MATCH
+    web_verified_on: "2026-07-24"
+    usable_for: [primary_secondary_structure_distinction_modularity_mechanism_risk_technology_context]
+    not_usable_for: [copying_vendor_parameters_or_claiming_project_TRL]
+    recorded_conflict:
+      source_12U_dimension_mm: [226.3, 226.3, 366.0]
+      project_display_profile_mm: [340.5, 226.3, 226.3]
+      disposition: KEEP_PROJECT_PROFILE_NON_FLIGHT_AND_BLOCK_COMPLIANCE_CLAIM
+
+  - source_id: FRAME_SSOT
+    title: Coordinate Frame Definition v0
+    source_tier: S5_DERIVED_LOCAL
+    authority: PROJECT_SSOT
+    local_path: 20_engineering/stage1_spacecraft_layout/04_mass_inertia_budget/coordinate_frame_definition_v0.md
+    acquisition_status: LOCAL_CANONICAL
+    usable_for: [S_B_M_T_D_C_E_I_frames_and_transforms]
+    mandatory_correction:
+      robot_mount_transform: T_SM
+      T_SB_meaning: S_to_free_flyer_base_B
+
+  - source_id: A4_B1_V1_SEAL
+    title: A4-B1 Engineering Visual CAD evidence seal
+    source_tier: S5_DERIVED_LOCAL
+    authority: PROJECT_ENGINEERING_EVIDENCE
+    local_path: 20_engineering/cad/Space_Embodied_Robot_CAD_V1_0/evidence/evidence_seal_manifest.csv
+    sha256: dce2b66ac9f60a32329388c4579fec8d7174b7be3c1dfc60dccc716c7a8969f0
+    acquisition_status: LOCAL_SEALED_43_OF_43
+    usable_for: [V1_visual_geometry_identity_and_integrity]
+    not_usable_for: [strength_dynamics_collision_safety_manufacturing_flight]
+
+  - source_id: ORESAT_STRUCTURE_FIXED
+    title: OreSat Structure legacy SolidWorks repository
+    source_tier: S4_FIXED_OPEN_REFERENCE
+    authority: Portland_State_Aerospace_Society
+    local_path: 80_third_party/external/spacecraft_layout_refs/oresat/oresat-structure
+    url: https://github.com/oresat/oresat-structure
+    local_head: 4c02299f908e
+    license: CERN_OHL_S_v2
+    acquisition_status: LOCAL_SHALLOW_CLONE_FIXED
+    upstream_status: DEPRECATED_SOLIDWORKS_REPOSITORY_MOVED_TO_ONSHAPE
+    usable_for: [legacy_frame_card_backplane_equipment_mount_and_CAD_organization_patterns]
+    not_usable_for: [direct_copy_as_project_design_current_upstream_truth_mass_or_flight_authority]
+
+  - source_id: NASA_OSAM1_CURRENT_STATUS
+    title: On-orbit Servicing Assembly and Manufacturing 1
+    source_tier: S2_AGENCY_PRIMARY
+    authority: NASA
+    url: https://www.nasa.gov/mission/on-orbit-servicing-assembly-and-manufacturing-1/
+    web_verified_on: "2026-07-24"
+    acquisition_status: ONLINE_PRIMARY_VERIFIED
+    program_status: CANCELLED_ORDERLY_SHUTDOWN
+    usable_for: [historical_status_and_architecture_context]
+    not_usable_for: [active_program_claim_completed_flight_demonstration_project_evidence]
+
+  - source_id: NASA_OSAM1_CDR_ARCHITECTURE
+    title: NASA OSAM-1 Critical Design Review architecture
+    source_tier: S2_AGENCY_PRIMARY
+    authority: NASA
+    url: https://www.nasa.gov/technology/nasas-robotic-osam-1-mission-completes-its-critical-design-review/
+    web_verified_on: "2026-07-24"
+    acquisition_status: ONLINE_PRIMARY_VERIFIED_HISTORICAL
+    usable_for: [bus_servicing_payload_robot_tools_vision_ground_system_decomposition]
+    not_usable_for: [scale_copy_flight_success_or_current_program_status]
+
+  - source_id: JAXA_ETS_VII
+    title: Engineering Test Satellite VII KIKU-7
+    source_tier: S2_AGENCY_PRIMARY
+    authority: JAXA
+    url: https://global.jaxa.jp/projects/sat/ets7/index.html
+    web_verified_on: "2026-07-24"
+    acquisition_status: ONLINE_PRIMARY_VERIFIED_HISTORICAL
+    usable_for: [chaser_target_rendezvous_docking_space_robotics_and_ground_operations_roles]
+    not_usable_for: [12U_scale_copy_current_hardware_or_project_performance_proof]
+
+  - source_id: DLR_DEOS
+    title: TECSAS DEOS
+    source_tier: S2_AGENCY_PRIMARY
+    authority: DLR
+    url: https://www.dlr.de/de/rm/forschung/projekte/abgeschlossene-projekte/tecsas-deos
+    web_verified_on: "2026-07-24"
+    acquisition_status: ONLINE_PRIMARY_VERIFIED_HISTORICAL_COMPLETED_PROJECT_PAGE
+    usable_for: [mission_phase_decomposition_capture_stabilization_free_flying_free_floating_distinction]
+    not_usable_for: [completed_flight_demonstration_or_project_design_truth]
+
+derived_local_sources:
+  - 20_engineering/stage1_spacecraft_layout/01_standards/cubesat_design_constraints_extracted.md
+  - 20_engineering/stage1_spacecraft_layout/01_standards/nasa_smallsat_soa_subsystem_extracted.md
+  - 20_engineering/stage1_spacecraft_layout/03_mechanical_layout_notes/servicer_12U_layout_baseline_v0.md
+  - 20_engineering/stage1_spacecraft_layout/03_mechanical_layout_notes/robot_mount_adapter_requirements_v0.md
+  - 10_research/space_embodied_robotics/comp_prot_03_a4_b1_engineering_visual_cad/a4_b1_verification_report.md

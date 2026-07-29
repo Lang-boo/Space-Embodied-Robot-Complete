@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc">
+  <title id="title">Space Embodied Robot 项目系统架构</title>
+  <desc id="desc">展示 12U 服务航天器、B601、视觉、候选 Agent、动力学工具、SAFE-00 和离线回放之间的证据流，并标注当前状态。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#1E3A5F"/>
+    </marker>
+    <marker id="arrowDash" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#666666"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1E3A5F" flood-opacity="0.15"/>
+    </filter>
+    <style>
+      .title { font: 700 34px Arial, "Microsoft YaHei", sans-serif; fill: #1E3A5F; }
+      .subtitle { font: 400 17px Arial, "Microsoft YaHei", sans-serif; fill: #475569; }
+      .boxTitle { font: 700 21px Arial, "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .body { font: 400 15px Arial, "Microsoft YaHei", sans-serif; fill: #293241; }
+      .small { font: 400 13px Arial, "Microsoft YaHei", sans-serif; fill: #475569; }
+      .chip { font: 700 13px Arial, "Microsoft YaHei", sans-serif; }
+      .label { font: 700 14px Arial, "Microsoft YaHei", sans-serif; fill: #1E3A5F; }
+      .arrow { stroke: #1E3A5F; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .arrowDash { stroke: #666666; stroke-width: 2.5; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrowDash); }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="#F8FAFC"/>
+  <rect x="0" y="0" width="1400" height="94" fill="#1E3A5F"/>
+  <text x="70" y="52" class="title" fill="#ffffff">Space Embodied Robot 项目系统架构</text>
+  <text x="70" y="78" class="subtitle" fill="#E5E7EB">物理对象 → 候选生成 → 动力学求值 → fail-closed 安全裁决 → 离线解释</text>
+
+  <text x="70" y="135" class="label">物理与观测层</text>
+
+  <g filter="url(#shadow)">
+    <rect x="70" y="160" width="350" height="160" rx="16" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <rect x="70" y="160" width="350" height="48" rx="16" fill="#0072B2"/>
+    <rect x="70" y="192" width="350" height="16" fill="#0072B2"/>
+    <text x="95" y="191" class="boxTitle">12U 级服务航天器</text>
+    <text x="95" y="235" class="body">三舱框—纵梁—甲板拓扑</text>
+    <text x="95" y="261" class="body">姿轨控 / 能源 / 计算 / 安装面</text>
+    <rect x="95" y="280" width="216" height="25" rx="12" fill="#FCE7D6"/>
+    <text x="108" y="298" class="chip" fill="#8A3B00">CAD 基线存在｜物理资格 HOLD</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="525" y="160" width="350" height="160" rx="16" fill="#ffffff" stroke="#009E73" stroke-width="3"/>
+    <rect x="525" y="160" width="350" height="48" rx="16" fill="#009E73"/>
+    <rect x="525" y="192" width="350" height="16" fill="#009E73"/>
+    <text x="550" y="191" class="boxTitle">B601 机械臂</text>
+    <text x="550" y="235" class="body">accepted URDF：6R + 1 fixed + 2P</text>
+    <text x="550" y="261" class="body">vendor CAD：真实几何参考</text>
+    <rect x="550" y="280" width="261" height="25" rx="12" fill="#FCE7D6"/>
+    <text x="563" y="298" class="chip" fill="#8A3B00">URDF 接受｜原生完整运动链 HOLD</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="980" y="160" width="350" height="160" rx="16" fill="#ffffff" stroke="#56B4E9" stroke-width="3"/>
+    <rect x="980" y="160" width="350" height="48" rx="16" fill="#397FA7"/>
+    <rect x="980" y="192" width="350" height="16" fill="#397FA7"/>
+    <text x="1005" y="191" class="boxTitle">视觉与状态估计</text>
+    <text x="1005" y="235" class="body">平台相机粗定位 + 腕部近距感知</text>
+    <text x="1005" y="261" class="body">输出位姿、转速、不确定性和时效</text>
+    <rect x="1005" y="280" width="195" height="25" rx="12" fill="#E8E1F2"/>
+    <text x="1018" y="298" class="chip" fill="#5B3A77">接口规划｜真实闭环 PLANNED</text>
+  </g>
+
+  <path d="M420 240 L505 240" class="arrow"/>
+  <path d="M875 240 L960 240" class="arrow"/>
+  <text x="445" y="224" class="small">结构耦合</text>
+  <text x="905" y="224" class="small">观测</text>
+
+  <text x="70" y="380" class="label">决策与证据层</text>
+
+  <g filter="url(#shadow)">
+    <rect x="100" y="410" width="315" height="180" rx="16" fill="#ffffff" stroke="#CC79A7" stroke-width="3"/>
+    <rect x="100" y="410" width="315" height="48" rx="16" fill="#9B5E82"/>
+    <rect x="100" y="442" width="315" height="16" fill="#9B5E82"/>
+    <text x="125" y="441" class="boxTitle">具身智能候选 Agent</text>
+    <text x="125" y="486" class="body">任务解释 / 候选技能 / 工具计划</text>
+    <text x="125" y="512" class="body">失败恢复 / 证据需求</text>
+    <text x="125" y="538" class="body">不直接输出力矩或推进器命令</text>
+    <rect x="125" y="552" width="122" height="24" rx="12" fill="#E8E1F2"/>
+    <text x="143" y="569" class="chip" fill="#5B3A77">状态：PLANNED</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="540" y="390" width="360" height="220" rx="16" fill="#ffffff" stroke="#0072B2" stroke-width="3"/>
+    <rect x="540" y="390" width="360" height="50" rx="16" fill="#0072B2"/>
+    <rect x="540" y="424" width="360" height="16" fill="#0072B2"/>
+    <text x="565" y="422" class="boxTitle">Physics / Dynamics Tools</text>
+    <text x="565" y="470" class="body">sim_10：任务可行域</text>
+    <text x="810" y="470" class="chip" fill="#006647">PASS*</text>
+    <text x="565" y="500" class="body">sim_11：有限接触带宽与柔性侧证据</text>
+    <text x="810" y="500" class="chip" fill="#8A3B00">PROVISIONAL</text>
+    <text x="565" y="530" class="body">sim_12：binding-gate 策略选择</text>
+    <text x="810" y="530" class="chip" fill="#006647">PASS*</text>
+    <text x="565" y="565" class="small">* 仅在冻结适用域内；不等于全系统 PASS</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1025" y="410" width="275" height="180" rx="16" fill="#ffffff" stroke="#E69F00" stroke-width="3"/>
+    <rect x="1025" y="410" width="275" height="48" rx="16" fill="#A86F00"/>
+    <rect x="1025" y="442" width="275" height="16" fill="#A86F00"/>
+    <text x="1050" y="441" class="boxTitle">SAFE-00</text>
+    <text x="1050" y="486" class="body">UNKNOWN 永不直接 ALLOW</text>
+    <text x="1050" y="512" class="body">证据哈希 / 时效 / 适用域</text>
+    <rect x="1050" y="535" width="218" height="25" rx="12" fill="#FFF0C7"/>
+    <text x="1063" y="553" class="chip" fill="#704B00">PASS｜PENDING REVIEW</text>
+    <text x="1050" y="579" class="small">next_stage_authorized = false</text>
+  </g>
+
+  <path d="M415 500 L520 500" class="arrow"/>
+  <path d="M900 500 L1005 500" class="arrow"/>
+  <text x="438" y="483" class="small">候选动作</text>
+  <text x="924" y="483" class="small">证据包</text>
+
+  <path d="M1155 320 C1155 350, 850 350, 850 380" class="arrowDash"/>
+  <text x="980" y="349" class="small">观测与不确定性</text>
+  <path d="M700 320 L700 370" class="arrowDash"/>
+  <text x="715" y="351" class="small">运动学/质量/几何状态</text>
+
+  <text x="70" y="665" class="label">当前输出层</text>
+  <g filter="url(#shadow)">
+    <rect x="190" y="690" width="1020" height="105" rx="18" fill="#ffffff" stroke="#1E3A5F" stroke-width="3"/>
+    <text x="225" y="730" style="font:700 22px Arial,'Microsoft YaHei',sans-serif;fill:#1E3A5F">确定性离线证据回放</text>
+    <rect x="545" y="708" width="132" height="42" rx="21" fill="#DDF4EB" stroke="#009E73" stroke-width="2"/>
+    <text x="575" y="736" class="chip" fill="#006647">EXECUTE</text>
+    <rect x="700" y="708" width="132" height="42" rx="21" fill="#FFF0C7" stroke="#E69F00" stroke-width="2"/>
+    <text x="731" y="736" class="chip" fill="#704B00">MODIFY</text>
+    <rect x="855" y="708" width="132" height="42" rx="21" fill="#FBE2D8" stroke="#D55E00" stroke-width="2"/>
+    <text x="890" y="736" class="chip" fill="#8A2E00">ABORT</text>
+    <text x="545" y="776" class="body">标签用于解释，不等于动作已执行。</text>
+    <rect x="1005" y="754" width="175" height="27" rx="13" fill="#FBE2D8"/>
+    <text x="1019" y="773" class="chip" fill="#8A2E00">NO COMMAND OUTPUT</text>
+  </g>
+  <path d="M1162 590 L1162 675 L1030 675 L1030 690" class="arrow"/>
+
+  <text x="70" y="836" class="small">状态快照：2026-07-29｜颜色之外均有文字状态标签｜所有 PASS 受各自 Gate 适用域约束</text>
+</svg>
+

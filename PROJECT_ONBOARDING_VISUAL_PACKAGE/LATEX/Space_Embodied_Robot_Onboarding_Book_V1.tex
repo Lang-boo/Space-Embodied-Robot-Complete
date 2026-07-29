@@ -1,0 +1,674 @@
+\documentclass[10.5pt,a4paper,landscape,fontset=none]{ctexart}
+
+\usepackage[margin=13mm,headheight=21pt,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{lastpage}
+\usepackage{seqsplit}
+
+\setmainfont{Microsoft YaHei}
+\setsansfont{Microsoft YaHei}
+\setmonofont{Consolas}[Scale=0.91]
+\setCJKmainfont{Microsoft YaHei}
+\setCJKsansfont{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{Navy}{HTML}{0D2A4A}
+\definecolor{Blue}{HTML}{1F5F99}
+\definecolor{Cyan}{HTML}{2A9D8F}
+\definecolor{Orange}{HTML}{E58A2B}
+\definecolor{Red}{HTML}{C83E4D}
+\definecolor{Ink}{HTML}{1C2633}
+\definecolor{Slate}{HTML}{556575}
+\definecolor{Mist}{HTML}{EDF3F8}
+\definecolor{PaleBlue}{HTML}{E5F0F8}
+\definecolor{PaleCyan}{HTML}{E5F5F2}
+\definecolor{PaleOrange}{HTML}{FFF1DE}
+\definecolor{PaleRed}{HTML}{FBE8EA}
+\definecolor{Rule}{HTML}{C9D4DF}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Blue,
+  urlcolor=Blue,
+  pdfauthor={Space Embodied Robot Project},
+  pdftitle={PROJECT ONBOARDING VISUAL PACKAGE V1.0},
+  pdfsubject={项目整体研究思路与现状盘点},
+  pdfkeywords={space embodied robot, 12U, B601, B5.1, onboarding}
+}
+
+\graphicspath{{../FIGURES/}{../ASSETS/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.34}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.28em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.28em,topsep=0.25em}
+\captionsetup{font=small,labelfont=bf,textfont={color=Slate},skip=4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Navy}\textbf{SPACE EMBODIED ROBOT}}
+\fancyhead[R]{\small\color{Slate}TECHNICAL ONBOARDING PACKAGE}
+\fancyfoot[L]{\scriptsize\color{Slate}Navigation layer only · machine Gate JSON remains controlling authority}
+\fancyfoot[R]{\scriptsize\color{Navy}\textbf{\thepage\ /\ \pageref*{LastPage}}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+\tcbset{
+  enhanced,
+  boxrule=0pt,
+  arc=2mm,
+  left=4mm,
+  right=4mm,
+  top=3mm,
+  bottom=3mm
+}
+
+\newcommand{\stat}[1]{%
+  \begingroup\ttfamily\scriptsize
+  \expandafter\seqsplit\expandafter{\detokenize{#1}}%
+  \endgroup
+}
+\newcommand{\claim}[1]{%
+  \tikz[baseline=(X.base)]\node[
+    fill=PaleRed,draw=Red!30,rounded corners=2pt,
+    inner xsep=4pt,inner ysep=2pt,text=Red,font=\bfseries\scriptsize
+  ](X){\detokenize{#1}};%
+}
+\newcommand{\tagblue}[1]{%
+  \tikz[baseline=(X.base)]\node[
+    fill=PaleBlue,rounded corners=2pt,
+    inner xsep=4pt,inner ysep=2pt,text=Blue,font=\bfseries\scriptsize
+  ](X){#1};%
+}
+\newcommand{\PageTitle}[3]{%
+  \vspace*{-1mm}
+  {\color{Blue}\bfseries\large #1}\hspace{3mm}%
+  {\color{Navy}\bfseries\fontsize{19}{22}\selectfont #2}\par
+  \vspace{1mm}
+  {\color{Slate}\small #3}\par
+  \vspace{2.5mm}
+  {\color{Blue}\rule{\linewidth}{1.2pt}}\par
+  \vspace{3mm}
+}
+\newcommand{\ChapterPage}[3]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{section}{#2}
+  \PageTitle{#1}{#2}{#3}
+}
+\newcommand{\DetailPage}[3]{%
+  \clearpage
+  \PageTitle{#1}{#2}{#3}
+}
+\newcommand{\FigurePage}[2]{%
+  \begin{center}
+    \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{#1}
+    \captionof{figure}{#2}
+  \end{center}
+}
+\newcommand{\Metric}[4]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1]
+    {\color{Navy}\bfseries\fontsize{19}{22}\selectfont #2}\par
+    {\color{Ink}\bfseries #3}\par
+    {\color{Slate}\small #4}
+  \end{tcolorbox}
+}
+\newcommand{\StatusBox}[3]{%
+  \begin{tcolorbox}[colback=#1,colframe=#1]
+    {\color{Navy}\bfseries #2}\par
+    {\color{Ink}\small #3}
+  \end{tcolorbox}
+}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% 01 — Cover
+% ---------------------------------------------------------------------------
+\thispagestyle{empty}
+\pdfbookmark[0]{封面}{cover}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Navy] (current page.north west) rectangle ([xshift=108mm]current page.south west);
+  \fill[Blue] ([xshift=108mm]current page.north west) rectangle ([xshift=112mm]current page.south west);
+\end{tikzpicture}
+\begin{minipage}[t][0.90\textheight][c]{0.34\linewidth}
+  \color{white}
+  {\small\bfseries PROJECT ONBOARDING VISUAL PACKAGE}\par
+  \vspace{9mm}
+  {\fontsize{32}{36}\selectfont\bfseries Space\\[2mm]Embodied\\[2mm]Robot}\par
+  \vspace{7mm}
+  {\fontsize{15}{20}\selectfont 自由漂浮空间服务航天器\\具身智能机械臂系统}\par
+  \vspace{7mm}
+  {\small Technical Onboarding Package\\项目研究思路与现状盘点}\par
+  \vspace{9mm}
+  \begin{tcolorbox}[colback=white!10,colframe=white!15,boxrule=0.4pt]
+    {\scriptsize CURRENT MACHINE VERDICT}\par
+    {\ttfamily\bfseries\small B51\_REVISE\_INTERFACE\_COLLISION}
+  \end{tcolorbox}
+  \vfill
+  {\small V1.0 · 2026-07-29}\par
+\end{minipage}
+\hfill
+\begin{minipage}[t][0.90\textheight][c]{0.59\linewidth}
+  \begin{center}
+    \includegraphics[width=\linewidth,height=0.77\textheight,keepaspectratio]{Cover_Hero.png}
+  \end{center}
+  \vspace{2mm}
+  {\small\color{Slate}\textbf{定位：}动力学证据脊柱已建立；机械接口与原生运动仍是控制性阻塞；具身智能属于 Future Work。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 02 — Reading map
+% ---------------------------------------------------------------------------
+\ChapterPage{00}{阅读地图 / Contents}{先建立真值层级，再沿“问题—证据—Gate—行动”阅读。}
+\begin{minipage}[t]{0.61\linewidth}
+  \begin{tabularx}{\linewidth}{C{10mm} Y C{23mm}}
+    \rowcolor{Navy}
+    \color{white}\textbf{\#} & \color{white}\textbf{章节} & \color{white}\textbf{建议页}\\
+    01 & 研究思路：从捕获到稳定 & 4--5\\
+    \rowcolor{Mist}02 & 12U 航天器系统构成 & 6--7\\
+    03 & B601 机械臂：几何、状态与权威 & 8--9\\
+    \rowcolor{Mist}04 & 数字线程 & 10--11\\
+    05 & B5.1 Gate Dashboard & 12--13\\
+    \rowcolor{Mist}06 & 问题图谱：H10 / G3 / H9 & 14--15\\
+    07 & B5.2 / B5.1R1 Phase 1 路线图 & 16--17\\
+    \rowcolor{Mist}08 & Future Work：Physics-Gated Loop & 18--19\\
+    09 & 团队角色与接口 & 20--21\\
+    \rowcolor{Mist}10 & 六条工程规则与真值纪律 & 22--23\\
+    A--B & 研究证据、溯源与声明 & 24--26\\
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+  \StatusBox{PaleRed}{阅读纪律}{任何摘要、图示、报告与机器 Gate JSON 冲突时，以机器 Gate JSON 为准。}
+  \StatusBox{PaleBlue}{标签区别}{父级机器裁决为 \stat{B51_REVISE_INTERFACE_COLLISION}；任务追踪别名 \stat{B5.1_REVISE_INTERFACE_COLLISION} 只用于核对。}
+  \StatusBox{PaleCyan}{真值索引}{本包生成时复核结果：\textbf{69/69 MATCH}。它证明索引一致，不自动关闭任何 FAIL / HOLD。}
+  \StatusBox{PaleOrange}{阅读捷径}{决策者先读第 3、12--17、26 页；机械负责人读第 6--17 页；算法负责人读第 10--11、18--19、24--25 页。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 03 — Executive summary
+% ---------------------------------------------------------------------------
+\ChapterPage{00}{执行摘要 · 一页看懂项目}{研究对象、已建立证据、当前阻塞与下一阶段边界。}
+\begin{minipage}[t]{0.67\linewidth}
+  \begin{tcolorbox}[colback=Mist]
+    \textbf{核心问题}\quad
+    自由漂浮服务星抓取翻滚非合作目标后，系统是否仍能稳定、是否超出执行器资源、
+    是否激发柔性结构，并能否把这些结果前置为抓取策略约束。
+  \end{tcolorbox}
+  \vspace{2mm}
+  \begin{tabularx}{\linewidth}{Y Y}
+    \Metric{PaleBlue}{3.06°/s}{捕获后残余角速度}{捕获不等于消旋。}
+    &
+    \Metric{PaleRed}{3.65 N·m·s}{组合体角动量}{约为轮组容量的 12×；150 kg 碎片需推力器。}
+    \\
+    \Metric{PaleOrange}{19.20°}{臂致基座姿态扰动}{自由漂浮臂—基座耦合不可忽略。}
+    &
+    \Metric{PaleOrange}{≈92×}{柔性激振放大}{LIMITED；模态参数仍含占位。}
+    \\
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\linewidth}
+  \Metric{PaleRed}{H10 0/28}{接口闭合}{28 行未闭合；其中 8 项不可接受碰撞。}
+  \StatusBox{PaleCyan}{已经建立}{sim\_05/06/08 等形成动力学证据脊柱；数字线程的权威分层已明确。}
+  \StatusBox{PaleRed}{控制性阻塞}{G2 几何冲突；G3 原生 6R+1F+2P 运动缺失；G4 收拢/释放物理接口未闭合。}
+  \StatusBox{PaleOrange}{当前执行上限}{\stat{PHASE1_IN_PROGRESS_FAIL_CLOSED}。人工授权只允许隔离返工，不升级父级 Gate。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 04–05 — Research idea
+% ---------------------------------------------------------------------------
+\ChapterPage{01 ·}{研究思路：从捕获到稳定}{把“能抓到”转化为“抓后可稳定、资源可承受、证据可复核”。}
+\FigurePage{Figure_01_System_Overview.png}{项目研究主线：从非合作目标的捕获后残余运动，推导到受物理 Gate 约束的预见式具身抓取。}
+
+\DetailPage{01}{研究主线的工程解释}{每一层都必须产生可追溯的输入、输出、假设与裁决。}
+\begin{minipage}[t]{0.57\linewidth}
+  \begin{enumerate}
+    \item \textbf{捕获并不是终点。} sim\_06 中目标初始角速度为 3°/s，捕获后组合体仍为 3.06°/s。
+    \item \textbf{资源必须前置。} sim\_08 给出 \(|H_c|=3.65\,\mathrm{N\,m\,s}\)，约为轮组容量的 12 倍；单靠反作用轮无法完成该工况消旋。
+    \item \textbf{自由漂浮耦合必须显式建模。} sim\_05 的臂致基座姿态扰动达到 19.20°，固定基座直觉不能直接迁移。
+    \item \textbf{柔性风险不能用漂亮曲线掩盖。} sim\_07 的约 92× 放大是 LIMITED 结论，模态参数仍含占位。
+    \item \textbf{最终目标是策略前置约束。} 感知和候选抓取必须先经过 Physics Tool 与 SAFE 门，再允许执行。
+  \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.40\linewidth}
+  \StatusBox{PaleBlue}{问题链}{目标翻滚 → 捕获冲量 → 组合体角动量 → 基座扰动/柔性激振 → 执行器饱和与安全边界。}
+  \StatusBox{PaleCyan}{证据链}{CAD/接口合同 → accepted URDF → MuJoCo/动力学模型 → 参数卡 → Gate JSON → 可复核报告。}
+  \StatusBox{PaleOrange}{决策链}{候选抓取 → 资源/稳定/接触评估 → SAFE / HOLD / REPEAT → 执行或回退。}
+  \StatusBox{PaleRed}{不得越界}{当前报告只描述已存在证据与计划，不把 Future Work 写成已实现系统。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 06–07 — Spacecraft
+% ---------------------------------------------------------------------------
+\ChapterPage{02 ·}{12U 航天器系统构成}{展示内部工程样机的系统关系，同时保留外部标准与物理证据缺口。}
+\FigurePage{Figure_02_Spacecraft_Composition.png}{12U-class 服务星组成与当前机械边界；工程装配图不代表 CDS/deployer 或飞行鉴定。}
+
+\DetailPage{02}{构型现状与声明边界}{“打开、装配、渲染成功”不是接口闭合、载荷闭合或飞行合格。}
+\small
+\begin{tabularx}{\linewidth}{L{28mm} Y L{42mm} Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{对象} & \color{white}\textbf{事实} &
+  \color{white}\textbf{状态} & \color{white}\textbf{边界}\\
+  构型 & 12U-class 内部工程样机 &
+  \stat{HOLD / UNSOURCED_BLOCKED} &
+  未绑定外部 CDS/deployer 规范。\\
+  \rowcolor{Mist}
+  V2.2 原生 CAD & 冻结工程基线与对照证据 &
+  \stat{FROZEN / LIMITED} &
+  装配打开和静态渲染不等于接口闭合。\\
+  太阳翼收拢 & 238.3 mm \(>\) 226.3 mm；root 下界 302.3 mm \(>\) 226.3 mm &
+  \stat{FAIL / HOLD} &
+  必须保留超宽负结果。\\
+  \rowcolor{Mist}
+  质量/惯量 & B601 accepted URDF 质量 4.6955559493429862 kg &
+  \stat{PASS authority} &
+  整星物理 BOM、载荷与材料仍为 PLACEHOLDER/TBD。\\
+  机械臂集成 & B5.1 G2 几何冲突，G3/G4 HOLD &
+  \stat{BLOCKED} &
+  当前最大工程阻塞面。\\
+  \rowcolor{Mist}
+  飞行/制造声明 & 没有被当前证据授权 &
+  \stat{NOT AUTHORIZED} &
+  NOT\_COMPLETE / NOT\_FLIGHT\_READY / NOT\_MANUFACTURING\_READY。\\
+\end{tabularx}
+\vfill
+\begin{tcolorbox}[colback=PaleRed]
+  \textbf{控制性结论：}物理 12U 构型、外部 deployer/CDS 合规、整星物理质量/惯量、载荷与鉴定，
+  在来源证据被正式准入前继续保持 BLOCKED。
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------------
+% 08–09 — B601
+% ---------------------------------------------------------------------------
+\ChapterPage{03 ·}{B601 机械臂：几何、状态与权威}{区分动力学权威、几何参考、静态状态与连续原生运动证据。}
+\FigurePage{Figure_03_B601_Structure_States.png}{B601 的 vendor q0、STOW、展开与安装参考状态；静态视图不构成原生连续运动证据。}
+
+\DetailPage{03}{B601 的权威分层与当前缺口}{同一对象在几何、质量、拓扑和运动上的权威来源不同。}
+\begin{minipage}[t]{0.58\linewidth}
+  \begin{tabularx}{\linewidth}{L{30mm} Y L{38mm}}
+    \rowcolor{Navy}
+    \color{white}\textbf{维度} & \color{white}\textbf{控制源} & \color{white}\textbf{可给出的信用}\\
+    质量/质心/惯量 & accepted URDF & 动力学最高权威；质量 4.6955559493429862 kg。\\
+    \rowcolor{Mist}
+    运动拓扑 & accepted URDF & \(6R+1\ fixed+2P\)；不得由视觉 CAD 覆盖。\\
+    安装/布局意图 & 冻结 V2.2/V2.2\_NATIVE CAD & 仅给设计意图和负结果证据。\\
+    \rowcolor{Mist}
+    外形参考 & vendor STEP / 厂商资料 & 视觉几何参考，不给质量、运动或鉴定信用。\\
+    原生连续运动 & accepted 原生装配 + T005 & 当前缺失，故 G3 保持 HOLD。\\
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.39\linewidth}
+  \StatusBox{PaleRed}{G2}{28/28 H10 行仍 open，8 项为 \stat{UNACCEPTABLE_COLLISION}。}
+  \StatusBox{PaleOrange}{G3}{没有 accepted 完整 \(6R+1F+2P\) 原生运动；2P、零位与限位 mate 缺失。}
+  \StatusBox{PaleOrange}{G4}{收拢支承、释放与载荷路径仍为合同级，物理鉴定未闭合。}
+  \StatusBox{PaleBlue}{静态视图的正确用法}{用于沟通状态、坐标与构型；不得写成“连续运动已验证”或“安全收拢已闭合”。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 10–11 — Digital thread
+% ---------------------------------------------------------------------------
+\ChapterPage{04 ·}{数字线程}{CAD→STEP→URDF→MuJoCo→Isaac→Agent；每层只获得其证据允许的信用。}
+\FigurePage{Figure_04_Digital_Thread.png}{CAD→STEP→URDF→MuJoCo→Isaac→Agent 数字线程及 L0/L1/L2 权威分层。}
+
+\DetailPage{04}{权威层级与冲突处理}{导航包处于 L4，不得反向覆盖 L0/L1 的机器裁决。}
+\begin{minipage}[t]{0.62\linewidth}
+  \begin{tabularx}{\linewidth}{C{13mm} L{58mm} Y}
+    \rowcolor{Navy}
+    \color{white}\textbf{层级} & \color{white}\textbf{控制源} & \color{white}\textbf{使用规则}\\
+    L0 & 机器 Gate JSON / accepted URDF & 科学裁决与动力学最高权威。\\
+    \rowcolor{Mist}
+    L1 & 冻结接口合同、B51/B51R1 Gate & 接口、坐标系、授权与裁决。\\
+    L2 & 冻结 V2.2/V2.2\_NATIVE CAD 证据 & 布局、安装、载荷路径设计意图以及负结果。\\
+    \rowcolor{Mist}
+    L3 & vendor STEP 与厂商资料 & 视觉几何参考，不给质量、运动、鉴定信用。\\
+    L4 & 图示、摘要、导航包 & 只做沟通，不产生或升级 Gate。\\
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\linewidth}
+  \StatusBox{PaleBlue}{冲突算法}{先识别争议维度 → 找到该维度控制源 → 核对哈希/版本 → 记录冲突 → 让低层级产物回退。}
+  \StatusBox{PaleCyan}{69/69 MATCH}{说明本包生成时引用索引与控制记录一致；不等于 G2/G3/G4 被关闭。}
+  \StatusBox{PaleRed}{失效传播}{accepted URDF 或冻结基线若被未授权修改，下游仿真、图表、报告与 Gate 证据必须重判。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 12–13 — Gate dashboard
+% ---------------------------------------------------------------------------
+\ChapterPage{05 ·}{B5.1 Gate Dashboard}{G2 是当前控制性失败；其他 HOLD 不能覆盖该 FAIL。}
+\FigurePage{Figure_05_Gate_Status.png}{B5.1 G0–G7 机器 Gate 状态；本页仅可视化，不改变原始裁决。}
+
+\DetailPage{05}{G0–G7 机器状态解释}{状态文本保持原文；工程解释不提升证据等级。}
+\small
+\begin{tabularx}{\linewidth}{C{11mm} L{83mm} Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{Gate} & \color{white}\textbf{机器状态原文} & \color{white}\textbf{工程解释}\\
+  G0 & \stat{PASS} & 基线封存与源哈希保持；仅排除基线污染。\\
+  \rowcolor{Mist}
+  G1 & \stat{HOLD_HUMAN_DECISION_REQUIRED} & H9 / Mode A–B 仍需人工决策；未绑定 launcher/deployer ICD。\\
+  G2 & \stat{FAIL_GEOMETRY_REDESIGN_REQUIRED} & 28/28 H10 open；8 项不可接受碰撞；必须重做接口几何。\\
+  \rowcolor{Mist}
+  G3 & \stat{HOLD_NO_ACCEPTED_6R_RUN_2P_AND_NATIVE_LIMIT_MATES_MISSING} &
+  无 accepted 完整 \(6R+1F+2P\) 原生运动；2P、零位与限位 mate 缺失。\\
+  G4 & \stat{HOLD_PHYSICAL_RESTRAINT_AND_RELEASE_INTERFACE} &
+  收拢支承、释放与载荷路径仅合同级；物理鉴定未闭合。\\
+  \rowcolor{Mist}
+  G5 & \stat{HOLD_NOT_RUN} & 受 G2/G3/G4 阻塞，连续间隙尚未运行。\\
+  G6 & \stat{HOLD_NOT_RUN} & 单元载荷、模态、屈曲与连接刚度证据尚未运行。\\
+  \rowcolor{Mist}
+  G7 & \stat{HOLD_PARTIAL_DIGITAL_THREAD} &
+  accepted URDF 质量保持，但 CAD\(\leftrightarrow\)URDF 全拓扑与交付线程未闭合。\\
+\end{tabularx}
+\vfill
+\begin{center}
+  \claim{NOT_COMPLETE}\quad
+  \claim{NOT_FLIGHT_READY}\quad
+  \claim{NOT_MANUFACTURING_READY}\quad
+  \claim{NO_LAUNCH_QUALIFICATION}
+\end{center}
+
+% ---------------------------------------------------------------------------
+% 14–15 — Problem map
+% ---------------------------------------------------------------------------
+\ChapterPage{06 ·}{问题图谱：H10 / G3 / H9}{接口几何、原生运动与架构决策共同形成阻塞网络。}
+\FigurePage{Figure_09_Problem_Map.png}{当前问题图谱：H10、G3 与 H9 共同阻塞，G4 决定收拢/释放物理边界。}
+
+\DetailPage{06}{问题账本与关闭标准}{只有逐项满足关闭标准，才允许重裁相应 Gate。}
+\small
+\begin{tabularx}{\linewidth}{L{39mm} L{62mm} Y Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{问题} & \color{white}\textbf{当前状态} &
+  \color{white}\textbf{证据} & \color{white}\textbf{关闭标准}\\
+  H10 · 接口证据账本 & \stat{H10_OPEN_0_OF_28} &
+  28 unresolved；8 unacceptable collision &
+  逐行 exact-BREP before/after 闭包。\\
+  \rowcolor{Mist}
+  G3 · 原生运动 & \stat{HOLD_NO_ACCEPTED_6R_RUN_2P_AND_NATIVE_LIMIT_MATES_MISSING} &
+  无原生 \(6R+1F+2P\) accepted 装配；T005 未运行 &
+  建成可复位原生关节并完成 T005-A/B/C。\\
+  H9 · 架构决策 & \stat{HUMAN_DECISION_REQUIRED} &
+  Mode A / Mode B 均须保留 &
+  独立签署决策或显式双分支继续。\\
+  \rowcolor{Mist}
+  G4 · 收拢约束 & \stat{HOLD_PHYSICAL_RESTRAINT_AND_RELEASE_INTERFACE} &
+  G07/G08/HDRM、载荷与释放互锁未鉴定 &
+  冻结唯一 DOF 分配与物理接口。\\
+\end{tabularx}
+\vfill
+\begin{tcolorbox}[colback=PaleRed]
+  \textbf{关键纪律：}局部 STEP 打开、SolidWorks mate 冒烟测试或单一静态姿态，都不能替代 exact-BREP、
+  全关节 T005 与 H10 逐行闭环。
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------------
+% 16–17 — Roadmap
+% ---------------------------------------------------------------------------
+\ChapterPage{07 ·}{B5.2 / B5.1R1 Phase 1 路线图}{当前只允许隔离返工；父级 B51 裁决保持不变。}
+\FigurePage{Figure_06_B52_Roadmap.png}{B5.2 / B5.1R1 Phase 1 闭环路线：接口、原生运动、收拢约束与数字线程。}
+
+\DetailPage{07}{执行上限与准入顺序}{人工授权不是机器验收；隔离候选不覆盖冻结基线。}
+\begin{minipage}[t]{0.56\linewidth}
+  \small
+  \begin{tabularx}{\linewidth}{L{31mm} Y Y}
+    \rowcolor{Navy}
+    \color{white}\textbf{对象} & \color{white}\textbf{当前状态} & \color{white}\textbf{严格解释}\\
+    人工授权 & \stat{AUTHORIZED_WITH_FAIL_CLOSED_CONDITIONS} & 仅允许 fail-closed 范围内执行。\\
+    \rowcolor{Mist}
+    父级裁决 & \stat{B51_REVISE_INTERFACE_COLLISION} & unchanged；G2/G3/G4 未撤销。\\
+    Phase 0 & \stat{B51R1_PHASE0_CAUSALITY_AND_CONTRACT_BASELINE_COMPLETE_WITH_MEASUREMENT_HOLD} & 保留 measurement HOLD。\\
+    \rowcolor{Mist}
+    Baseline lock & \stat{PASS_HASH_AND_COPY_LOCK_REFERENCE_CONTAINMENT_PENDING} & 哈希/隔离锁定，不是几何验收。\\
+    Recheck & \stat{PASS_NO_PROTECTED_BASELINE_DRIFT} & 仅证明无 protected baseline drift。\\
+    \rowcolor{Mist}
+    接口权衡 & \stat{TRADE_FRAME_READY_WEIGHTED_SCORE_DISABLED_NO_DOWNSELECT} & NO\_DOWNSELECT。\\
+    H10 / T005 & \stat{H10_OPEN_0_OF_28 / NOT_READY_NOT_RUN} & 0/28 closed；A/B/C 均 NOT\_RUN。\\
+  \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.41\linewidth}
+  \StatusBox{PaleOrange}{当前执行上限}{\stat{PHASE1_IN_PROGRESS_FAIL_CLOSED}}
+  \begin{tcolorbox}[colback=Mist]
+    \textbf{Gate 顺序}
+    \begin{enumerate}
+      \item Master Skeleton V2；
+      \item Adapter A/B/C；
+      \item 完整原生 \(6R+1F+2P\)；
+      \item H10 28/28；
+      \item T005-A/B/C；
+      \item 冻结 G4；
+      \item 重裁 G2/G3/G4；
+      \item 准入 G5/G6。
+    \end{enumerate}
+  \end{tcolorbox}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 18–19 — Future work
+% ---------------------------------------------------------------------------
+\ChapterPage{08 ·}{Future Work：Physics-Gated Embodied Loop}{把物理可行性与安全门放在候选策略和执行器之间。}
+\FigurePage{Figure_08_Future_Embodied_Loop.png}{Future Work：感知—候选生成—Physics Tool—SAFE—执行—证据回写闭环。}
+
+\DetailPage{08}{未来工作边界与前置条件}{本页是路线定义，不是系统完成声明。}
+\begin{minipage}[t]{0.54\linewidth}
+  \StatusBox{PaleRed}{当前状态}{\stat{PLANNED_NOT_AUTHORIZED} · \textbf{CONCEPTUAL ONLY}}
+  \begin{itemize}
+    \item 视觉数据集、VLA、Physics Tool、Isaac 闭环、训练与硬件执行均未实现。
+    \item 在 HAG-A 之前，不得开展训练/采数，不得宣称形成具身闭环。
+    \item Physics Tool 必须读取控制参数卡和 Gate 状态，不能把 UNKNOWN/TBD 当零。
+    \item SAFE 结果必须回写证据链，并保留 REPEAT、PROVISIONAL 与拒绝原因。
+  \end{itemize}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.43\linewidth}
+  \begin{tabularx}{\linewidth}{Y Y}
+    \rowcolor{Navy}
+    \color{white}\textbf{模块} & \color{white}\textbf{准入前置}\\
+    感知/候选 & 数据治理、坐标合同、质量检查。\\
+    \rowcolor{Mist}
+    Physics Tool & sim\_10/11/12 模型边界与参数卡冻结。\\
+    SAFE 门 & 风险阈值、回退策略、拒绝语义签署。\\
+    \rowcolor{Mist}
+    Isaac 闭环 & CAD\(\leftrightarrow\)URDF 拓扑与执行器模型闭合。\\
+    训练 & HAG-A 授权、数据/算力/版本溯源。\\
+    \rowcolor{Mist}
+    硬件执行 & 机械、控制、安全与测试门全部准入。\\
+  \end{tabularx}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 20–21 — Team roles
+% ---------------------------------------------------------------------------
+\ChapterPage{09 ·}{团队角色与接口}{让每个角色知道自己的控制源、交付物与不可跨越的红线。}
+\FigurePage{Figure_07_Team_Roles.png}{角色 A–D 的责任边界、冻结接口与第一周复现任务。}
+
+\DetailPage{09}{角色责任与第一周交付}{协作以冻结接口为中心，而不是以文件所有权为中心。}
+\small
+\begin{tabularx}{\linewidth}{L{32mm} Y Y Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{角色} & \color{white}\textbf{主入口} &
+  \color{white}\textbf{交付} & \color{white}\textbf{红线}\\
+  A · 机械结构 & B5.1R1 isolated candidate &
+  接口、原生关节、收拢/释放、H10 &
+  不得修改 V2.2、accepted URDF、vendor STEP。\\
+  \rowcolor{Mist}
+  B · 机器人仿真 & accepted URDF → 仿真投影 &
+  复现 sim\_05；维护坐标/拓扑一致性 &
+  不得用视觉 CAD 质量覆盖动力学。\\
+  C · 动力学/安全 & sim\_10/11/12 + SAFE &
+  可行域、接触带宽、策略与安全门 &
+  保留 PROVISIONAL / REPEAT / UNKNOWN。\\
+  \rowcolor{Mist}
+  D · 具身智能 & Future Work / PLANNED &
+  状态信封、候选接口、Physics Tool 合同 &
+  HAG-A 前不得训练、采数或宣称已实现。\\
+\end{tabularx}
+\vspace{5mm}
+\begin{tabularx}{\linewidth}{Y Y Y Y}
+  \StatusBox{PaleBlue}{A · 第一周}{复核 H10 28 行与 exact-BREP 输入；输出 isolated 返工计划。} &
+  \StatusBox{PaleCyan}{B · 第一周}{从 accepted URDF 复现 sim\_05 锚点并记录环境。} &
+  \StatusBox{PaleOrange}{C · 第一周}{复核 sim\_10/11/12 参数卡、UNKNOWN 与 SAFE 边界。} &
+  \StatusBox{PaleRed}{D · 第一周}{只定义输入/输出合同与 HAG-A 前置，不训练、不采数。}
+\end{tabularx}
+
+% ---------------------------------------------------------------------------
+% 22–23 — Rules
+% ---------------------------------------------------------------------------
+\ChapterPage{10 ·}{六条工程规则}{这些规则用于保护已经建立的证据，不因交付压力而被软化。}
+\small
+\begin{tabularx}{\linewidth}{C{10mm} L{72mm} Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{\#} & \color{white}\textbf{绝对禁止} & \color{white}\textbf{为什么}\\
+  1 & 禁止修改 accepted URDF &
+  4.6955559493429862 kg、\(6R+1F+2P\) 是动力学权威；改动会使下游证据失效。\\
+  \rowcolor{Mist}
+  2 & 禁止修改冻结 V2.2 CAD 基线 &
+  它是 B5.1 28 行 H10 与 B5.1R1 before/after 的对照源。\\
+  3 & 禁止把 candidate 称为完成设计 &
+  路径含 \texttt{\_candidate} 的资产在自身 Gate 通过前都是 provisional geometry。\\
+  \rowcolor{Mist}
+  4 & 禁止把仿真称为飞行验证 &
+  PASS 只在模型/参数卡下成立；SAFE-00 仍 PENDING\_REVIEW。\\
+  5 & 禁止用视觉 CAD 质量替代动力学质量 &
+  vendor STEP/CAD 仅几何参考；质量、质心、惯量来自 accepted URDF。\\
+  \rowcolor{Mist}
+  6 & 禁止删除或淡化 FAIL / HOLD &
+  负结果、UNKNOWN/TBD、REPEAT 与 claim limit 必须和图表同屏保留。\\
+\end{tabularx}
+\vfill
+\begin{center}
+  \claim{PRESERVE_FAIL}\quad
+  \claim{PRESERVE_HOLD}\quad
+  \claim{PRESERVE_UNKNOWN_TBD}\quad
+  \claim{PRESERVE_REPEAT}
+\end{center}
+
+\DetailPage{10}{真值纪律与变更传播}{任何结论都必须能回答：控制源是什么、版本是什么、限定语是什么。}
+\begin{minipage}[t]{0.55\linewidth}
+  \begin{tcolorbox}[colback=Mist]
+    \textbf{冲突处理六步}
+    \begin{enumerate}
+      \item 明确争议维度：质量、几何、拓扑、运动、载荷或授权；
+      \item 依据权威矩阵找到控制源；
+      \item 核对路径、版本、哈希与生成时间；
+      \item 把冲突登记为 CONFIRMED / CORRECTED / UNSOURCED\_BLOCKED；
+      \item 分析下游影响，必要时标记 REFREEZE\_REQUIRED；
+      \item 只在新 Gate 被正式裁决后更新导航层。
+    \end{enumerate}
+  \end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.42\linewidth}
+  \StatusBox{PaleBlue}{受保护基线}{accepted URDF；冻结 V2.2/V2.2\_NATIVE CAD；已裁决 Gate JSON；源证据哈希。}
+  \StatusBox{PaleOrange}{候选隔离}{返工仅在 isolated candidate 路径中进行；before/after 必须可追溯。}
+  \StatusBox{PaleRed}{失效触发}{若控制源被越权修改、引用错位或参数来源丢失，下游 PASS 不再可继承。}
+  \StatusBox{PaleCyan}{报告职责}{解释状态、引导复现、暴露阻塞；不创造新的物理事实或科学裁决。}
+\end{minipage}
+
+% ---------------------------------------------------------------------------
+% 24–25 — Evidence
+% ---------------------------------------------------------------------------
+\ChapterPage{A}{研究证据快照}{动力学证据脊柱已建立，但 LIMITED、PROVISIONAL 与 REPEAT 必须同屏保留。}
+\FigurePage{Figure_10_Research_Evidence_Snapshot.png}{研究证据快照：数值锚点、状态与限定语共同构成可用结论。}
+
+\DetailPage{A}{研究模块、关键数值与限定语}{数值必须和状态、适用范围、参数卡一起被引用。}
+\small
+\begin{tabularx}{\linewidth}{L{25mm} L{48mm} L{55mm} Y}
+  \rowcolor{Navy}
+  \color{white}\textbf{模块} & \color{white}\textbf{裁决/状态} &
+  \color{white}\textbf{关键数值} & \color{white}\textbf{限定语}\\
+  sim\_05 & \stat{FROZEN / VERIFIED} & 19.20°；动量守恒 \(7.3\times10^{-17}\) &
+  自由漂浮臂—基座耦合数值锚点。\\
+  \rowcolor{Mist}
+  sim\_06 & \stat{FROZEN / VERIFIED} & 3°/s → 捕获后 3.06°/s & 捕获不等于消旋。\\
+  sim\_07 & \stat{FROZEN / LIMITED} & 点捕获 vs 刚性锁定约 92× & 组件级；模态参数含占位。\\
+  \rowcolor{Mist}
+  sim\_08 & \stat{FROZEN / LIMITED} & \(|H_c|=3.65\,\mathrm{N\,m\,s}=12\times\) 轮组容量 &
+  150 kg 碎片消旋需推力器。\\
+  sim\_10 & \stat{SIM10_GATES_PASS} & 9000 点 fail-closed 可行域 & 刚体/资源假设；FLEX=UNKNOWN。\\
+  \rowcolor{Mist}
+  sim\_11 v1.1 & \stat{SIM11_GATES_PASS_WITH_PROVISIONAL_PARAMS} & \(T_c=20\,\mathrm{ms}\) nominal &
+  帆板与接触参数含 PROVISIONAL。\\
+  sim\_12 Phase 1 & \stat{SIM12_PHASE1_GATES_PASS} & 16 例策略证明集 & 仅 Phase 1；FLEX 未入判据。\\
+  \rowcolor{Mist}
+  SAFE-00 & \stat{47/47 PASS · PENDING_REVIEW} & \stat{next_stage_authorized=false} &
+  PASS 不等于执行授权。\\
+  CTRL-02 & \stat{PASS_WITH_PROVISIONAL_SCOPE} & 7/16 仅 R5 provisional 稳定 & 执行器动力学未评估。\\
+  \rowcolor{Mist}
+  Wave1 & \stat{WAVE1_REPEAT} & 有效负结果 & 不得写成控制闭环 PASS。\\
+\end{tabularx}
+
+% ---------------------------------------------------------------------------
+% 26 — Provenance and claims
+% ---------------------------------------------------------------------------
+\ChapterPage{B}{溯源、范围与声明}{交付包的边界应和工程结论一样清楚。}
+\begin{minipage}[t]{0.60\linewidth}
+  \begin{tcolorbox}[colback=Mist]
+    \textbf{源映射}\quad
+    任务说明中的 \texttt{40\_research/} 在当前 REORG04 八域结构中不存在；
+    研究事实源映射到 \texttt{10\_research/}。
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=PaleBlue]
+    \textbf{图像来源}\quad
+    全部机械图像来自项目真实资产；未使用生成式 AI 伪造机械结构照片或 CAD。
+    图示用于导航与关系表达，不能替代原始 CAD、Gate JSON、日志或参数卡。
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=PaleOrange]
+    \textbf{当前范围}\quad
+    B5.2 是计划标签；当前仓库执行域为 B5.1R1 Phase 1 isolated candidate。
+    当前执行上限保持 \stat{PHASE1_IN_PROGRESS_FAIL_CLOSED}。
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=PaleRed]
+    \textbf{最终裁决规则}\quad
+    若本书与机器 Gate JSON 冲突，以机器 Gate JSON 为准。
+    本书不授权制造、飞行、发射鉴定、训练、采数或硬件执行。
+  \end{tcolorbox}
+  \begin{tcolorbox}[colback=white,colframe=Rule,boxrule=0.4pt]
+    \textbf{核对标签}\quad
+    \texttt{B5.1\_REVISE\_INTERFACE\_COLLISION}\quad ·\quad
+    \textbf{CONCEPTUAL ONLY}
+  \end{tcolorbox}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.36\linewidth}
+  {\color{Navy}\bfseries\large 当前控制面}\par
+  \vspace{2mm}
+  \StatusBox{PaleRed}{Parent verdict}{\stat{B51_REVISE_INTERFACE_COLLISION}}
+  \StatusBox{PaleRed}{Interface}{\stat{H10_OPEN_0_OF_28}}
+  \StatusBox{PaleOrange}{Native motion}{\stat{T005_NOT_READY_NOT_RUN}}
+  \StatusBox{PaleOrange}{Phase 1}{\stat{PHASE1_IN_PROGRESS_FAIL_CLOSED}}
+  \StatusBox{PaleCyan}{Truth index}{\textbf{69/69 MATCH}}
+  \vspace{2mm}
+  \begin{center}
+    \claim{NOT_COMPLETE}\quad
+    \claim{NOT_FLIGHT_READY}\\[2mm]
+    \claim{NOT_MANUFACTURING_READY}
+  \end{center}
+\end{minipage}
+
+\end{document}
