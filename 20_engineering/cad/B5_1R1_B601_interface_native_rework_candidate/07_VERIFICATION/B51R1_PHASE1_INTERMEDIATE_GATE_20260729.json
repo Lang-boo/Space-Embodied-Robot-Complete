@@ -1,0 +1,204 @@
+{
+  "schema": "SER_B51R1_PHASE1_INTERMEDIATE_GATE_V5",
+  "task_id": "COMP-PROT-03-A4-B5.1R1-PHASE1",
+  "generated_at": "2026-07-30T00:28:26+08:00",
+  "overall_status": "INTERMEDIATE_GATE_PARTIAL_PASS_STAGE_A_NATIVE_REFERENCE_GEOMETRY_PASS_FINAL_MASTER_SKELETON_HOLD",
+  "completed": {
+    "baseline_containment": "PASS_21_OF_21_INPUTS_108_OF_108_CANONICAL_COPIES_5_OF_5_AUTHORITIES",
+    "durable_measurement": {
+      "status": "PASS_DURABLE_SOURCE_BOUND_MEASUREMENT_WITNESS",
+      "path": "01_MEASUREMENT/B51R1_DURABLE_DATUM_MEASUREMENT_FINAL.json",
+      "sha256": "94400C1E282A9B35084E68B7A1B53DCC41BF33113D908C7895D0B73C672904FB"
+    },
+    "master_skeleton_neutral_witness": {
+      "status": "PASS_DETERMINISTIC_NEUTRAL_STEP_WITH_VISUAL_REVIEW_HOLD",
+      "path": "02_MASTER_SKELETON/B51R1_MASTER_SKELETON_V2_STEP_WITNESS_R2_GATE.json",
+      "sha256": "2C8467883555A3EABDFEA4F1A1C64CBF6B0D6F2EA6EFE38E52443B93309C339B",
+      "step_sha256": "4AA03505AA5F3AB73ADFD091E7DFA77382234152D11CD32916783B11FA56F1BC"
+    },
+    "carrier_q0_neutral_witness": {
+      "status": "PASS_DETERMINISTIC_NEUTRAL_Q0_TOPOLOGY_WITH_VISUAL_REVIEW_HOLD",
+      "path": "03_CAD/10_KINEMATIC_CARRIERS/B51R1_CARRIER_Q0_STEP_WITNESS_R2_GATE.json",
+      "sha256": "89911414FC88C635F69EC355DB6A0AF1D516AF5674210D53EC6AFFCB6AA9E2E2",
+      "step_sha256": "9A411E3DA94774C230BA9A7FBAC5F832E99333233E2193CE383998A0C3BE7602"
+    },
+    "carrier_q0_snapshot_visual_review": {
+      "status": "PASS_RENDER_LEGIBILITY_WITH_ENGINEERING_CREDIT_HOLD",
+      "path": "07_VERIFICATION/B51R1_CARRIER_Q0_R2_SNAPSHOT_VISUAL_REVIEW_20260730.json",
+      "sha256": "C2FCBB9962E13C545484BC1423F071292E63E3BD3E827BC55EB4AF4D13C06F51",
+      "snapshot_count": 4,
+      "snapshot_resolution_px": "1800x1200",
+      "verified": {
+        "all_images_load": true,
+        "model_not_clipped": true,
+        "q0_frame_chain_visually_traceable": true,
+        "terminal_bilateral_branch_visible_in_isometric_views": true
+      },
+      "hold_closed": "PRIOR_IMAGE_VIEWER_FAILURE_SUPERSEDED_FOR_RENDER_LEGIBILITY_ONLY",
+      "native_carrier_credit": false,
+      "native_mate_limit_motion_credit": false,
+      "interference_dimensional_h10_t005_physical_credit": false,
+      "claim_limit": "RENDER_PACKET_LEGIBILITY_ONLY"
+    },
+    "carrier_configuration_offline_consistency": {
+      "status": "PASS_OFFLINE_CONFIGURATION_CONSISTENCY_NATIVE_CAD_NOT_CREATED",
+      "gate_path": "04_CONFIGURATION/B51R1_CARRIER_CONFIGURATION_OFFLINE_CONSISTENCY_GATE.json",
+      "gate_sha256": "2A82C41D2E49121D374B496FEEB34FA03E7C57BA85B8EF6782B95AC5D4B4F736",
+      "architecture_contract_path": "03_CAD/10_KINEMATIC_CARRIERS/B51R1_CARRIER_ARCHITECTURE_CONTRACT.md",
+      "architecture_contract_sha256": "3998412F0FEF3DD6E0305877A4D72831A176DF6538764576608A8510B8D29112",
+      "carrier_register": {
+        "path": "04_CONFIGURATION/B51R1_CARRIER_REGISTER.csv",
+        "sha256": "D3FD0BA28BAD9F4E0819DCDABD157903921126485BE7BAEA4ACA2B781C41D8FC",
+        "rows": 10
+      },
+      "urdf_carrier_frame_mapping": {
+        "path": "04_CONFIGURATION/B51R1_URDF_CARRIER_FRAME_MAPPING.yaml",
+        "sha256": "4D5488A1A95F0CF052194908C6D8F3C79417F4FFA6EC3D06CB598D19AA19EB43",
+        "carrier_records": 10,
+        "joint_records": 9
+      },
+      "topology": {
+        "links": 10,
+        "joints": 9,
+        "revolute": 6,
+        "fixed": 1,
+        "prismatic": 2,
+        "independent_prismatic": true
+      },
+      "planned_native_custom_properties": "PASS_REGISTERED_NATIVE_PROPERTIES_NOT_YET_WRITTEN_TO_SLDPRT",
+      "native_sldprt_created": 0,
+      "native_sldasm_created": 0,
+      "native_motion_credit": false,
+      "h10_credit": false,
+      "t005_credit": false,
+      "claim_limit": "OFFLINE_CONTRACT_REGISTER_AND_URDF_MAPPING_ONLY"
+    },
+    "master_skeleton_stage_a": {
+      "status": "PASS_STAGE_A_NATIVE_REFERENCE_GEOMETRY_SAME_SESSION_REOPEN",
+      "part_path": "02_MASTER_SKELETON/B51R1_MASTER_SKELETON_V2_STAGE_A_RECOVERY.SLDPRT",
+      "part_bytes": 511198,
+      "part_sha256": "5DEBE5AF52A896CDC3818ADD645725A8E758DB4E5D76F46E3067F9FAA7B5C76B",
+      "readback_path": "02_MASTER_SKELETON/B51R1_MASTER_SKELETON_V2_STAGE_A_READBACK.json",
+      "readback_sha256": "7537D17F87EA55911160B63615F590AB235ACB04F51AA797B72F8F2C891D4967",
+      "reopen_mode": "SAME_VISIBLE_SESSION_READ_ONLY_REOPEN",
+      "verified": {
+        "required_named_features": "16_OF_16",
+        "configurations": [
+          "COMMON_CANONICAL",
+          "MODE_A_EVALUATION",
+          "MODE_B_EVALUATION"
+        ],
+        "solid_body_count": 0,
+        "external_file_reference_count": 0,
+        "document_count_final": 0
+      },
+      "claim_limit": "STAGE_A_NATIVE_REFERENCE_GEOMETRY_ONLY_NO_FINAL_MASTER_SKELETON_OR_COLD_PROCESS_REOPEN_CREDIT"
+    },
+    "single_coordinate_diagnostic_offline_readiness": {
+      "status": "PASS_OFFLINE_COMPILE_REFLECTION_AND_STATIC_ATTACH_ONLY_CHECKS",
+      "runtime_status": "NOT_RUN_REQUIRES_FRESH_EXPLICIT_VISIBLE_LAUNCH_AUTHORIZATION",
+      "path": "02_MASTER_SKELETON/B51R1_INSERT_COORDINATE_SYSTEM_DIAGNOSTIC_OFFLINE_VERIFICATION.json",
+      "sha256": "3DD17CBC176D70C7BE8B5F73F7B5DE8866C57CB8343EB49821D4F045A5E71671",
+      "solidworks_runtime_operations_executed": false,
+      "strategy": "ONE_COORDINATE_INSERTCOORDINATESYSTEM_ON_DISPOSABLE_STAGE_A_COPY",
+      "claim_limit": "OFFLINE_TOOLCHAIN_READINESS_ONLY_NO_SOLIDWORKS_ATTACH_OR_NATIVE_COORDINATE_CREDIT"
+    }
+  },
+  "engineering_conclusions": {
+    "four_mm_measurement_causality": "ROOT_CAUSE_CLOSED_AS_STALE_SECTION_AND_LAYER_DATUM_NOT_RIGID_BODY_TRANSLATION",
+    "four_mm_geometry_repair": "NOT_PERFORMED",
+    "four_mm_required_action": "DO_NOT_TRANSLATE_OLD_BRIDGE_OR_SADDLES_BY_4_MM",
+    "three_mm_measurement_causality": "PANEL_LAYER_RELATIONSHIP_CONFIRMED_NOT_GENERIC_PANEL_THICKNESS",
+    "three_mm_geometry_repair": "NOT_PERFORMED",
+    "three_mm_required_action": "DO_NOT_ADD_3_MM_SHIM_OR_CREDIT_REMOVABLE_PANEL_AS_PRIMARY_LOAD_PATH",
+    "adapter_downselect": "NONE",
+    "h9": "MODE_A_AND_MODE_B_BOTH_PRESERVED_HUMAN_DECISION_REQUIRED",
+    "carrier_topology_witness": "10_LINKS_9_JOINTS_6R_1_FIXED_2_INDEPENDENT_P_WITH_BRANCH_AT_GRIPPER_LINK",
+    "carrier_offline_configuration": "PASS_CONTRACT_REGISTER_MAPPING_AND_PLANNED_NATIVE_PROPERTIES_REGISTERED",
+    "carrier_native_authoring": "NOT_CREATED_0_OF_10_SLDPRT_AND_NO_SLDASM"
+  },
+  "solidworks_environment_gate": {
+    "revision_confirmed": "32.5.0",
+    "visible_launch_authorization": {
+      "package": "00_BASELINE/AUTHORIZATION_PACKAGE/B51R1_PHASE1_NATIVE_CONTINUATION_PACKAGE.zip",
+      "package_sha256": "AB2D6EAC2C508F2D192E05263E6256AC7FB343A3E3F43BD224BEF28FF42497A4",
+      "authorized": 1,
+      "consumed": 1,
+      "remaining": 0,
+      "additional_visible_launch_authorized": false
+    },
+    "last_visible_session": {
+      "pid": 59616,
+      "process_disposition": "EXACT_PID_TERMINATED_AFTER_STAGE_B_HANG_CONTAINMENT",
+      "current_sldworks_process_count": 0
+    },
+    "next_visible_launch_requirement": "FRESH_EXPLICIT_USER_AUTHORIZATION"
+  },
+  "native_master_skeleton_authoring_gate": {
+    "stage_a": "PASS_NATIVE_REFERENCE_GEOMETRY_SAME_SESSION_REOPEN",
+    "stage_b": "FAIL_CLOSED_COORDINATE_API_HANG",
+    "status": "HOLD_FINAL_MASTER_SKELETON_NOT_CREATED",
+    "attempted_method": "IFeatureManager.CreateCoordinateSystem_ENTITY_DRIVEN",
+    "numerical_coordinate_system_api_used": false,
+    "progress_log": {
+      "path": "02_MASTER_SKELETON/B51R1_MASTER_SKELETON_V2_STAGE_B_BUILD_PROGRESS.log",
+      "sha256": "5D26B05CB5A675898B98BB65F1E78E6D25982E0D7F53F093A8E29D0CE80A843E",
+      "last_line": "2026-07-29T14:18:17.0133579Z | BEGIN | ADD_CS_SPACECRAFT_BODY",
+      "matching_end_entry_present": false
+    },
+    "incident": {
+      "path": "07_VERIFICATION/B51R1_MASTER_SKELETON_V2_STAGE_B_COORDINATE_API_HANG_INCIDENT_20260729.json",
+      "sha256": "4655C1F553BAD4CF4CA8D568330EC97F462274D3572938063B1CE865C07ACB71",
+      "status": "FAIL_CLOSED",
+      "stage_a_hash_unchanged": true,
+      "receipt_exists": false,
+      "coordinate_checkpoints_exist": false,
+      "final_target_exists": false
+    },
+    "next_diagnostic": {
+      "method": "IFeatureManager.InsertCoordinateSystem_WITH_SELECTION_MARKS_1_2_4",
+      "scope": "SINGLE_COORDINATE_ON_DISPOSABLE_STAGE_A_COPY",
+      "offline_verification": "PASS",
+      "runtime_execution": "NOT_RUN",
+      "fresh_visible_launch_authorization_required": true
+    },
+    "effect": "NO_FINAL_MASTER_SKELETON_NATIVE_COORDINATE_SYSTEM_CARRIER_H10_OR_T005_CREDIT"
+  },
+  "native_targets": {
+    "02_MASTER_SKELETON/B51R1_MASTER_SKELETON_V2.SLDPRT": false,
+    "03_CAD/10_KINEMATIC_CARRIERS/native_sldprt_count": 0,
+    "03_CAD/10_KINEMATIC_CARRIERS/native_sldasm_count": 0,
+    "03_CAD/20_B601_NATIVE_ARTICULATED/B51R1_B601_NATIVE_ARTICULATED.SLDASM": false,
+    "03_CAD/90_TOP_INTEGRATION/B51R1_SPACE_EMBODIED_ROBOT_INTEGRATION.SLDASM": false
+  },
+  "open_gates": {
+    "H10": {
+      "closed": 0,
+      "total": 28,
+      "unresolved": 28
+    },
+    "T005_A": "NOT_RUN",
+    "T005_B": "NOT_RUN",
+    "T005_C": "NOT_RUN",
+    "adapter_trade": "NO_DOWNSELECT",
+    "G07_G08": "NO_NATIVE_DOF_ALLOCATION_OR_CONTACT_ENTITY_IMPLEMENTATION",
+    "H9": "UNRESOLVED_HUMAN_DECISION_REQUIRED",
+    "physical_qualification": "HOLD"
+  },
+  "next_gate": [
+    "obtain fresh explicit authorization for one additional visible SolidWorks 2024 launch",
+    "run only the single-coordinate InsertCoordinateSystem diagnostic on a disposable Stage A copy",
+    "preserve the validated Stage A part unchanged",
+    "do not create final Master Skeleton or native carriers unless the diagnostic passes with saved-close-hash evidence",
+    "do not begin detailed adapter G07 G08 geometry before trade downselect and H9 authority"
+  ],
+  "required_authorization_phrase": "允许再次可见启动 SolidWorks 2024 一次，用于执行 B5.1R1 单坐标系 InsertCoordinateSystem 诊断；仅在一次性副本上测试，不修改已验证 Stage A。",
+  "allowed_conclusion_ceiling": "PHASE1_STAGE_A_NATIVE_REFERENCE_GEOMETRY_AND_OFFLINE_CARRIER_CONFIGURATION_VERIFIED_FINAL_MASTER_SKELETON_AND_NATIVE_ARTICULATION_NOT_ACCEPTED",
+  "forbidden_conclusions": [
+    "B51R1_PHASE1_NATIVE_INTERFACE_AND_ARTICULATION_CANDIDATE_ACCEPTED",
+    "COMPLETE",
+    "MANUFACTURING_READY",
+    "FLIGHT_READY",
+    "LAUNCH_QUALIFIED"
+  ]
+}
