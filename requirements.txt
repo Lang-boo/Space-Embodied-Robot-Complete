@@ -1,0 +1,29 @@
+# requirements.txt — Space-Embodied-Robot-Complete
+# 由 2026-07-30 迁移脚本扫描仓库 *.py import 自动归纳(手工策展为核心/可选两组)
+# 安装: pip install -r requirements.txt
+
+# ---- 核心(仿真/工具链通用) ----
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=7.4
+pillow>=10.0
+reportlab>=4.0
+python-docx>=1.1
+PyMuPDF>=1.24
+
+# ---- 可选: 机器学习/具身智能(角色 B/D) ----
+# torch>=2.2            # 按 CUDA 版本从官网安装
+# gymnasium>=0.29
+# stable-baselines3>=2.2
+# transformers>=4.40
+# mujoco>=3.1           # 数字线程 Task 4(当前 HOLD)
+
+# ---- 可选: 平台限定 ----
+# pywin32>=306 ; platform_system=="Windows"   # SolidWorks COM 自动化
+# rclpy                                      # ROS 2 Humble, 仅 Ubuntu, apt 安装非 pip
+# isaaclab                                   # Isaac Sim 4.x, 按 NVIDIA 官方指南
+
+# ---- 第三方动力学库(源码已 vendored 于 80_third_party/, 勿用 pip 替代) ----
+# Basilisk / EXUDYN / Project Chrono — 见其各自目录文档

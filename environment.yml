@@ -1,0 +1,21 @@
+# environment.yml — conda 环境(可选,与 requirements.txt 二选一)
+name: ser-complete
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.13
+  - numpy>=1.26
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - pyyaml>=6.0
+  - pytest>=7.4
+  - pillow>=10.0
+  - pip
+  - pip:
+      - reportlab>=4.0
+      - python-docx>=1.1
+      - PyMuPDF>=1.24
+# 备注:
+# - torch/isaaclab/mujoco 按角色另装,见 requirements.txt 可选区与 CROSS_PLATFORM_SETUP.md
+# - ROS 2(rclpy)不进 conda, Ubuntu 侧用 apt 安装 ros-humble-desktop
