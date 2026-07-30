@@ -1,0 +1,114 @@
+===== 阶段 1：子模块 =====
+--- space_robotics_bench 拉取子模块
+Submodule 'assets/srb_assets' (https://github.com/AndrejOrsula/srb_assets) registered for path 'assets/srb_assets'
+Cloning into 'F:/space_robotics_references/space_robotics_bench/assets/srb_assets'...
+Submodule path 'assets/srb_assets': checked out '6b544013684996bb2649934e4a1f5a65f7a63394'
+OK_SUBMODULE space_robotics_bench
+===== 阶段 2：浅克隆转完整历史 =====
+--- EXUDYN 解除浅克隆（当前 201MB）
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+error: 25840 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+FAIL_UNSHALLOW EXUDYN
+--- MATLAB_space_debri_capturing_sim 解除浅克隆（当前 477MB）
+OK_UNSHALLOW MATLAB_space_debri_capturing_sim 477MB->499MB commits=280
+--- SPART 解除浅克隆（当前 14MB）
+From https://github.com/NPS-SRL/SPART
+ * [new tag]         0.0.1      -> 0.0.1
+ * [new tag]         0.1        -> 0.1
+OK_UNSHALLOW SPART 14MB->16MB commits=298
+--- SpaceDyn 解除浅克隆（当前 8MB）
+From https://github.com/Space-Robotics-Laboratory/SpaceDyn
+ * [new tag]         v2.0       -> v2.0
+ * [new tag]         v2.1       -> v2.1
+OK_UNSHALLOW SpaceDyn 8MB->8MB commits=24
+--- SpaceDyn_python 解除浅克隆（当前 1MB）
+OK_UNSHALLOW SpaceDyn_python 1MB->3MB commits=52
+--- oresat_structure 解除浅克隆（当前 1316MB）
+From https://github.com/oresat/oresat-structure
+ * [new tag]         3DHubsOrder_2018-06-11 -> 3DHubsOrder_2018-06-11
+ * [new tag]         OreSat0_handoff_2021-04-24 -> OreSat0_handoff_2021-04-24
+ * [new tag]         v0.1       -> v0.1
+ * [new tag]         v0.2       -> v0.2
+ * [new tag]         v0.3       -> v0.3
+ * [new tag]         v0.4       -> v0.4
+ * [new tag]         v0.5       -> v0.5
+ * [new tag]         v0.6       -> v0.6
+ * [new tag]         v0.7       -> v0.7
+ * [new tag]         v0.8       -> v0.8
+ * [new tag]         v0.8.1     -> v0.8.1
+ * [new tag]         v0.8.2     -> v0.8.2
+ * [new tag]         v1.0.0     -> v1.0.0
+ * [new tag]         v1.0.1     -> v1.0.1
+OK_UNSHALLOW oresat_structure 1316MB->10561MB commits=1653
+--- space_robotics_bench 解除浅克隆（当前 1682MB）
+From https://github.com/AndrejOrsula/space_robotics_bench
+ * [new tag]         0.0.1      -> 0.0.1
+ * [new tag]         0.0.2      -> 0.0.2
+ * [new tag]         0.0.3      -> 0.0.3
+ * [new tag]         0.0.4      -> 0.0.4
+ * [new tag]         0.0.5      -> 0.0.5
+Fetching submodule assets/srb_assets
+error: RPC failed; curl 56 OpenSSL SSL_read: SSL_ERROR_SYSCALL, errno 0
+error: 7807 bytes of body are still expected
+fetch-pack: unexpected disconnect while reading sideband packet
+fatal: early EOF
+fatal: fetch-pack: invalid index-pack output
+Errors during submodule fetch:
+	assets/srb_assets
+FAIL_UNSHALLOW space_robotics_bench
+--- spaceros_demos 解除浅克隆（当前 165MB）
+From https://github.com/space-ros/demos
+ * [new tag]         humble-2023.10.0 -> humble-2023.10.0
+ * [new tag]         humble-2024.01.0 -> humble-2024.01.0
+ * [new tag]         humble-2024.04.0 -> humble-2024.04.0
+ * [new tag]         humble-2024.07.0 -> humble-2024.07.0
+ * [new tag]         humble-2024.10.0 -> humble-2024.10.0
+ * [new tag]         jazzy-2025.04.0 -> jazzy-2025.04.0
+ * [new tag]         jazzy-2025.07.0 -> jazzy-2025.07.0
+ * [new tag]         jazzy-2025.10.0 -> jazzy-2025.10.0
+ * [new tag]         jazzy-2026.01.0 -> jazzy-2026.01.0
+ * [new tag]         jazzy-2026.04.0 -> jazzy-2026.04.0
+ * [new tag]         test       -> test
+OK_UNSHALLOW spaceros_demos 165MB->166MB commits=159
+===== 阶段 3：拉取所有远端分支与标签 =====
+From https://github.com/jgerstmayr/EXUDYN
+ * [new tag]           v0.1.263      -> v0.1.263
+ * [new tag]           v1.0.6        -> v1.0.6
+ * [new tag]           v1.10.0       -> v1.10.0
+ * [new tag]           v1.2.0        -> v1.2.0
+ * [new tag]           v1.3.0        -> v1.3.0
+ * [new tag]           v1.5.0        -> v1.5.0
+ * [new tag]           v1.5.103.dev1 -> v1.5.103.dev1
+ * [new tag]           v1.5.104.dev1 -> v1.5.104.dev1
+ * [new tag]           v1.5.75.dev1  -> v1.5.75.dev1
+ * [new tag]           v1.5.76.dev1  -> v1.5.76.dev1
+ * [new tag]           v1.5.86.dev1  -> v1.5.86.dev1
+ * [new tag]           v1.5.90.dev1  -> v1.5.90.dev1
+ * [new tag]           v1.6.0        -> v1.6.0
+ * [new tag]           v1.6.103.dev1 -> v1.6.103.dev1
+ * [new tag]           v1.6.110.dev1 -> v1.6.110.dev1
+ * [new tag]           v1.6.164.dev1 -> v1.6.164.dev1
+ * [new tag]           v1.6.31.dev1  -> v1.6.31.dev1
+ * [new tag]           v1.6.57.dev1  -> v1.6.57.dev1
+ * [new tag]           v1.6.65.dev1  -> v1.6.65.dev1
+ * [new tag]           v1.6.80.dev1  -> v1.6.80.dev1
+ * [new tag]           v1.7.0        -> v1.7.0
+ * [new tag]           v1.7.104.dev1 -> v1.7.104.dev1
+ * [new tag]           v1.7.116.dev1 -> v1.7.116.dev1
+ * [new tag]           v1.7.122.dev1 -> v1.7.122.dev1
+ * [new tag]           v1.7.57.dev1  -> v1.7.57.dev1
+ * [new tag]           v1.8.0        -> v1.8.0
+ * [new tag]           v1.9.0        -> v1.9.0
+ * [new tag]           v1.9.83.dev1  -> v1.9.83.dev1
+OK_FETCH_ALL EXUDYN branches=2 tags=28
+OK_FETCH_ALL MATLAB_space_debri_capturing_sim branches=2 tags=0
+OK_FETCH_ALL SPART branches=2 tags=2
+OK_FETCH_ALL SpaceDyn branches=2 tags=2
+OK_FETCH_ALL SpaceDyn_python branches=2 tags=0
+OK_FETCH_ALL oresat_structure branches=2 tags=14
+OK_FETCH_ALL space_robotics_bench branches=2 tags=6
+OK_FETCH_ALL spaceros_demos branches=2 tags=11
+===== DONE =====
