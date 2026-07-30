@@ -1,0 +1,611 @@
+[
+ {
+  "filename": "theDoc.pdf",
+  "path": "EXUDYN/docs/theDoc/theDoc.pdf",
+  "sha256": "3fd9d5a2f0dfe4be7154358d963ff5d04f6ed05099f185de0f6fb90c5c43d65f",
+  "source": "EXUDYN",
+  "title": "theDoc"
+ },
+ {
+  "filename": "CommonTangents3D.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/CommonTangents3D.pdf",
+  "sha256": "7c625d926e1d63f849766127b1935c3d119ec510f1ceb1a513549021689b2ef1",
+  "source": "EXUDYN",
+  "title": "CommonTangents3D"
+ },
+ {
+  "filename": "ContactFrictionCircleCable2D.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ContactFrictionCircleCable2D.pdf",
+  "sha256": "fc0a522c1fe9f6d8da5039fb32d13284bf8d85a949f66d446aa78ce4735ffd61",
+  "source": "EXUDYN",
+  "title": "ContactFrictionCircleCable2D"
+ },
+ {
+  "filename": "ContactFrictionCircleCable2Dnormals.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ContactFrictionCircleCable2Dnormals.pdf",
+  "sha256": "eb6c175b0a4a49b6f71fc98a268754d2754083622b1f811fc4e3f66ac30d0b4b",
+  "source": "EXUDYN",
+  "title": "ContactFrictionCircleCable2Dnormals"
+ },
+ {
+  "filename": "ContactFrictionCircleCable2DstickingPos.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ContactFrictionCircleCable2DstickingPos.pdf",
+  "sha256": "3791ec277bb41fbf5c0cb27ab842aa8772b1214071c427bac4efa0fb6e112d98",
+  "source": "EXUDYN",
+  "title": "ContactFrictionCircleCable2DstickingPos"
+ },
+ {
+  "filename": "ConvexRolling.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ConvexRolling.pdf",
+  "sha256": "da5e56aae51b555be2ed406baa3ab5ba86e4b1866c52f00f40de9e48fc4fed10",
+  "source": "EXUDYN",
+  "title": "ConvexRolling"
+ },
+ {
+  "filename": "degrees_of_freedom.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/degrees_of_freedom.pdf",
+  "sha256": "6f2b751ebaf23a52086ce7b699e1fee8add5458a74716d6b60e6c36ce4e77bb2",
+  "source": "EXUDYN",
+  "title": "degrees_of_freedom"
+ },
+ {
+  "filename": "DrawSystemGraphExample.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/DrawSystemGraphExample.pdf",
+  "sha256": "61e7f476a5253798d2ce67ec2bc79a6bd0ceda4c4563aec611f68a699ad41aca",
+  "source": "EXUDYN",
+  "title": "DrawSystemGraphExample"
+ },
+ {
+  "filename": "elementaryRotationX.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/elementaryRotationX.pdf",
+  "sha256": "904f97ae77e5e786b1eaa5e61404825853f090a0cbb7adc5fdd22be2e052f75f",
+  "source": "EXUDYN",
+  "title": "elementaryRotationX"
+ },
+ {
+  "filename": "elementaryRotationY.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/elementaryRotationY.pdf",
+  "sha256": "84447d7eb32b541f85abbf37437d86d8069ddfcb4f9a10f92eb309c4765fcafa",
+  "source": "EXUDYN",
+  "title": "elementaryRotationY"
+ },
+ {
+  "filename": "generalContactANCF2Dcircle.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/generalContactANCF2Dcircle.pdf",
+  "sha256": "833e05d21d7987c964c7e84756b62b97d632b5e96d449e2b1cc38a76a32c6078",
+  "source": "EXUDYN",
+  "title": "generalContactANCF2Dcircle"
+ },
+ {
+  "filename": "generalContactSpheres.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/generalContactSpheres.pdf",
+  "sha256": "5935031adc827a439a59f7f460ac4089865c354e9dbb300547a2094e8aa2cf06",
+  "source": "EXUDYN",
+  "title": "generalContactSpheres"
+ },
+ {
+  "filename": "MarkerSuperElementRigid.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/MarkerSuperElementRigid.pdf",
+  "sha256": "4167f66783aef87e73420acbffa349ab6cd441f2c10ee0173151e38f00053393",
+  "source": "EXUDYN",
+  "title": "MarkerSuperElementRigid"
+ },
+ {
+  "filename": "ObjectFFRFsketch.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ObjectFFRFsketch.pdf",
+  "sha256": "93be011fcf5a493607523d95aa0227946e78a42d46639a0fae3f900c388c5c46",
+  "source": "EXUDYN",
+  "title": "ObjectFFRFsketch"
+ },
+ {
+  "filename": "ObjectJointALEmoving2D.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ObjectJointALEmoving2D.pdf",
+  "sha256": "e4906b781479433084e9e820c448da8e06d2873ad6f70571d200670aebe06b93",
+  "source": "EXUDYN",
+  "title": "ObjectJointALEmoving2D"
+ },
+ {
+  "filename": "ObjectJointRollingDiscSketch.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/ObjectJointRollingDiscSketch.pdf",
+  "sha256": "6d4a8262810fa3c159ca60b1d8ad9bed8d6edbd53a1479e7734c68419f8ea969",
+  "source": "EXUDYN",
+  "title": "ObjectJointRollingDiscSketch"
+ },
+ {
+  "filename": "open_closed_loop.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/open_closed_loop.pdf",
+  "sha256": "df3c69bcb164a2c5af0b271ddf56a64cadb43ffcd92236a608e2654cfc16cb54",
+  "source": "EXUDYN",
+  "title": "open_closed_loop"
+ },
+ {
+  "filename": "plotSpringDamper.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/plotSpringDamper.pdf",
+  "sha256": "255145eeb7592f5487689ac82fbc42de3c6ea6a7e418e6b2a6d47afd41c9eea8",
+  "source": "EXUDYN",
+  "title": "plotSpringDamper"
+ },
+ {
+  "filename": "RotationAxisAngle.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/RotationAxisAngle.pdf",
+  "sha256": "f3987b7db5f8497b33556b41533d5d10de25378419a8eb31bbab95654c3781c8",
+  "source": "EXUDYN",
+  "title": "RotationAxisAngle"
+ },
+ {
+  "filename": "RotationAxisAngleDerivation.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/RotationAxisAngleDerivation.pdf",
+  "sha256": "92218abc917c74fdb3bebe4e952014b8db96b7034aea83dacf607093cfb4d6da",
+  "source": "EXUDYN",
+  "title": "RotationAxisAngleDerivation"
+ },
+ {
+  "filename": "spectralRadiusZeta0.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/spectralRadiusZeta0.pdf",
+  "sha256": "2d5c7e7f35ed1e6c8686216ba9da9ed1f84c102d80c61ec41f19d0dea948bfe4",
+  "source": "EXUDYN",
+  "title": "spectralRadiusZeta0"
+ },
+ {
+  "filename": "SphereSphereContact.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/SphereSphereContact.pdf",
+  "sha256": "e2b79d3ac3fddd0a09a98666bc2794a1c07c8346d5a6ff323def636801d03a80",
+  "source": "EXUDYN",
+  "title": "SphereSphereContact"
+ },
+ {
+  "filename": "triangleNormal.pdf",
+  "path": "EXUDYN/docs/theDoc/figures/triangleNormal.pdf",
+  "sha256": "013e3ac9b4cfe1cd338f288267621272ffc5318aa0e13533eafb4eb35fe44a93",
+  "source": "EXUDYN",
+  "title": "triangleNormal"
+ },
+ {
+  "filename": "batterycardRWvolume.PDF",
+  "path": "oresat_structure/ADACS/ReactionWheels/build/batterycardRWvolume.PDF",
+  "sha256": "60c9cad587b0341e22b5099e7a99261ca5110eaa8f342ed4a192f7332aee2e43",
+  "source": "oresat_structure",
+  "title": "batterycardRWvolume"
+ },
+ {
+  "filename": "OreSat_MagnetHolder.pdf",
+  "path": "oresat_structure/ADACS/ReactionWheels/build/OreSat_MagnetHolder.pdf",
+  "sha256": "02e59ffe5b1b64fc4a2db630ca3ee6b7e47b4404108a0f383c6da1af2e0151d3",
+  "source": "oresat_structure",
+  "title": "OreSat_MagnetHolder"
+ },
+ {
+  "filename": "OreSat_MotorBracket.pdf",
+  "path": "oresat_structure/ADACS/ReactionWheels/build/OreSat_MotorBracket.pdf",
+  "sha256": "73e4e53c1b3ab261c700433c397d1ec609da4602e8708f92887dc483a3a3f19a",
+  "source": "oresat_structure",
+  "title": "OreSat_MotorBracket"
+ },
+ {
+  "filename": "OreSat_MountingBeam.pdf",
+  "path": "oresat_structure/ADACS/ReactionWheels/build/OreSat_MountingBeam.pdf",
+  "sha256": "f156ef91aee64914036f48a5d6662e4a5e4581bfdb7906531926745d6168f0f4",
+  "source": "oresat_structure",
+  "title": "OreSat_MountingBeam"
+ },
+ {
+  "filename": "OreSat_RWWeight.pdf",
+  "path": "oresat_structure/ADACS/ReactionWheels/build/OreSat_RWWeight.pdf",
+  "sha256": "45f8d12877f495980184b4f6a043f1de84ecf0d066dcdfd6b59185c0b73f66b3",
+  "source": "oresat_structure",
+  "title": "OreSat_RWWeight"
+ },
+ {
+  "filename": "horizontal jig plate drawing.PDF",
+  "path": "oresat_structure/AssemblyJig/build/horizontal jig plate drawing.PDF",
+  "sha256": "5c9ecfd62ae0995c4d48fa5a66c23424f7e15f5ddcd1ad0b4f66f639f72f9cbb",
+  "source": "oresat_structure",
+  "title": "horizontal jig plate drawing"
+ },
+ {
+  "filename": "horizontaljigplate.PDF",
+  "path": "oresat_structure/AssemblyJig/build/horizontaljigplate.PDF",
+  "sha256": "5d96b543506fb7f03a2510b0920006e854de3b6297c3b6fcf70169eefd9599b0",
+  "source": "oresat_structure",
+  "title": "horizontaljigplate"
+ },
+ {
+  "filename": "horizontaljigplate2.PDF",
+  "path": "oresat_structure/AssemblyJig/build/horizontaljigplate2.PDF",
+  "sha256": "d000699519455e044f79b7fae206a7460abdbbcf760cd45351487bc8cf094fe4",
+  "source": "oresat_structure",
+  "title": "horizontaljigplate2"
+ },
+ {
+  "filename": "HorizontalJigPlateOreSat0Drawing.pdf",
+  "path": "oresat_structure/AssemblyJig/build/HorizontalJigPlateOreSat0Drawing.pdf",
+  "sha256": "3bfd420a20114d2c1468636553a2980d165c618e88b4d5e8152e5d69fbeae602",
+  "source": "oresat_structure",
+  "title": "HorizontalJigPlateOreSat0Drawing"
+ },
+ {
+  "filename": "verticalassemblyplate.PDF",
+  "path": "oresat_structure/AssemblyJig/build/verticalassemblyplate.PDF",
+  "sha256": "3fb1a41c512a5a2bc20128bf3853fe24cab95fbd03de1233521e0d995c0bcf3c",
+  "source": "oresat_structure",
+  "title": "verticalassemblyplate"
+ },
+ {
+  "filename": "Any_SwitchPositionArithmetic.pdf",
+  "path": "oresat_structure/BatteryCard/InhibitSwitch/build/Any_SwitchPositionArithmetic.pdf",
+  "sha256": "95593deaf203d06ad62565f3f61f96d51661e5772e51c912691ca21fdedd3a26",
+  "source": "oresat_structure",
+  "title": "Any_SwitchPositionArithmetic"
+ },
+ {
+  "filename": "OreSat_InhibitClampModified.pdf",
+  "path": "oresat_structure/BatteryCard/InhibitSwitch/build/OreSat_InhibitClampModified.pdf",
+  "sha256": "7b50093eefae9415d543838ecec7dc206e71ca60bc282f370bfe84a0bc5662d8",
+  "source": "oresat_structure",
+  "title": "OreSat_InhibitClampModified"
+ },
+ {
+  "filename": "OreSat_InhibitClampNormal.pdf",
+  "path": "oresat_structure/BatteryCard/InhibitSwitch/build/OreSat_InhibitClampNormal.pdf",
+  "sha256": "5e5563d7ca2d80ab339ab93174ec599490322ffc0f29c06b012d0f80476e0e88",
+  "source": "oresat_structure",
+  "title": "OreSat_InhibitClampNormal"
+ },
+ {
+  "filename": "OreSat_InhibitPin.pdf",
+  "path": "oresat_structure/BatteryCard/InhibitSwitch/build/OreSat_InhibitPin.pdf",
+  "sha256": "a9188bac8ba03224e0ede9e7ecdd3b3774c0aaacdd346ac704387cad74fa7f4f",
+  "source": "oresat_structure",
+  "title": "OreSat_InhibitPin"
+ },
+ {
+  "filename": "OreSat_PushPlate.pdf",
+  "path": "oresat_structure/BatteryCard/InhibitSwitch/build/OreSat_PushPlate.pdf",
+  "sha256": "0fd0586899926e87df2370a49675028c4b3290738b69b2d3f828bc1f31f0e397",
+  "source": "oresat_structure",
+  "title": "OreSat_PushPlate"
+ },
+ {
+  "filename": "cfcvolume.PDF",
+  "path": "oresat_structure/Cameras/CFC/build/cfcvolume.PDF",
+  "sha256": "c02ca7b78f4678d036eb580af54f652a5ce25645c5a26911489a52b2442716bf",
+  "source": "oresat_structure",
+  "title": "cfcvolume"
+ },
+ {
+  "filename": "copperThermalMass.pdf",
+  "path": "oresat_structure/Cameras/CFC/build/copperThermalMass.pdf",
+  "sha256": "a4a8dda679b17448b79fb017670cf95adc45e80e3ec4df5cbb22045fbb64a29d",
+  "source": "oresat_structure",
+  "title": "copperThermalMass"
+ },
+ {
+  "filename": "lensmount.pdf",
+  "path": "oresat_structure/Cameras/CFC/build/lensmount.pdf",
+  "sha256": "bb1c90a591c1284c3e47673670907ec1fc11a51ebb6f0ad279f8b57cd4ebb7af",
+  "source": "oresat_structure",
+  "title": "lensmount"
+ },
+ {
+  "filename": "supportBracket.pdf",
+  "path": "oresat_structure/Cameras/CFC/build/supportBracket.pdf",
+  "sha256": "c9b5bef85d8cef65b6f2bdbec1d0a371b4c1edecf0e64ed362a2e01b890aae1a",
+  "source": "oresat_structure",
+  "title": "supportBracket"
+ },
+ {
+  "filename": "thermalClamp.pdf",
+  "path": "oresat_structure/Cameras/CFC/build/thermalClamp.pdf",
+  "sha256": "431cb00651dfcc2e5577793219e01540d65e252659c35eff7a2331ad680fdffa",
+  "source": "oresat_structure",
+  "title": "thermalClamp"
+ },
+ {
+  "filename": "thermalStrap.pdf",
+  "path": "oresat_structure/Cameras/CFC/build/thermalStrap.pdf",
+  "sha256": "117f03866f3d9a01f72646b074d034cbc2ecd488f3baaee1182dce198f93873f",
+  "source": "oresat_structure",
+  "title": "thermalStrap"
+ },
+ {
+  "filename": "CassegrainBase.pdf",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/CassegrainBase.pdf",
+  "sha256": "4b33769a9d9c9f68d1950f8ac670006f0be8cb63da634fdaf8ef2ea5d066bd7a",
+  "source": "oresat_structure",
+  "title": "CassegrainBase"
+ },
+ {
+  "filename": "oresatlivespace.PDF",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/oresatlivespace.PDF",
+  "sha256": "048be34baf11f2c626fd1dd2073eff0a682680502ae0b00ae1d64f001cf35e89",
+  "source": "oresat_structure",
+  "title": "oresatlivespace"
+ },
+ {
+  "filename": "shimCass.pdf",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/shimCass.pdf",
+  "sha256": "04c9548b00760777408f03a0921cc23b0c194d2f770c93f9db12bce7c468ac3a",
+  "source": "oresat_structure",
+  "title": "shimCass"
+ },
+ {
+  "filename": "shortShim.pdf",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/shortShim.pdf",
+  "sha256": "cd974bc8b22353a4cbf15ac306642b60d216c9faf5dab62e128b99b2884da7bc",
+  "source": "oresat_structure",
+  "title": "shortShim"
+ },
+ {
+  "filename": "TopSpringOreSatLive.pdf",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/TopSpringOreSatLive.pdf",
+  "sha256": "9cf3ab073ac120d16a775f755ca86d44968b17166d70d90fe62a300b64901dab",
+  "source": "oresat_structure",
+  "title": "TopSpringOreSatLive"
+ },
+ {
+  "filename": "washerOreSatLive.pdf",
+  "path": "oresat_structure/Cameras/OreSatLive/Build/washerOreSatLive.pdf",
+  "sha256": "5d062f28a825a480c5fced7c1089d8b0e09d47f3c7a5536105c988887058e60f",
+  "source": "oresat_structure",
+  "title": "washerOreSatLive"
+ },
+ {
+  "filename": "knifeedgebaffle.pdf",
+  "path": "oresat_structure/Cameras/StarTracker/build/knifeedgebaffle.pdf",
+  "sha256": "c9bf9fffb764ba9f2311d6cbd73a059c44db8ba1a6df356d180fdbab34efa102",
+  "source": "oresat_structure",
+  "title": "knifeedgebaffle"
+ },
+ {
+  "filename": "024.pdf",
+  "path": "oresat_structure/COTS/connectors/mill-max-0965-0-15-20-80-14-11-0/024.pdf",
+  "sha256": "6b62fbfcb2ab728fcb6ee551efdc6b8364792172b0e5cbbbb97fbf4d8f76656e",
+  "source": "oresat_structure",
+  "title": "024"
+ },
+ {
+  "filename": "DB1C-A1LB.pdf",
+  "path": "oresat_structure/COTS/other/ZFswitches/DB1C-A1LB.pdf",
+  "sha256": "20c7145029869c5009bb460b3d7195bd26bdeb22f384b536d084884557538a71",
+  "source": "oresat_structure",
+  "title": "DB1C-A1LB"
+ },
+ {
+  "filename": "HelicalAntenna.PDF",
+  "path": "oresat_structure/Endcard/Helical/build/HelicalAntenna.PDF",
+  "sha256": "2489a583d8ff1777c8db89fa97f6fc151a5eb89700ec3e576c64e357faf8a6ac",
+  "source": "oresat_structure",
+  "title": "HelicalAntenna"
+ },
+ {
+  "filename": "PosEndCard.pdf",
+  "path": "oresat_structure/Endcard/Helical/build/PosEndCard.pdf",
+  "sha256": "56fd94109edcf6045664bd568622f0e5dbba5e2bba67b89716daca497f4b516b",
+  "source": "oresat_structure",
+  "title": "PosEndCard"
+ },
+ {
+  "filename": "-Zendcard.pdf",
+  "path": "oresat_structure/Endcard/Turnstile/build/-Zendcard.pdf",
+  "sha256": "adb5fbe37decbc30405f6fb890e910794707a6e2176497e0fa7db1a51327e770",
+  "source": "oresat_structure",
+  "title": "-Zendcard"
+ },
+ {
+  "filename": "Two part mount A.pdf",
+  "path": "oresat_structure/Endcard/Turnstile/build/Two part mount A.pdf",
+  "sha256": "99926f6ac0f988a6c42e9cfec9216ef1a4e4841b91da8bb5e40d70371319f7e3",
+  "source": "oresat_structure",
+  "title": "Two part mount A"
+ },
+ {
+  "filename": "Two part mount B.pdf",
+  "path": "oresat_structure/Endcard/Turnstile/build/Two part mount B.pdf",
+  "sha256": "f46f8d7d40e98207b3ce0564b10ab2a6c173f676defc82fbca2696a1dd6e7663",
+  "source": "oresat_structure",
+  "title": "Two part mount B"
+ },
+ {
+  "filename": "CardWedge.PDF",
+  "path": "oresat_structure/Frames/build/CardWedge.PDF",
+  "sha256": "a829c8e12dfa213fe4c66bd75a56ac24e8cf19ed5ac849ef964f69d5d070df99",
+  "source": "oresat_structure",
+  "title": "CardWedge"
+ },
+ {
+  "filename": "CardWedgePosX.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgePosX.PDF",
+  "sha256": "5bf86bc02d2398a94ae12c123d030037c8aa2d0ea1428d45cf96450eb21ca728",
+  "source": "oresat_structure",
+  "title": "CardWedgePosX"
+ },
+ {
+  "filename": "CardWedgePosXCutout.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgePosXCutout.PDF",
+  "sha256": "e2bf151a0bad76aed001bf7c81a2fea93bd70e60c87cf183be20f66c419993d8",
+  "source": "oresat_structure",
+  "title": "CardWedgePosXCutout"
+ },
+ {
+  "filename": "CardWedgePosXShort.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgePosXShort.PDF",
+  "sha256": "2e378b3630f1b9ca3df3df86b97ab00d846ef9d5b10f04f769a88fe52e62ab5b",
+  "source": "oresat_structure",
+  "title": "CardWedgePosXShort"
+ },
+ {
+  "filename": "CardWedgeTriangle.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgeTriangle.PDF",
+  "sha256": "b1dabcc81f594c7f9959ef180db0bba8a71fd89848f911c22e54b55bce253752",
+  "source": "oresat_structure",
+  "title": "CardWedgeTriangle"
+ },
+ {
+  "filename": "CardWedgeTriangleShort.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgeTriangleShort.PDF",
+  "sha256": "1cf023affc613a0edc09f3719e99cd992d77864b14ddb38635c139ad8d01225c",
+  "source": "oresat_structure",
+  "title": "CardWedgeTriangleShort"
+ },
+ {
+  "filename": "CardWedgeTriangleStarTracker.pdf",
+  "path": "oresat_structure/Frames/build/CardWedgeTriangleStarTracker.pdf",
+  "sha256": "3a6a41cc86799c66b70c1ae0e0f159a2bea1c405c4156e7e8672e016c87c41bf",
+  "source": "oresat_structure",
+  "title": "CardWedgeTriangleStarTracker"
+ },
+ {
+  "filename": "CardWedgeWithCutout.PDF",
+  "path": "oresat_structure/Frames/build/CardWedgeWithCutout.PDF",
+  "sha256": "b587e7654faddc78331e3387a0bd705c623c10b8193f90792f03a0794107e079",
+  "source": "oresat_structure",
+  "title": "CardWedgeWithCutout"
+ },
+ {
+  "filename": "1.5U_minusX.pdf",
+  "path": "oresat_structure/Frames/build/1.5U/1.5U_minusX.pdf",
+  "sha256": "f2d55f32494fdf5e50b15c65ac3f4a8905499fba0945cd0851df11f96c2b9fac",
+  "source": "oresat_structure",
+  "title": "1.5U_minusX"
+ },
+ {
+  "filename": "1.5U_plusX.pdf",
+  "path": "oresat_structure/Frames/build/1.5U/1.5U_plusX.pdf",
+  "sha256": "efd6615dca304de769a66bfd1216dbd7241ff70aef98ce5e208bd4d090c3895a",
+  "source": "oresat_structure",
+  "title": "1.5U_plusX"
+ },
+ {
+  "filename": "1.5U_Y.pdf",
+  "path": "oresat_structure/Frames/build/1.5U/1.5U_Y.pdf",
+  "sha256": "ede7eae8898353b0e6712f0d1c4bcea8b49f98193fe93af89a77e0f686ecf193",
+  "source": "oresat_structure",
+  "title": "1.5U_Y"
+ },
+ {
+  "filename": "1U_minusX.pdf",
+  "path": "oresat_structure/Frames/build/1U/1U_minusX.pdf",
+  "sha256": "0b7bde1517e721e7ef6d41120f3416dbc8d9b145fac90a95d4b036420dcda6a4",
+  "source": "oresat_structure",
+  "title": "1U_minusX"
+ },
+ {
+  "filename": "1U_plusX.pdf",
+  "path": "oresat_structure/Frames/build/1U/1U_plusX.pdf",
+  "sha256": "7ef4ecf1f15c2ab460fcf862cd6ce19c0951dd09cef648887755e55564438a30",
+  "source": "oresat_structure",
+  "title": "1U_plusX"
+ },
+ {
+  "filename": "1U_Y.pdf",
+  "path": "oresat_structure/Frames/build/1U/1U_Y.pdf",
+  "sha256": "9589e17fec3533d861ac0f697c0c58ddd0bf265007453955897e29e5dd4e4cb5",
+  "source": "oresat_structure",
+  "title": "1U_Y"
+ },
+ {
+  "filename": "2U_minusX.pdf",
+  "path": "oresat_structure/Frames/build/2U/2U_minusX.pdf",
+  "sha256": "7106cad28589f8988ea2350935a0dd74fb43d9da862f35af8819411b395b92a7",
+  "source": "oresat_structure",
+  "title": "2U_minusX"
+ },
+ {
+  "filename": "2U_plusX.pdf",
+  "path": "oresat_structure/Frames/build/2U/2U_plusX.pdf",
+  "sha256": "d86e815f30f9db0c5c0aeff6a47c2a15962bd849b89861c53c0fd56d5f314a14",
+  "source": "oresat_structure",
+  "title": "2U_plusX"
+ },
+ {
+  "filename": "2U_Y.pdf",
+  "path": "oresat_structure/Frames/build/2U/2U_Y.pdf",
+  "sha256": "c1d7bf65db8f690d9d7f3ddc6edc1a9a4bd7c718edecd93465bd67e04cbf984d",
+  "source": "oresat_structure",
+  "title": "2U_Y"
+ },
+ {
+  "filename": "3U_Frames.pdf",
+  "path": "oresat_structure/Frames/build/3U/3U_Frames.pdf",
+  "sha256": "d621344494cd7c00531e502078fa6dc32bd68aa9044fde97a6b39ac47001b6c9",
+  "source": "oresat_structure",
+  "title": "3U_Frames"
+ },
+ {
+  "filename": "3U_minusX.pdf",
+  "path": "oresat_structure/Frames/build/3U/3U_minusX.pdf",
+  "sha256": "c544cfe05d2a980d78eafdd854fbc547c58e29ec0812bffc3815d0bff6b4211f",
+  "source": "oresat_structure",
+  "title": "3U_minusX"
+ },
+ {
+  "filename": "3U_plusX.pdf",
+  "path": "oresat_structure/Frames/build/3U/3U_plusX.pdf",
+  "sha256": "ae47b402f26ad8369791d21549fd442a5787916dc7dd2395fea13a71833c55d6",
+  "source": "oresat_structure",
+  "title": "3U_plusX"
+ },
+ {
+  "filename": "3U_Y.pdf",
+  "path": "oresat_structure/Frames/build/3U/3U_Y.pdf",
+  "sha256": "a1daa5548c396eda6d5b6b70ae2c65ecc020c2a8652fabb867d0a89f5f4b9d69",
+  "source": "oresat_structure",
+  "title": "3U_Y"
+ },
+ {
+  "filename": "OreSat1B_MountingBracket.pdf",
+  "path": "oresat_structure/HASP/build/OreSat1B_MountingBracket.pdf",
+  "sha256": "8baf446ca8b78fbfd64aa416452ec9fe0f465d750ab732434d3005833d06f756",
+  "source": "oresat_structure",
+  "title": "OreSat1B_MountingBracket"
+ },
+ {
+  "filename": "OreSat1B_MountingPlate.pdf",
+  "path": "oresat_structure/HASP/build/OreSat1B_MountingPlate.pdf",
+  "sha256": "de24377bc8a071fb67efe419a80359a4c32d642da6b15a5df98036548e0a3549",
+  "source": "oresat_structure",
+  "title": "OreSat1B_MountingPlate"
+ },
+ {
+  "filename": "cern_ohl_s_v2.pdf",
+  "path": "oresat_structure/LICENSE/cern_ohl_s_v2.pdf",
+  "sha256": "9853fd94be9852e34880768f4fe0c3aa643ba6d3bf83108052db32bbaa5b2628",
+  "source": "oresat_structure",
+  "title": "cern_ohl_s_v2"
+ },
+ {
+  "filename": "cern_ohl_s_v2_user_guide.pdf",
+  "path": "oresat_structure/LICENSE/cern_ohl_s_v2_user_guide.pdf",
+  "sha256": "6aa24cfb6931bc34585fdbdf84de8771ed5f7512eba7d7a2f403c779fc3a5433",
+  "source": "oresat_structure",
+  "title": "cern_ohl_s_v2_user_guide"
+ },
+ {
+  "filename": "OreSat0 Dimensional Drawing 1.1.0 2021-06-18.pdf",
+  "path": "oresat_structure/OreSatDrawings/OreSat0 Dimensional Drawing 1.1.0 2021-06-18.pdf",
+  "sha256": "e18f606929f88f6c213f4584602c8dd07127db4159d415373906c06d432f98cd",
+  "source": "oresat_structure",
+  "title": "OreSat0 Dimensional Drawing 1.1.0 2021-06-18"
+ },
+ {
+  "filename": "OreSat Vibration Fixture XY 1U axis.pdf",
+  "path": "oresat_structure/VibrationJig/build/OreSat Vibration Fixture XY 1U axis.pdf",
+  "sha256": "3460c95d9aa956c8d8572420c3860e1887349aeb97ad56674697813cb4beb0fa",
+  "source": "oresat_structure",
+  "title": "OreSat Vibration Fixture XY 1U axis"
+ },
+ {
+  "filename": "OreSat Vibration Fixture XY axis.PDF",
+  "path": "oresat_structure/VibrationJig/build/OreSat Vibration Fixture XY axis.PDF",
+  "sha256": "e1398bd244348aa3071cf500ab2cee2e65e62c2173a7c8e6fd87c718163791e1",
+  "source": "oresat_structure",
+  "title": "OreSat Vibration Fixture XY axis"
+ },
+ {
+  "filename": "OreSat Vibration Fixture Z axis.PDF",
+  "path": "oresat_structure/VibrationJig/build/OreSat Vibration Fixture Z axis.PDF",
+  "sha256": "98f1df3ef17ef931981a228f2c4800c1560afa26bc5e9bd320df30f03d192cd4",
+  "source": "oresat_structure",
+  "title": "OreSat Vibration Fixture Z axis"
+ }
+]

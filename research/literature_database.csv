@@ -1,0 +1,96 @@
+﻿ID,Title,Author,Year,Journal,DOI,Topic,Relevance_to_project,Used_in_report,Citation_status
+KB-001,EXUDYN (repository),jgerstmayr,2025,GitHub,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+KB-002,MATLAB_space_debri_capturing_sim (repository),Space-Robotics-Laboratory,2024,GitHub,,在轨服务/碎片捕获,sim_06 捕获/sim_10 可行域,no,indexed
+KB-003,oresat_structure (repository),oresat,2023,GitHub,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+KB-004,space_robotics_bench (repository),AndrejOrsula,2025,GitHub,,具身智能/VLA-Isaac,Role D VLA/Isaac 基准,no,indexed
+KB-005,SpaceDyn (repository),Space-Robotics-Laboratory,2024,GitHub,,动力学控制/自由漂浮,sim_05 自由漂浮/GJM 互证,no,indexed
+KB-006,SpaceDyn_python (repository),gabrielegilardi,2021,GitHub,,动力学控制/自由漂浮,sim_05 英文配套,no,indexed
+KB-007,spaceros_demos (repository),space-ros,2026,GitHub,,空间机械臂/ROS2,Role B ROS2 组织,no,indexed
+KB-008,SPART (repository),NPS-SRL,2018,GitHub,,动力学控制/GJM,GJM 互证/RNS 基线,no,indexed
+PDF-001,theDoc.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-002,CommonTangents3D.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-003,ContactFrictionCircleCable2D.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-004,ContactFrictionCircleCable2Dnormals.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-005,ContactFrictionCircleCable2DstickingPos.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-006,ConvexRolling.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-007,degrees_of_freedom.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-008,DrawSystemGraphExample.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-009,elementaryRotationX.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-010,elementaryRotationY.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-011,generalContactANCF2Dcircle.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-012,generalContactSpheres.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-013,MarkerSuperElementRigid.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-014,ObjectFFRFsketch.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-015,ObjectJointALEmoving2D.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-016,ObjectJointRollingDiscSketch.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-017,open_closed_loop.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-018,plotSpringDamper.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-019,RotationAxisAngle.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-020,RotationAxisAngleDerivation.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-021,spectralRadiusZeta0.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-022,SphereSphereContact.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-023,triangleNormal.pdf,,,,,动力学控制/ANCF,e15 ANCF 交叉求解器/sim_07,no,indexed
+PDF-024,batterycardRWvolume.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-025,OreSat_MagnetHolder.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-026,OreSat_MotorBracket.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-027,OreSat_MountingBeam.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-028,OreSat_RWWeight.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-029,horizontal jig plate drawing.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-030,horizontaljigplate.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-031,horizontaljigplate2.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-032,HorizontalJigPlateOreSat0Drawing.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-033,verticalassemblyplate.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-034,Any_SwitchPositionArithmetic.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-035,OreSat_InhibitClampModified.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-036,OreSat_InhibitClampNormal.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-037,OreSat_InhibitPin.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-038,OreSat_PushPlate.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-039,cfcvolume.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-040,copperThermalMass.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-041,lensmount.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-042,supportBracket.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-043,thermalClamp.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-044,thermalStrap.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-045,CassegrainBase.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-046,oresatlivespace.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-047,shimCass.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-048,shortShim.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-049,TopSpringOreSatLive.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-050,washerOreSatLive.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-051,knifeedgebaffle.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-052,024.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-053,DB1C-A1LB.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-054,HelicalAntenna.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-055,PosEndCard.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-056,-Zendcard.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-057,Two part mount A.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-058,Two part mount B.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-059,CardWedge.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-060,CardWedgePosX.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-061,CardWedgePosXCutout.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-062,CardWedgePosXShort.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-063,CardWedgeTriangle.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-064,CardWedgeTriangleShort.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-065,CardWedgeTriangleStarTracker.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-066,CardWedgeWithCutout.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-067,1.5U_minusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-068,1.5U_plusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-069,1.5U_Y.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-070,1U_minusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-071,1U_plusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-072,1U_Y.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-073,2U_minusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-074,2U_plusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-075,2U_Y.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-076,3U_Frames.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-077,3U_minusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-078,3U_plusX.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-079,3U_Y.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-080,OreSat1B_MountingBracket.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-081,OreSat1B_MountingPlate.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-082,cern_ohl_s_v2.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-083,cern_ohl_s_v2_user_guide.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-084,OreSat0 Dimensional Drawing 1.1.0 2021-06-18.pdf,,2021,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-085,OreSat Vibration Fixture XY 1U axis.pdf,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-086,OreSat Vibration Fixture XY axis.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed
+PDF-087,OreSat Vibration Fixture Z axis.PDF,,,,,航天器结构,12U 结构实践/structure 知识库,no,indexed

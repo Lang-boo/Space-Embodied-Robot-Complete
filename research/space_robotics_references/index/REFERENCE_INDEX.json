@@ -1,0 +1,166 @@
+{
+  "index_id": "SPACE_ROBOTICS_REFERENCE_CORPUS",
+  "generated_utc": "2026-07-27T22:35:22.947233+00:00",
+  "root": "F:\\space_robotics_references",
+  "governance": [
+    "本目录在项目 Git 之外，不随项目提交",
+    "UNKNOWN/未识别许可 → 仅文字与结构借鉴，禁止代码或几何并入交付",
+    "任何数值若进入项目参数表，必须带 provenance 标签并注明本仓库 HEAD",
+    "第三方几何一律不参与项目质量/惯量权威"
+  ],
+  "repo_count": 8,
+  "repos": [
+    {
+      "name": "EXUDYN",
+      "path": "F:\\space_robotics_references\\EXUDYN",
+      "remote": "https://github.com/jgerstmayr/EXUDYN",
+      "head_sha": "b428cda78ef745e2092e7d202e72d84881bf4667",
+      "head_date": "2025-11-11T15:15:00+01:00",
+      "shallow": true,
+      "files": 2383,
+      "size_mb": 135.9,
+      "license": {
+        "file": "LICENSE.txt",
+        "detected": "EXUDYN-GENERAL-BSD-LIKE",
+        "first_line": "EXUDYN General License (Version 1.0)"
+      },
+      "gap_addressed": "V3 ANCF 交叉求解器 / e15 解锁",
+      "reuse_note": "Gerstmayr 本人维护的开源 Python 多体库，原生 ANCF 梁单元；e15 的死结是'交叉求解器验证从未跑过'，本库即第二求解器；理论文档带 ANCF 完整推导与文献列表",
+      "allowed_use": "CODE_REUSE_WITH_NOTICE（BSD 式，须保留版权声明与免责）",
+      "summary_md": true
+    },
+    {
+      "name": "MATLAB_space_debri_capturing_sim",
+      "path": "F:\\space_robotics_references\\MATLAB_space_debri_capturing_sim",
+      "remote": "https://github.com/Space-Robotics-Laboratory/MATLAB_space_debri_capturing_sim",
+      "head_sha": "5a65450f1750819ffe90a3cc33f326deba72d1cc",
+      "head_date": "2024-12-10T15:10:55+01:00",
+      "shallow": false,
+      "files": 251,
+      "size_mb": 427.8,
+      "license": {
+        "file": "LICENSE",
+        "detected": "MIT",
+        "first_line": "MIT License"
+      },
+      "gap_addressed": "V2 接触捕获",
+      "reuse_note": "同实验室基于 SpaceDyn 的 2D/3D 碎片捕获仿真；含逆运动学、接触力计算与接触判定；阻抗匹配层结构参考",
+      "allowed_use": "CODE_REUSE_WITH_NOTICE",
+      "summary_md": true
+    },
+    {
+      "name": "oresat_structure",
+      "path": "F:\\space_robotics_references\\oresat_structure",
+      "remote": "https://github.com/oresat/oresat-structure",
+      "head_sha": "4c02299f908e8b60afd23ca562b4ec418d51ce56",
+      "head_date": "2023-01-29T20:32:40-08:00",
+      "shallow": false,
+      "files": 747,
+      "size_mb": 692.3,
+      "license": {
+        "file": null,
+        "detected": "UNKNOWN_LICENSE",
+        "first_line": null
+      },
+      "gap_addressed": "12U 质量清单构成逻辑",
+      "reuse_note": "全开源 CubeSat；取子系统质量清单的构成逻辑与真实数量级，**不取几何**（12U 包络以 Cal Poly CDS 为准）",
+      "allowed_use": "TEXT_AND_METHOD_REFERENCE_ONLY（无许可=默认保留全部权利；只可阅读理解方法，禁止复制代码/数据进入交付）",
+      "summary_md": true
+    },
+    {
+      "name": "space_robotics_bench",
+      "path": "F:\\space_robotics_references\\space_robotics_bench",
+      "remote": "https://github.com/AndrejOrsula/space_robotics_bench",
+      "head_sha": "7528ff81f1ac0b34ba259b1ae150fdb4f6a90b5e",
+      "head_date": "2025-10-28T17:24:08-07:00",
+      "shallow": false,
+      "files": 662,
+      "size_mb": 856.0,
+      "license": {
+        "file": "LICENSE-APACHE",
+        "detected": "Apache-2.0",
+        "first_line": "Apache License"
+      },
+      "gap_addressed": "V4 VLA 数据生成 / Isaac Sim 脚手架",
+      "reuse_note": "基于 Isaac Sim 的空间机器人环境与任务集，支持数千并行实例；含完整 peg_in_hole 装配序列、RL 基线与 sim-to-real 案例",
+      "allowed_use": "CODE_REUSE_WITH_NOTICE",
+      "summary_md": true
+    },
+    {
+      "name": "SpaceDyn",
+      "path": "F:\\space_robotics_references\\SpaceDyn",
+      "remote": "https://github.com/Space-Robotics-Laboratory/SpaceDyn",
+      "head_sha": "57e5d608cb959338b1bcec6bc34249d959815036",
+      "head_date": "2024-05-31T17:11:58+09:00",
+      "shallow": false,
+      "files": 214,
+      "size_mb": 3.8,
+      "license": {
+        "file": null,
+        "detected": "UNKNOWN_LICENSE",
+        "first_line": null
+      },
+      "gap_addressed": "V1 浮动基座动力学 / GJM 交叉验证",
+      "reuse_note": "Umetani–Yoshida 方程作者本人实现（MATLAB 工具箱 + C++）；GJM 文献缺口的参考实现补偿",
+      "allowed_use": "TEXT_AND_METHOD_REFERENCE_ONLY（无许可=默认保留全部权利；只可阅读理解方法，禁止复制代码/数据进入交付）",
+      "summary_md": true
+    },
+    {
+      "name": "SpaceDyn_python",
+      "path": "F:\\space_robotics_references\\SpaceDyn_python",
+      "remote": "https://github.com/gabrielegilardi/SpaceDyn",
+      "head_sha": "09ca449bd8d846e3261657bae4d94c48c886b3ea",
+      "head_date": "2021-10-27T20:20:43+09:00",
+      "shallow": false,
+      "files": 9,
+      "size_mb": 0.1,
+      "license": {
+        "file": "LICENSE",
+        "detected": "MIT",
+        "first_line": "MIT License"
+      },
+      "gap_addressed": "V1 对照阅读",
+      "reuse_note": "Tohoku 原版 MATLAB 的 Python 移植（WIP），供 agent 做 Python 侧对照",
+      "allowed_use": "CODE_REUSE_WITH_NOTICE",
+      "summary_md": true
+    },
+    {
+      "name": "spaceros_demos",
+      "path": "F:\\space_robotics_references\\spaceros_demos",
+      "remote": "https://github.com/space-ros/demos",
+      "head_sha": "c5e4784255bc1866af15cc2bf1136ba5ef6950e3",
+      "head_date": "2026-07-07T01:21:11-07:00",
+      "shallow": false,
+      "files": 363,
+      "size_mb": 116.4,
+      "license": {
+        "file": "LICENSE",
+        "detected": "Apache-2.0",
+        "first_line": "Apache License"
+      },
+      "gap_addressed": "工程组织方式参考",
+      "reuse_note": "Canadarm2 + MoveIt2 规划演示；价值在'大型空间机械臂 URDF+仿真+规划'的规范工程组织，非动力学（其基座固定于 ISS）",
+      "allowed_use": "CODE_REUSE_WITH_NOTICE",
+      "summary_md": true
+    },
+    {
+      "name": "SPART",
+      "path": "F:\\space_robotics_references\\SPART",
+      "remote": "https://github.com/NPS-SRL/SPART",
+      "head_sha": "1365c7e6f345255a700936511b8abfd58d179016",
+      "head_date": "2018-02-14T20:08:58-08:00",
+      "shallow": false,
+      "files": 134,
+      "size_mb": 7.4,
+      "license": {
+        "file": "LICENSE.md",
+        "detected": "LGPL-3",
+        "first_line": "### GNU LESSER GENERAL PUBLIC LICENSE"
+      },
+      "gap_addressed": "V1 GJM 互证 / RNS 控制器参考",
+      "reuse_note": "移动基座多体建模与控制工具箱，原生吃 URDF；输出运动学、微分运动学（几何 Jacobian 及其时间导数）、广义惯量与对流惯量矩阵、浮动基座正逆动力学；含零反作用/期望反作用机动控制器与 URDF 教程",
+      "allowed_use": "AS_INDEPENDENT_TOOL_ONLY（可运行并引用其数值结果；**不得把其源码并入本项目交付**，否则触发 copyleft）",
+      "summary_md": true
+    }
+  ]
+}
