@@ -52,3 +52,16 @@ git clone <this-repo-url>
 - **本仓库必须保持 Private**:含 vendor B601 CAD(内部研究用途,不可重新分发)与未公开比赛工程内容。
 - `80_third_party/` 内第三方代码各自保留其原始许可证;本镜像仅作工程归档。
 - 嵌套的第三方 `.git` 历史未包含在本镜像中(以纯文件形式保留内容);其完整历史见上游原仓库。
+
+## Research Knowledge Base
+
+`research/` 为空间机器人研究知识库(2026-07-30 合并):
+
+- `research/space_robotics_references/` — 文献调研 / 标准资料 / 技术参考 / 论文准备
+  - `reference_code/` MIT/Apache 参考实现(MATLAB 碎片捕获仿真 · Space ROS demos · SpaceDyn_python)
+  - `datasets/` space_robotics_bench(VLA/Isaac Sim 基准, Apache-2.0)
+  - 主题索引:dynamics_control · on_orbit_servicing · on_orbit_assembly · robotic_manipulator · embodied_ai · spacecraft_structure
+  - `index/` 策展元数据(REFERENCE_INDEX.json / PDF_METADATA.json / 许可说明)
+- `research/literature_database.csv` — 文献与仓库条目数据库(95 条)
+- 项目关联:`research/space_robotics_references/REFERENCE_PROJECT_MAPPING.md`
+- 许可证红线:SPART(LGPL)与无 LICENSE 条目仅索引不入仓;详见知识库 README
