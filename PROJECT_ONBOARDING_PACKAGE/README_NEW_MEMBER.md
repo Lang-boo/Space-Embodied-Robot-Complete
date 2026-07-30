@@ -64,3 +64,8 @@
 ---
 
 _本文件只说明本包的使用方式，不产生任何新结论；若本文件与任何 Gate JSON 冲突，以 Gate JSON 为准。_
+
+## 补充:研究知识库(2026-07-30)
+
+新增 `08_RESEARCH_LIBRARY.md`:空间机器人研究知识库使用指南(文献/参考实现/基准数据集的位置与许可红线)。
+仓库 `research/space_robotics_references/` 为主题知识库,先读其 README 再按主题索引查阅。
