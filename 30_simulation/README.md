@@ -1,5 +1,7 @@
 # 仿真、控制与机器 Gate 目录
 
+- [spacecraft_dynamics 动力学库](mujoco_chrono_rigid_flex_candidate_v1/README.md)：官方 Chrono 求解自由刚体与双 ANCF 柔性帆板，MuJoCo 回放真实状态；提供 Python 调用接口、16 项测试与可复现示例。参数待标定，不继承既有 Gate。
+
 每个新模块应尽量采用自包含结构：
 
 ```text

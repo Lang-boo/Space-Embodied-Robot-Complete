@@ -1,0 +1,6 @@
+# Verified with the existing Python 3.13 environment. No new interpreter needed.
+numpy==2.4.0
+mujoco==3.12.0
+Pillow==12.0.0
+# Official Project Chrono 10.0.0 / pychrono.fea is provided separately.
+# Use the projectchrono release channel; do NOT install a namesake PyPI package.

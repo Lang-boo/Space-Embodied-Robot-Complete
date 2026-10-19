@@ -1,0 +1,54 @@
+{
+  "schema": "CHRONO_CANDIDATE_NUMERICAL_CHECKS_V1",
+  "status": "NUMERICAL_CHECKS_PASS",
+  "scope": "0.25_s_left_wing_initial_velocity_only__PROVISIONAL",
+  "checks": {
+    "dt_trace_difference_below_2pct": true,
+    "mesh_12_to_24_trace_difference_below_5pct": true,
+    "mesh_refinement_reduces_trace_difference": true,
+    "static_beam_comparison_below_5pct": true,
+    "all_newton_steps_converged": true
+  },
+  "dt_relative_tip_trace_difference": 0.00044018185543566555,
+  "mesh_relative_tip_trace_differences_6_12_24": [
+    0.036666713299935406,
+    0.010200623447150121
+  ],
+  "static_component": [
+    {
+      "span_elements": 6,
+      "tip_m": 3.1279748062085336e-05,
+      "beam_reference_m": 3.2399999999999995e-05,
+      "relative_difference": 0.03457567709613141
+    },
+    {
+      "span_elements": 12,
+      "tip_m": 3.1546758909668214e-05,
+      "beam_reference_m": 3.2399999999999995e-05,
+      "relative_difference": 0.02633460155345002
+    },
+    {
+      "span_elements": 24,
+      "tip_m": 3.16178586290651e-05,
+      "beam_reference_m": 3.2399999999999995e-05,
+      "relative_difference": 0.024140165769595545
+    }
+  ],
+  "not_certified": [
+    "historical_sim07_same_parameters_same_excitation_comparison",
+    "sim05_articulated_arm_limit",
+    "full_rigid_torque_free_limit",
+    "total_mechanical_energy",
+    "hardware_parameters",
+    "contact_or_control"
+  ],
+  "authority": {
+    "parameter_status": "PROVISIONAL",
+    "contact": "NOT_IMPLEMENTED",
+    "target_attachment": "NOT_IMPLEMENTED",
+    "actuator_dynamics": "NOT_IMPLEMENTED",
+    "hardware_valid": false,
+    "next_stage_authorized": false,
+    "release_credit": false
+  }
+}

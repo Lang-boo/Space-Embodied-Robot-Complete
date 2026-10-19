@@ -1,0 +1,13 @@
+# Preserve source hashes when cloning on Windows.
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+*.xml text eol=lf
+
+# These small trajectory archives are reproducibility evidence (under 2 MB each).
+# Store them in ordinary Git so this module does not require CAD LFS downloads.
+*.npz -filter -diff -merge -text
+*.png binary
+*.gif binary

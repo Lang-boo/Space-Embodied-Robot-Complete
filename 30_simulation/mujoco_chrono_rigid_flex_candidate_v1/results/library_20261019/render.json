@@ -1,0 +1,8 @@
+{
+  "deformation_display_scale": 20.0,
+  "speed": 0.25,
+  "mujoco": "3.12.0",
+  "physics_owner": "Chrono",
+  "preview_frame_index": 37,
+  "frame_count": 120
+}

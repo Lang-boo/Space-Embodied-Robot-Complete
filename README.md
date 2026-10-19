@@ -17,6 +17,10 @@
 
 ## 顶层目录
 
+新增动力学库：**[spacecraft_dynamics — Chrono 刚柔耦合与 MuJoCo 回放](30_simulation/mujoco_chrono_rigid_flex_candidate_v1/README.md)**。
+提供自由漂浮舱体/简化机械臂、双 ANCF 帆板、Python 接口、测试与示例结果。
+当前为参数待标定的候选模块，16 项测试通过，不替代既有科学或硬件 Gate。
+
 | 目录 | 内容 |
 |---|---|
 | `01_project/` | 治理、比赛材料、人工输入 |

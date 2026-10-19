@@ -1,0 +1,141 @@
+{
+  "schema": "CHRONO_COUPLED_CANDIDATE_RUN_V1",
+  "created_utc": "2026-10-19T05:19:51.000916+00:00",
+  "scope": "PROVISIONAL_SOFTWARE_DEMONSTRATOR__NO_SCIENTIFIC_GATE_CREDIT",
+  "contract": {
+    "schema": "MUJOCO_CHRONO_RIGID_FLEX_CONTRACT_V1",
+    "status": "CANDIDATE_NOT_VALIDATED",
+    "units": {
+      "length": "m",
+      "mass": "kg",
+      "time": "s",
+      "angle": "rad"
+    },
+    "coordinate_convention": {
+      "chrono": "right_handed_X_forward_Y_left_Z_up",
+      "mujoco": "right_handed_X_forward_Y_left_Z_up",
+      "bridge": "identity_axes__meters__quaternion_wxyz"
+    },
+    "spacecraft_rigid_assembly": {
+      "composition": [
+        "central_bus",
+        "simplified_B601_rigid_bar"
+      ],
+      "joint_to_bus": "WELDED_INTO_SINGLE_RIGID_BODY",
+      "mass_kg": 28.0,
+      "inertia_diag_kg_m2": [
+        0.3,
+        0.91,
+        0.88
+      ],
+      "mass_includes_arm": true,
+      "reference_frame": "COM_at_bus_visual_center__principal_inertia_axes_PROVISIONAL",
+      "bus_size_m": [
+        0.34,
+        0.22,
+        0.2
+      ],
+      "arm_bar": {
+        "length_m": 0.85,
+        "radius_m": 0.035,
+        "mass_kg": 1.8
+      }
+    },
+    "solar_wings": {
+      "sides": [
+        "left",
+        "right"
+      ],
+      "formulation": "ChElementShellANCF_3423",
+      "root_connection": "SIX_DOF_CONSTRAINED_TO_SPACECRAFT_RIGID_BODY",
+      "span_m": 0.72,
+      "chord_m": 0.16,
+      "thickness_m": 0.004,
+      "mass_per_wing_kg": 0.78,
+      "youngs_modulus_pa": 45000000000.0,
+      "poisson_ratio": 0.3,
+      "mesh": {
+        "span_elements": 12,
+        "chord_elements": 2
+      },
+      "root_constraint_implementation": "ChLinkNodeFrame_3_position_plus_ChLinkNodeSlopeFrame_2_direction_per_root_node__director_stretch_free",
+      "rayleigh_damping": {
+        "alpha": 0.0,
+        "beta": 0.0001
+      }
+    },
+    "time_integration": {
+      "step_s": 0.00025,
+      "gravity_m_s2": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "method": "HHT",
+      "hht_alpha": 0.0,
+      "max_iterations": 30,
+      "absolute_tolerance": 1e-05,
+      "linear_solver": "SparseQR",
+      "adaptive_steps": false,
+      "accept_nonconverged_steps": false
+    },
+    "demo": {
+      "duration_s": 0.25,
+      "sample_interval_s": 0.005,
+      "excited_wing": "left",
+      "tip_relative_velocity_m_s": 0.15,
+      "initialization": "compatible_bending_velocity__remove_total_linear_and_angular_momentum",
+      "deformation_display_scale": 20.0
+    },
+    "authority": {
+      "parameter_status": "PROVISIONAL",
+      "contact": "NOT_IMPLEMENTED",
+      "target_attachment": "NOT_IMPLEMENTED",
+      "actuator_dynamics": "NOT_IMPLEMENTED",
+      "hardware_valid": false,
+      "next_stage_authorized": false,
+      "release_credit": false
+    }
+  },
+  "runtime": {
+    "chrono_version": "10.0.0",
+    "python": "D:\\PythonProject2\\.venv\\Scripts\\python.exe",
+    "wall_time_s": 31.077937600028235,
+    "steps": 1000,
+    "maximum_newton_iterations": 7,
+    "nonconverged_steps": 0,
+    "excitation": true,
+    "fixed_bus": false,
+    "damping": true,
+    "translation_velocity_m_s": null
+  },
+  "diagnostics": {
+    "mass_kg": 29.56,
+    "sample_count": 51,
+    "linear_momentum_max_drift_kg_m_s": 2.6207168202703423e-16,
+    "angular_momentum_origin_max_drift_kg_m2_s": 4.2800676213894e-12,
+    "com_max_displacement_m": 1.98809068112062e-17,
+    "root_position_max_error_m": 4.54958718723444e-15,
+    "root_direction_max_error": 1.6818497517967548e-14,
+    "tip_displacement_peak_abs_m_left_right": [
+      0.0026640440894151675,
+      0.0026568555246476878
+    ],
+    "body_omega_change_peak_rad_s": 0.07275245704259709,
+    "kinetic_energy_range_j": [
+      2.5897633508866455e-05,
+      0.0012823463346197822
+    ],
+    "total_energy_audit": "NOT_IMPLEMENTED__kinetic_energy_is_not_total_energy"
+  },
+  "source_sha256": {
+    "src/chrono_model.py": "b5e548f671e9e4b5c6056ace2eda58d35b849d1618e713309488d37cc504b5a7",
+    "src/contracts.py": "eb7b89af9f2dff3b09d68b40d27641698cda506b4f357e19cb8160ed843f09f5",
+    "src/geometry.py": "20eb04ebb6af021c604edab7a7420edeb0b6ad10f583925f813b20bd6cfa9f96",
+    "src/mujoco_scene.py": "30d957348261530a7868ee3abb30919fef00ae2c87d13fc887198c3c3db3b674",
+    "src/preflight.py": "6c7a1718d475ab26d59917bc0c869e5602ee833e37ee17bbb11bd5dfe4f5b586",
+    "src/simulation.py": "a1dd0105a3639a5ee1e890c36a2b8e4f3c85e1fc30c5a29f28d70fa1804fc8d5",
+    "src/state_bridge.py": "426e01b279e6464aecf54c068321a2e9b55c380a57f2bd3e76267ae2fdc67551"
+  },
+  "trajectory_sha256": "9526ac05b474c8b5fa5d9b1a1ff9bb073002e0f4660ca5b5fab51e19d80b175b"
+}
