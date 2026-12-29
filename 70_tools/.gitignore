@@ -1,0 +1,8 @@
+# Local model readbacks and generated figures
+/local_guide.md
+/local_outputs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/

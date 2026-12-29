@@ -1,37 +1,25 @@
 cff-version: 1.2.0
-title: >-
-  航天服务星具身智能机械臂机器人 (Space Service Robot with
-  Embodied Intelligence)
+title: "System Design of a Dual-Arm Servicing Spacecraft for In-Orbit Assembly"
 message: >-
-  If you use this work — the digital prototype, the mechanical/electrical
-  design package, or the free-floating dynamics evidence base — please cite it
-  as below.
+  Cite this research software and its documentation when using the
+  spacecraft design or its modeling conventions. Identify the actual
+  model revision and the repository commit used in your study.
 type: software
 authors:
   - alias: vehiclewaxberry
     email: areospacevehicle@gmail.com
-    # TODO: replace `alias` with `given-names` / `family-names` (and add
-    # `affiliation` / `orcid`) before using this file for a formal citation.
-repository-code: 'https://github.com/vehiclewaxberry/Space-Embodied-Robot-Complete'
+repository-code: 'https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft'
 abstract: >-
-  A 12U CubeSat servicing spacecraft with a B601 6-DOF manipulator, developed
-  for capture of tumbling non-cooperative targets (150 kg debris and a 22 kg
-  target satellite) under free-floating dynamics. The repository contains the
-  complete digital prototype (SolidWorks native and STEP), the mechanical,
-  electrical/harness, power/thermal and propulsion design package, and a
-  machine-adjudicated simulation evidence base covering free-floating arm
-  reaction, capture impulse, ANCF flexible-panel excitation, detumble actuator
-  budget, mission feasibility and capture-strategy feasibility.
+  A space robotics study of the B2 dual-arm servicing spacecraft for
+  in-orbit assembly. The S29-R digital prototype connects arm placement,
+  mechanical interfaces, mass properties and free-floating dynamics to
+  a two-arm insertion and return sequence. The documentation describes
+  the inputs and limits of the nominal simulations. Reproducing these
+  simulations requires the corresponding model and data files.
 keywords:
-  - on-orbit servicing
   - space robotics
-  - cubesat
-  - free-floating manipulator
-  - non-cooperative capture
-  - flexible multibody dynamics
-  - ANCF
-  - embodied intelligence
-  - robotic-manipulator
-  - spacecraft mechanical design
-version: '2026.09.21'
-date-released: '2026-09-21'
+  - spacecraft system design
+  - in-orbit assembly
+  - dual-arm manipulation
+  - free-floating dynamics
+  - on-orbit servicing

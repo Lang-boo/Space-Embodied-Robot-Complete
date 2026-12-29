@@ -1,28 +1,23 @@
-# 第三方代码、供应商与参考资源
+# 空间机器人研究的第三方来源
 
-<!-- WORKSPACE_NAV_START -->
-**2026-09-21 目录整理入口：** [本域用途与归档总览](../01_project/governance/WORKSPACE_ORGANIZATION_20260921/WORKSPACE_INDEX.html?domain=80_third_party) · [全项目导航](../PROJECT_MAP.md)。历史来源和证据原位保留；本轮整理不改变设计或科学结论。
-<!-- WORKSPACE_NAV_END -->
+[来源清单](sources.csv)列出 21 个上游项目或模型来源，每个来源只列一次。清单给出研究用途、获取位置、可核对的版本和许可文件线索。原始软件、厂商资料和镜像由各自的提供方发布。本次整理只向仓库新增来源索引与说明，不随索引打包第三方库。
 
-导航整理：2026-09-06。本域保存外部代码、参考平台和供应商资源；外部来源与项目自有设计、计算结果分开。
+## 按研究问题选资料
 
-- [外部参考工程和资料](external/)：按来源、版本和实际消费者定位。
-- [供应商及第三方仓库](vendor/)：保留各仓库的许可证、独立版本历史和本地修改信息。
-- [文献题录](../50_literature/README.md)：论文进入文献库；[工程定义](../20_engineering/README.md)负责本项目使用这些资料形成的设计。
+| 研究问题 | 建议先看 | 如何比较 |
+|---|---|---|
+| 机械臂运动如何带动自由漂浮基座 | SPART、SpaceDyn | 在同一参考系、惯量口径、初始动量和关节顺序下，比较惯量矩阵分块、广义雅可比、基座速度及动量残差 |
+| 姿态控制如何抑制双臂作业扰动 | Basilisk、Astrobee | 区分基座姿态误差、飞轮角动量和外力矩，先统一采样周期与执行器限幅 |
+| 如何评估柔性和接触的影响 | Chrono、EXUDYN | 先做单一边界条件下的梁或接触算例，再比较步长收敛和耗能 |
+| 如何区分轨迹规划与地面验证 | SpaceRobotEnv、SPOT | 分别记录规划约束、测量维度和平台自由度 |
+| 如何追溯机械臂与结构参数 | reBot-DevArm、达妙电机、OreSat 等 | 核对具体型号、接口、改动记录和质量来源。参考尺寸不能直接替代现用参数 |
 
-许可证与 NOTICE 以对应来源中的实际文件为准；旧导航所述待建目录不视为已存在。第三方参考或演示结果不自动成为本项目结论。
+这些来源用于查证方法和接口。表中的比较是研究建议。本文没有新增 S29-R 的求解结果。上游提交号表示参考工作树的基线，不能保证本机已取齐子模块、权重或数据。没有可靠的版本号时，相应字段留空。
 
-旧导航中的 `notices/` 是待建的项目随行许可证、NOTICE 与来源哈希记录目录；该规划不代表目录或第三方源资产副本已经存在。
+## 数据与许可
 
-## BIRDSX-CAD 来源入口
+- 同一个 BIRDSX-CAD 版本只登记一次。不同项目内同名的接口、许可证和说明仍由各项目维护。
+- SPART 的许可见 `LICENSE.md`。SpaceDyn 和 SPOT 在本次核对的根目录中未见独立许可文件。reBot-DevArm 的硬件与软件分别标注条款。
+- 论文引用请回查上游原文、型号和版本。复用代码、模型、设计源或权重时，分别核对对应条款和署名。具体来源见[第三方说明](../NOTICE.md)。
 
-优先使用 [birds/BIRDSX-CAD](external/spacecraft_layout_refs/birds/BIRDSX-CAD/) 的完整来源与 [README](external/spacecraft_layout_refs/birds/BIRDSX-CAD/README.md)。[birdsx/BIRDSX-CAD](external/spacecraft_layout_refs/birdsx/BIRDSX-CAD/) 保留为已有消费者使用的历史镜像，两处属于同一上游来源，不应计作两份独立工程参考。
-
-2026-09-06 本地核验：两库 HEAD 均为 `36bceeacc9f899477f2f10e36f8a65f7b58cb4ed`，共有的 26 个工作树文件逐项 SHA-256 相同；`birds` 工作树完整且干净，`birdsx` 存在原有 `README.md` 删除状态。两库的独立 `.git` 索引与日志有差异，因此各自版本历史和原有工作树状态完整保留。许可证见 [BIRDSX-CAD/LICENSE](external/spacecraft_layout_refs/birds/BIRDSX-CAD/LICENSE)，历史镜像内也保留原许可证。
-
-<a id="librecube-notes"></a>
-## LibreCube 接口参考范围
-
-LibreCube 用作模块化开源空间系统的接口思想参考。原第一阶段说明约定暂不深入代码，仅在需要 OBC、EPS 或模块接口定义时再展开；这是原阶段的范围记录，不构成新的实施授权。现有 [LC2102 源库](external/spacecraft_layout_refs/librecube/LC2102/) 与其许可证、版本历史继续保留。
-
-2026-09-06 将原 `external/spacecraft_layout_refs/librecube_notes/README.md` 的三条说明并入本节，并移除该空目录；原文完整字节保存在整理账本的 SQLite 快照中。此次元数据与目录核验不等同于第三方代码、CAD 原生内部引用或论文全文的专业审查。
+[研究方法](../01_project/methods/README.md) · [动力学与控制](../10_research/README.md) · [工程输入](../20_engineering/README.md) · [论文目录](../50_literature/README.md) · [研究工具](../70_tools/README.md)

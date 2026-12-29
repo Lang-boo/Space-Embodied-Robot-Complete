@@ -1,0 +1,5 @@
+# Publish the source index only. Existing tracked items keep their history.
+/*
+!/.gitignore
+!/README.md
+!/sources.csv

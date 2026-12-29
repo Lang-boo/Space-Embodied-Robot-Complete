@@ -1,0 +1,12 @@
+# Workstation paths and original records. Existing tracked entries stay tracked.
+/00_*.md
+/local_guide.md
+/competition/
+/current/
+/inbox/
+/paper_materials/
+/design_basis/sources.md
+/model_inputs/local_guide.md
+
+# Unpublished source notes and literature observations.
+/methods/background/

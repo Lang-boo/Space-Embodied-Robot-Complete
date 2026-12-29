@@ -1,0 +1,22 @@
+﻿source,topic,research_use,upstream,reference_commit,license_note,check_at_source
+SPART,刚体动力学,用广义惯量、速度传播和逆动力学核对浮动基座与双臂运动,https://github.com/NPS-SRL/SPART,1365c7e6f345255a700936511b8abfd58d179016,LGPL v3,LICENSE.md
+SpaceDyn,刚体动力学,用 calc_gj 和 calc_hh 独立核对广义雅可比与惯量矩阵,https://github.com/Space-Robotics-Laboratory/SpaceDyn,57e5d608cb959338b1bcec6bc34249d959815036,根目录未见独立许可文件，复用前查授权,README.md
+basilisk,姿态控制,参考姿态反馈、飞轮和外扰的模块连接与坐标变换,https://github.com/AVSLab/basilisk,6b9c222fc9ea8d4b478c26435b16ff71910e80e8,ISC,LICENSE
+chrono,接触与柔性,以接触模型和梁单元算例对照约束、阻尼与时间步,https://github.com/projectchrono/chrono,24c78cf889de1105be3742cec9586f662cc52b05,BSD 类条款,LICENSE
+EXUDYN,接触与柔性,参考柔性梁建模、单元假设及模态响应,https://github.com/jgerstmayr/EXUDYN,b428cda78ef745e2092e7d202e72d84881bf4667,EXUDYN General License v1.0，另查各组件条款,LICENSE.txt
+reBot-DevArm,机械臂来源,逐项核对 B601 臂体、关节和夹爪几何的来源与改动,https://github.com/Seeed-Projects/reBot-DevArm,,硬件 CERN-OHL-W-2.0，软件按 README 标注 Apache-2.0,LICENSE + README.md
+astrobee,系统对照,参照自由飞行机器人的软件分层、估计与控制接口,https://github.com/nasa/astrobee,bf43a42d5f89bf0679e51ab25e7a9b7800313e9c,Apache-2.0，另查 NOTICE 及组件许可,LICENSE + NOTICE + licenses.csv
+space_robotics_bench,任务对照,比较任务描述和观测接口，使用前核对仿真环境,https://github.com/AndrejOrsula/space_robotics_bench,7528ff81f1ac0b34ba259b1ae150fdb4f6a90b5e,Apache-2.0 与 MIT，按文件核对,LICENSE-APACHE + LICENSE-MIT
+openpi,扩展阅读,学习策略与观测接口备查，当前主线无需模型权重,https://github.com/Physical-Intelligence/openpi,15a9616a00943ada6c20a0f158e3adb39df2ccac,Apache-2.0，另有 Gemma 条款,LICENSE + LICENSE_GEMMA.txt
+openvla,扩展阅读,视觉语言动作模型备查，权重与数据另核,https://github.com/openvla/openvla,c8f03f48af692657d3060c19588038c7220e9af9,MIT，另查模型和数据许可,LICENSE
+spacerobotenv/SpaceRobotEnv,规划对照,自由漂浮路径规划的动作、状态与评价指标,https://github.com/Tsinghua-Space-Robot-Learning-Group/SpaceRobotEnv,155989c2ae94a3afeedf9b8601b6125d83b9c097,Apache-2.0,LICENSE
+spot/SPOT,地面实验参考,平面实验台的软件和控制架构，注意与六自由度在轨工况的区别,https://github.com/Carleton-SRCL/SPOT,66a49296fa4c9b924242f455ba6639a7879357f1,根目录未见独立许可文件，复用前查授权,README.md
+albertasat/ex2_hyperion_solar_panel_hardware,总体布局,太阳能板硬件与安装接口,https://github.com/AlbertaSat/ex2_hyperion_solar_panel_hardware,8860d493125f0cea17049e519a6e9751b4dd9422,Apache-2.0,LICENSE
+birds/BIRDSX-CAD,总体布局,小卫星结构与装配对照,https://github.com/BIRDSOpenSource/BIRDSX-CAD,36bceeacc9f899477f2f10e36f8a65f7b58cb4ed,MIT,LICENSE
+librecube/LC2102,总体布局,2U 结构与接口对照,https://gitlab.com/librecube/components/LC2102,5b1afaaa54973923adea0ed85e94a315dd549261,CERN-OHL-W-2.0,LICENSE.txt
+oresat/oresat-structure,总体布局,结构件、连接与质量尺度对照,https://github.com/oresat/oresat-structure,4c02299f908e8b60afd23ca562b4ec418d51ce56,CERN-OHL-S v2，另查产品声明,LICENSE/
+oresat/oresat-backplane,总体布局,背板、电气连接与模块布局,https://github.com/oresat/oresat-backplane,0e1550cbe3b0e067658dcee3cd9b2c91e98c84d7,CERN-OHL-S v2,LICENSE/
+oresat/oresat-solar-hardware,总体布局,太阳能组件和展开接口,https://github.com/oresat/oresat-solar-hardware,af8f6f3def958309f3864055bd1944e20f51357d,README 标注 CERN-OHL-S v2 或后续版本,README.md
+pycubed/hardware,航电参考,航电硬件接口和板卡布置,https://github.com/pycubed/hardware,d1adfd0c207dd5951ab175af53b3b7c1c72a5212,CC BY-SA 与 MIT，按文件核对,LICENSES/ + README.md
+pycubed/software,航电参考,板级软件和接口组织,https://github.com/pycubed/software,72ab3a1e1869b4d8a6096102e156567f89b0059b,CC BY-SA 与 MIT，按文件核对,LICENSES/ + README.md
+DAMIAO DM-J4340P-2EC,机械臂来源,DM-J4340P-2EC 候选外形，装配兼容性另核,https://www.step.parts/parts/damiao_dm_j4340p_2ec,c6113328a5695b976a010a203a90fe86191769bf,来源页与型号核对，未在回执中确认再分发条款,step.parts

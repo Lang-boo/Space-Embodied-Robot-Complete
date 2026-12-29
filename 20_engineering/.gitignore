@@ -1,0 +1,5 @@
+# Local engineering evidence and workspaces stay off the publication list.
+/DM/
+/local_guide.md
+/solidworks/parts.html
+**/__pycache__/

@@ -1,22 +1,25 @@
-# 文献主清单、阅读卡与全文
+# 双臂服务航天器设计、动力学与控制文献
 
-<!-- WORKSPACE_NAV_START -->
-**2026-09-21 目录整理入口：** [本域用途与归档总览](../01_project/governance/WORKSPACE_ORGANIZATION_20260921/WORKSPACE_INDEX.html?domain=50_literature) · [全项目导航](../PROJECT_MAP.md)。历史来源和证据原位保留；本轮整理不改变设计或科学结论。
-<!-- WORKSPACE_NAV_END -->
+研究对象是 S29-R 双臂服务航天器。两臂从各自的存放座取件，在舱外完成对准、插装、保持、退出和返座。文献用于说明设计取舍和建模条件。机体姿态、两工件相对误差、接触载荷要从同一次任务记录分别求得。
 
-导航整理：2026-09-06。本域统一保存文献题录、核验记录、阅读卡和本地全文；不在导航中重复容易漂移的数量。
+**准备开始建模时**，先看 [Wilde 等的广义雅可比推导](https://doi.org/10.3389/frobt.2018.00041)（PDF 第 14 页）。在纸上标出基座、两臂、两工件和飞轮，写明每一段有哪些外力和外力矩，再决定能否消去基座速度。
 
-- [题录与核验主清单](references/manifest.yaml)：文献身份、本地文件和来源状态。
-- [阅读卡索引](references/notes/INDEX.md)与[BibTeX](references/refs.bib)：阅读与引用入口；索引文字中的日期和计数仍需对照主清单。
-- [本地 PDF](pdf/)：按文献分类保存全文。
-- [文献工作流派生状态](../10_research/knowledge_base/papers/controller_state.yaml)：辅助安排阅读，不是第二份题录主清单。
-- [历史补充论文来源](#legacy-supplemental)：保留迁移来源关系。
+## 建议先读的 11 篇
 
-全文、阅读卡、题录及引用用途不同；同名或重复引用不等于内容可以互相替代。
+| 研究问题 | 先看哪些工作 | 应留下的记录 |
+|---|---|---|
+| [整星总体与机构](spacecraft_design/README.md) | [Li 等的装配综述](https://doi.org/10.34133/2022/9849170)、[Rybus 的机械臂比较](https://doi.org/10.1016/j.paerosci.2024.101055) | 任务阶段、抓持接口和构型选择依据 |
+| [基座与双臂耦合](dynamics/README.md) | [Wilde 等](https://doi.org/10.3389/frobt.2018.00041)、[Papadopoulos 等](https://doi.org/10.3389/frobt.2021.686723)、[Nenchev 等的柔性支承模型](https://doi.org/10.1109/70.817666) | 参考系、动量假设和耦合矩阵的适用条件 |
+| [碰撞与连接](dynamics/README.md) | [Nenchev 等的冲量分析](https://doi.org/10.1109/70.768186)、[Liu 等的连接约束模型](https://doi.org/10.1016/j.ast.2025.111038) | 碰前速度、冲量、持续约束分别如何描述 |
+| [低反作用与柔顺控制](control/README.md) | [Yoshida 等的零反作用机动](https://doi.org/10.1109/ROBOT.2001.932590)、[阻抗匹配](https://doi.org/10.1163/156855304322758015)、[Uyama 等的柔顺腕](https://doi.org/10.1109/IROS.2012.6386082) | 在相同初态与任务时间下比较姿态、对准误差和接触载荷 |
+| [仿真与试验](verification/README.md) | [Al Ali 等的硬件在环试验](https://doi.org/10.3390/aerospace11110877) | 传感器测量、重力补偿与剩余误差各自的来源 |
 
-<a id="legacy-supplemental"></a>
-## 历史补充论文来源
+## 取用题录
 
-REORG-01-R 已将原“补充论文”目录中的 21 份 PDF 归并到 [pdf/](pdf/)，统一采用 `NN_category/bibkey.pdf` 命名。题录、页数、SHA-256 与来源记录以[主清单](references/manifest.yaml)为准；原归并过程见[核验报告](references/reorg01r_report.md)。不再建立平行 PDF 副本。
+[按问题查 51 条题录](catalog/reading_guide.csv) · [可移植 BibTeX](catalog/references.bib)
 
-2026-09-06 将原 `legacy_supplemental/README.md` 的迁移说明并入本节，并移除该空目录；原文完整字节保存在整理账本的 SQLite 快照中。
+每项只按主要用途计一次。整星总体与机构 12 条，动力学 12 条，控制与接触 13 条，仿真与试验 6 条，另有 8 条材料与智能方法拓展阅读。页码从所查 PDF 的第一张起算，含封面。表内起读页用于查找段落，引用公式和数据时要再核对当前版本的印刷页码与式号。
+
+**版本与引用**　引用键保持稳定。[捕获方法综述](https://doi.org/10.3390/aerospace10010013)和[Exudyn 论文](https://doi.org/10.1007/s11044-023-09937-1)分别按期刊卷期年 2023 和 2024 著录，键名保留上线年份。SPEED+ 的本地阅读页码对应 [预印本](https://arxiv.org/abs/2110.03101)，会议引用见 [IEEE 2022](https://doi.org/10.1109/AERO53065.2022.9843439)。[Gerstmayr 等 2013 年的绝对节点坐标法综述](https://doi.org/10.1115/1.4023487)仅列题录，不用来支持正文推导。
+
+**本机查阅**　在本地工作区打开 `catalog/search.html`。公开目录只提供研究问题、引文与来源链接。原文、下载记录和本机阅读卡单独保存。

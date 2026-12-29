@@ -1,0 +1,5 @@
+revision,cycle,rows,reference,peak_angle_deg,cycle_time_s,stage_id
+S29-R,1,5890,identity,0.031238151183,3.499750,2
+S29-R,1,5890,cycle_start,0.031238151183,3.499750,2
+S29-R,2,5897,identity,0.032646134576,3.499750,2
+S29-R,2,5897,cycle_start,0.036517662311,587.099750,15

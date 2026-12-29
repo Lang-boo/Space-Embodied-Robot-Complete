@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>S29-R 双臂任务 · 分段回放</title>
+<style>
+:root{--ink:#152d42;--muted:#536879;--hair:#d7e0e6;--teal:#026e68;--blue:#285ea8;--tint:#e7f4f1;--paper:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1180px,95%);margin:auto;padding:24px 0}
+header,.line,.controls,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(22px,3vw,31px);font-weight:700;letter-spacing:.03em}
+h2{font-size:18px}h3{font-size:16px}
+.tag{color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.09em}
+small,footer,.sub,details{color:var(--muted);font-size:13px}
+button,select{font:inherit;border:1px solid var(--hair);border-radius:7px;color:var(--ink);background:white;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);background:var(--tint)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cd831a;outline-offset:2px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:disabled{opacity:.45;cursor:default}
+.controls{gap:7px}
+section,article{background:var(--paper);border:1px solid var(--hair);border-radius:12px;margin-top:14px;padding:17px 21px}
+section>.line+.line{margin-top:10px}
+#bars{display:grid;grid-template-columns:repeat(17,1fr);gap:5px;margin:10px 0 5px}
+#bars button{border:1px solid transparent;min-width:0;display:flex;flex-flow:column;align-items:center;padding:3px 0;font-size:13px;background:transparent}
+#bars button span{height:88px;width:min(56%,32px);display:flex;align-items:end}
+#bars button i{width:100%;background:#8ca8bd;border-radius:4px 4px 0 0}
+#bars button:hover,#bars button[aria-pressed=true]{background:var(--tint);border-color:#8fc8bf;color:var(--teal);font-weight:700}
+#bars button[aria-pressed=true] i{background:var(--teal)}
+#summary{font-size:16px;font-weight:600;color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:14px}
+.grid article{min-width:0}
+.metric{font-size:27px;font-weight:650;color:var(--teal)}
+#meta{margin-top:4px}
+#pose{width:100%;height:auto;max-height:290px;display:block;margin:4px auto;background:#f5f8fa;border-radius:8px}
+.legend{font-size:13px;gap:15px;margin:7px 0}
+.a{color:var(--blue)}.b{color:#a44b08}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:8px 0}
+th,td{border-bottom:1px solid #e4ebef;padding:6px 5px;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead{background:#f3f7f9}
+td.active{color:var(--teal);background:var(--tint);font-weight:700}
+.tip{background:#f1f6f8;border-left:3px solid #7f9faf;padding:10px 12px;margin-top:10px;font-size:13px}
+footer{padding:14px 6px}
+details{margin-top:9px;overflow-wrap:anywhere}
+summary{cursor:pointer}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:0}#bars{gap:1px}section,article{padding:14px}main{width:94%;padding:14px 0}#bars button{font-size:12px}#bars button span{height:67px}button,select{padding:6px 8px;font-size:14px}}
+@media(max-width:430px){th,td{font-size:12px;padding:6px 2px}#bars button{font-size:11px}section,article{padding:12px 10px}.controls{gap:5px}.legend{gap:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="tag">S29-R　/　双臂服务航天器</div><h1>双臂任务分段回放</h1></div>
+<div class="controls" id="cycles" role="group" aria-label="任务轮次">
+<button id="first">第 1 轮</button><button id="second">第 2 轮</button>
+</div>
+</header>
+<p id="notice">请用 replay.py 读取已核验的本机记录，再打开输出目录中的 replay.html。页面需要启用 JavaScript。</p>
+<div id="body" hidden>
+<section>
+<div class="line"><div class="controls"><label for="metric">比较量</label>
+<select id="metric"><option value="identity">星体偏角 · 相对单位姿态</option><option value="cycle_start">星体偏角 · 相对本轮首帧</option><option value="speed">关节角速度 · 最大绝对值</option><option value="margin">关节硬限位 · 最小角余量</option></select>
+</div><span id="scope" class="sub"></span></div>
+<div class="line"><span id="summary"></span><button id="find">定位全轮极值</button></div>
+<div id="bars" role="group" aria-label="按段选择"></div>
+<div class="line sub"><span>横轴为段号，各段等宽。点击色柱查看对应采样帧。</span><span id="scale"></span></div>
+</section>
+<div class="grid">
+<article>
+<div class="line"><h2 id="stage"></h2><div class="controls"><button id="prev">上一段</button><button id="next">下一段</button></div></div>
+<div class="line"><span id="value" class="metric"></span><span id="time"></span></div>
+<div id="meta" class="sub"></div>
+<div class="line"><div class="legend"><b class="a">● A 臂</b><b class="b">● B 臂</b><span>◇ 工具中心</span></div>
+<select id="view" aria-label="机体坐标投影"><option value="iso">轴测图</option><option value="yx">Y–X 投影</option><option value="yz">Y–Z 投影</option><option value="xz">X–Z 投影</option></select></div>
+<svg viewBox="0 0 530 264" id="pose" role="img" aria-label="当前帧双臂关节原点与工具中心在机体系内的投影"></svg>
+<div class="sub">机体系内的关节原点连线。虚线连接两臂根。图中不含实体轮廓，不能用来判断干涉。</div>
+</article>
+<article>
+<div class="line"><h2>该帧的关节状态</h2><span class="sub" id="line"></span></div>
+<table><thead><tr><th>轴</th><th class="a">A 角度 °</th><th class="a">A °/s</th><th class="b">B 角度 °</th><th class="b">B °/s</th></tr></thead><tbody id="joints"></tbody></table>
+<h3>夹爪与工具中心</h3>
+<table><thead><tr><th>臂</th><th>指 1 mm</th><th>指 2 mm</th><th>工具中心 X / Y / Z　mm</th></tr></thead><tbody id="tips"></tbody></table>
+<p class="sub">手指列为两个滑块各自的位移。工具中心取夹爪上的名义固定点，坐标相对机体。</p>
+<div class="tip" id="help"></div>
+</article>
+</div>
+<footer>
+采样只覆盖已保存的时刻。各轮时间从 0 s 起算，同值取首次出现。分段极值不能代表两帧之间的连续上界，也不能据此判定接触载荷或控制性能。
+<details><summary>查看本轮数据来源与 SHA-256</summary><div id="source"></div></details>
+</footer>
+</div>
+</main>
+<script type="application/json" id="records">__RECORDS__</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const fill=(id,value)=>{$(id).textContent=value}
+const raw=$("records").textContent.trim()
+if(raw.startsWith("{")) run(JSON.parse(raw))
+function run(report){
+  $("notice").hidden=true
+  $("body").hidden=false
+  let cycle=0, stage=0, best=0
+  const specs={
+    identity:["max_identity_deg","°","相对单位四元数的最短转角。第 2 轮延续上一轮的末态，首帧可以有非零偏角。"],
+    cycle_start:["max_cycle_start_deg","°","相对本轮首帧的最短转角。各轮分别归零后，极值所在的段号可能变化。"],
+    speed:["max_abs_rate_deg_s","°/s","每个采样时刻比较 12 个旋转关节的角速度绝对值，表中保留方向符号。"],
+    margin:["min_limit_margin_deg","°","每个关节取当前位置到两侧硬限位的较小角距，再对所有关节和采样时刻取最小值。线束余量需另查。"]
+  }
+  const number=(x,n=3)=>(Math.abs(x)<0.5*10**(-n)?0:x).toFixed(n)
+  function update(jump=false){
+    const c=report.cycles[cycle], key=$("metric").value, [column,unit,hint]=specs[key]
+    const values=c.stages.map(s=>s.row[column]), high=Math.max(...values)
+    best=values.indexOf(key==="margin"?Math.min(...values):high)
+    if(jump) stage=best
+    const selected=c.stages[stage], r=selected.row, f=selected.frames[r[key+"_csv_line"]]
+    const label=i=>number(values[i],6)+" "+unit+"　"+(c.stages[i].row[key+"_joint"]||"")
+    for(const [i,id] of ["first","second"].entries()) $(id).setAttribute("aria-pressed",String(cycle===i))
+    $("prev").disabled=stage===0
+    $("next").disabled=stage===c.stages.length-1
+    fill("scope",c.check.rows.toLocaleString("zh-CN")+" 条记录　·　"+number(c.check.end_s,5)+" s　·　17 段")
+    fill("summary","本轮"+(key==="margin"?"最小":"最大")+"值　"+label(best)+"　段 "+best)
+    fill("stage","第 "+(cycle+1)+" 轮　/　段 "+stage)
+    fill("value",label(stage))
+    fill("time","t = "+number(f.t,6)+" s")
+    fill("scale","纵轴从 0 到 "+number(high,6)+" "+unit)
+    fill("meta",r.samples===1?"本段仅 1 个采样点，无段内变化信息。":
+      "采样范围 "+number(r.first_s,5)+" – "+number(r.last_s,5)+" s　·　"+r.samples+" 个点")
+    fill("line","原 CSV 第 "+f.line+" 行")
+    fill("help",hint)
+    fill("source",c.source+"　"+c.sha256+"　"+report.urdf+"　"+report.model_sha256)
+    for(const [i,bar] of Array.from($("bars").children).entries()){
+      bar.setAttribute("aria-pressed",String(i===stage))
+      bar.title="段 "+i+"　"+label(i)
+      bar.setAttribute("aria-label",bar.title)
+      bar.querySelector("i").style.height=(high>0?100*values[i]/high:0)+"%"
+    }
+    $("joints").replaceChildren()
+    $("tips").replaceChildren()
+    function row(id,cells,highlight=-1){
+      const tr=document.createElement("tr")
+      cells.forEach((v,k)=>{
+        const td=document.createElement("td")
+        td.textContent=v
+        if(k===highlight)td.className="active"
+        tr.append(td)
+      })
+      $(id).append(tr)
+    }
+    for(let i=0;i<6;i++){
+      const joint=r[key+"_joint"]||""
+      const hot=joint.endsWith(String(i+1))?(joint[0]==="A"?1:3)+(key==="speed"?1:0):-1
+      row("joints",["J"+(i+1),number(f.angles[i]),number(f.rates[i]),number(f.angles[i+6]),number(f.rates[i+6])],hot)
+    }
+    for(let j=0;j<2;j++)row("tips",["AB"[j],number(f.fingers[2*j]),number(f.fingers[2*j+1]),
+      f.points[j][10].map(x=>number(x*1000,1)).join(" / ")])
+    draw(f.points,$("view").value)
+  }
+  report.cycles[0].stages.forEach((item,i)=>{
+    const bar=document.createElement("button")
+    bar.innerHTML="<span><i></i></span>"+i
+    bar.onclick=()=>{stage=i;update()}
+    $("bars").append(bar)
+  })
+  $("first").onclick=()=>{cycle=0;update(true)}
+  $("second").onclick=()=>{cycle=1;update(true)}
+  $("find").onclick=$("metric").onchange=()=>update(true)
+  $("prev").onclick=()=>{if(stage>0)stage--;update()}
+  $("next").onclick=()=>{if(stage<16)stage++;update()}
+  $("view").onchange=()=>update()
+  update(true)
+}
+function draw(points,view){
+  const svg=$("pose")
+  svg.replaceChildren()
+  function add(tag,attr,txt){
+    const el=document.createElementNS(svg.namespaceURI,tag)
+    for(const [k,v] of Object.entries(attr))el.setAttribute(k,v)
+    if(txt)el.textContent=txt
+    svg.append(el)
+  }
+  function project([x,y,z]){
+    if(view==="yz")return [y,-z]
+    if(view==="yx")return [y,-x]
+    if(view==="xz")return [x,-z]
+    return [(x+y)/Math.SQRT2,(x-y-2*z)/Math.sqrt(6)]
+  }
+  const projected=points.flat().map(project)
+  const [cx,cy,dx,dy]=[0,1,2,3].map(i=>{
+    const v=projected.map(p=>p[i%2])
+    return (Math.max(...v)+(i<2?1:-1)*Math.min(...v))/(i<2?2:1)
+  })
+  const k=Math.min(420/Math.max(dx,.001),204/Math.max(dy,.001))
+  const map=p=>{const [u,v]=project(p);return [265+(u-cx)*k,128+(v-cy)*k]}
+  const arms=points.map(a=>a.map(map))
+  function line(a,b,color,w,dash="none"){
+    add("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,"stroke-width":w,
+      "stroke-linecap":"round","stroke-dasharray":dash})
+  }
+  line(arms[0][0],arms[1][0],"#8795a2",1.7,"5 5")
+  arms.forEach((a,i)=>{
+    const color=["#285ea8","#a44b08"][i]
+    for(let j=1;j<=7;j++)line(a[j-1],a[j],color,4)
+    for(const j of [8,9,10])line(a[7],a[j],color,1.7)
+    a.slice(0,10).forEach(([cx,cy],j)=>add("circle",{cx,cy,r:j===0?6:j>7?2.2:4,
+      fill:j===0?color:"white",stroke:color,"stroke-width":2}))
+    const [x,y]=a[10]
+    add("rect",{x:x-4,y:y-4,width:8,height:8,fill:"white",stroke:color,"stroke-width":2,transform:"rotate(45 "+x+" "+y+")"})
+    add("text",{x:a[0][0]+(i?10:-22),y:a[0][1]+4,fill:color,"font-weight":700},"AB"[i])
+  })
+  const scale=[.2,.1,.05,.02,.01,.005,.001].find(v=>v*k<85)||.001
+  line([16,248],[16+scale*k,248],"#536879",2)
+  add("text",{x:16,y:241,"font-size":12,fill:"#536879"},scale*1000+" mm")
+  if(view==="iso"){
+    ;[[1,0,0],[0,1,0],[0,0,1]].forEach((p,i)=>{
+      const [x,y]=project(p)
+      line([488,219],[488+26*x,219+26*y],"#60788a",1.5)
+      add("text",{x:488+37*x,y:223+37*y,"font-size":12,"text-anchor":"middle",fill:"#536879"},"XYZ"[i])
+    })
+  }else add("text",{x:452,y:248,"font-size":12,fill:"#536879"},"→ "+view[0].toUpperCase()+"  ↑ "+view[1].toUpperCase())
+}
+</script>
+</body>
+</html>

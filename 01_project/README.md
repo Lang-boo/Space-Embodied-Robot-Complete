@@ -1,16 +1,19 @@
-# 项目工作与治理
+# 双臂在轨服务航天器的设计研究
 
-<!-- WORKSPACE_NAV_START -->
-**2026-09-21 目录整理入口：** [本域用途与归档总览](../01_project/governance/WORKSPACE_ORGANIZATION_20260921/WORKSPACE_INDEX.html?domain=01_project) · [全项目导航](../PROJECT_MAP.md)。历史来源和证据原位保留；本轮整理不改变设计或科学结论。
-<!-- WORKSPACE_NAV_END -->
+**研究对象为 S29-R 整星数字样机。** 一次插装任务把整星构型、机械臂工作空间、基座运动和存放座接口联系起来。论文按下面的顺序组织，每一节都要交代设计选择及支持它的证据。
 
-2026-09-06 整理。本域保存工作入口、治理记录、人工输入与审阅会话；`competition/` 同时包含历史比赛材料和后续工程工作记录。
+| 论文内容 | 需要回答的问题 | 对应资料 |
+|---|---|---|
+| 任务与总体方案 | 双臂各持一件完成装配时，星体、机械臂和存放座分别承担什么功能 | [任务与设计依据](design_basis/README.md) |
+| 机械布局与机电接口 | 两臂如何共用局部运动学，返座判定与断电如何配合 | [构型与接口约束](design_basis/README.md) |
+| 整星参数与模型 | 不同姿态下如何保持质量、质心、惯量和坐标的一致性 | [模型输入](model_inputs/README.md) · [35 份文件的校验清单](model_inputs/research_inputs.json) |
+| 动力学与控制研究 | 如何区分基座运动、双臂协同和接触反力对插装误差的影响 | [建模与验证方法](methods/README.md) |
+| 数字验证与局限 | 哪些结果来自名义作业，哪些只做了局部试装，哪些还需要试验 | [证据范围](design_basis/README.md) |
 
-- [项目总地图](../PROJECT_MAP.md)：八业务域路径导航。
-- [当前整理会话](competition/SERVICE_ROBOT_MECHANICAL_CONSOLIDATION_20260905/CURRENT_candidate.md)：问题、依赖、运行与文件整理账本。
-- [R2 来源指针](current/CURRENT_RELEASE_POINTERS_V1.yaml)与[来源关系索引](current/PROJECT_CURRENT_AUTHORITY_V1.yaml)：定位原始记录；派生导航不替代机器证据。
-- [工程候选入口](../20_engineering/README.md)：WP03 服务星候选与工程来源。
-- [工作与历史材料](competition/README.md)、[治理迁移记录](governance/README.md)、[人工输入](inbox/)：按日期和对象阅读。
-- [根层历史综述](competition/archive/ROOT_HISTORY_20260729_20260810.md)：原根总结与入驻说明已合并；[入驻独有图示](competition/archive/onboarding_20260729/)及[历史收尾记录](competition/archive/90_competition_closeout/)保留原字节。
+## 如何使用这些资料
 
-本域不承载科学仿真结果。`current/` 的日期快照和旧任务许可保留原语境，不能把历史“当前”当作今天的授权。原重复导航段已吸收，整理前字节保存在共享 SQLite。
+1. 读总体设计时，先确定作业阶段和接口条件，再查相应的模型参数。
+2. 建模时，名义对照使用含增长质量。质量敏感性对照使用基础质量。每次都要成套替换质心和惯量。
+3. 引用结果时区分设计输入、原始记录和拟开展的分析。新控制方法、柔性结构和新增任务场景各自需要验证。
+
+[资料如何管理](governance/README.md) · [目录、文件和整理记录的命名](governance/naming_convention.md)

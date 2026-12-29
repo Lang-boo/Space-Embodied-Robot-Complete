@@ -1,0 +1,10 @@
+# Local full texts, navigation and source records.
+# Existing tracked paths still need review. Publish using the positive list.
+/pdf/
+/references/
+/00_文献目录索引_CN.md
+/local_guide.md
+/catalog/search.html
+**/__pycache__/
+*.pdf
+*.PDF

@@ -1,0 +1,241 @@
+{
+  "schema": "b2-research-inputs/v1",
+  "revision": "S29-R",
+  "release_date": "2026-12-29",
+  "purpose": "Nominal dual-arm insertion and return, rigid free-floating simulation",
+  "path_base": "S29/00_CURRENT",
+  "default": "PREDICTED",
+  "mass_models": {
+    "BASIC": {
+      "mass_kg": 59.502783,
+      "mjcf": "01_model/B2_S29_BASIC.xml",
+      "urdf": "01_model/B2_S29_BASIC.urdf",
+      "inertias": "01_model/B2_S29_BASIC_props.json"
+    },
+    "PREDICTED": {
+      "mass_kg": 68.413695,
+      "mjcf": "01_model/B2_S29.xml",
+      "urdf": "01_model/B2_S29.urdf",
+      "inertias": "01_model/B2_S29_props.json"
+    }
+  },
+  "body_frames": {
+    "mjcf": "CUBE_WORLD",
+    "mjcf_freejoint": "T_I_C",
+    "urdf": "CUBE_R2",
+    "mirror_y_m": 0.2
+  },
+  "arm_revolute_joints": 12,
+  "gripper_prismatic_joints": 4,
+  "stl_files": 20,
+  "units": {
+    "arm_frame_translation": "m",
+    "joint_limits": "rad (ARM_JOINTS.csv); deg (JOINT_RANGES.csv)",
+    "trajectory_time": "s, relative to each cycle",
+    "trajectory_angles": "deg",
+    "trajectory_rates": "deg/s",
+    "trajectory_fingers": "mm",
+    "trajectory_quaternion_order": "w x y z"
+  },
+  "cycles": [
+    {
+      "path": "01_model/TRAJ_CYCLE1.csv",
+      "data_rows": 5890,
+      "start_s": 0,
+      "last_s": 588.824750005272,
+      "last_interval_s": 0.025
+    },
+    {
+      "path": "01_model/TRAJ_CYCLE2.csv",
+      "data_rows": 5897,
+      "start_s": 0,
+      "last_s": 589.5247501201019,
+      "last_interval_s": 0.025
+    }
+  ],
+  "qualification": {
+    "simulation_only": true,
+    "hardware_validated": false,
+    "nominal_checks_passed": 14,
+    "full_path_clearance_verified": false,
+    "physical_actuator_ratings_verified": false
+  },
+  "inventory_sha256": "7adbba7fdc9667e79d4bea41a93a07c3f9b872bc16008276d015dd16a01252e9",
+  "files": [
+    {
+      "path": "01_model/ACTUATOR_LIMITS.csv",
+      "bytes": 1672,
+      "sha256": "a974475b71663c4ab9f37e9cbf289aa3d3b4e14c7ef37154ac8d6d1813a27309"
+    },
+    {
+      "path": "01_model/ARMS_CN.md",
+      "bytes": 3649,
+      "sha256": "0fea309eefb9c4750e9f1e8b67a15b40734ee5f23349a26996a8dd0d2c738f8c"
+    },
+    {
+      "path": "01_model/ARM_FRAMES.json",
+      "bytes": 4841,
+      "sha256": "c66ed4ed33e81f2bb5fd5a40c899b938cac5173ca03a1d94e0335aa16b60c29d"
+    },
+    {
+      "path": "01_model/ARM_JOINTS.csv",
+      "bytes": 732,
+      "sha256": "04514d5544118ca9fe69b3f72b1af689dfc27aad4a2976d1975859ab0528797c"
+    },
+    {
+      "path": "01_model/B2_S29.urdf",
+      "bytes": 19740,
+      "sha256": "8bfd5a012b59804bad90ed121a3071e36f1734338a30f47b4ee9462bb6b47694"
+    },
+    {
+      "path": "01_model/B2_S29.xml",
+      "bytes": 17811,
+      "sha256": "fc36ccf09b3d0aabd9a5fde12ecc1669c9276134743eadb874670f2cbd7086e9"
+    },
+    {
+      "path": "01_model/B2_S29_BASIC.urdf",
+      "bytes": 19761,
+      "sha256": "299339db9c7bb1638cb04cc5665f6ab1041ddca4b2b59f344725b65214cdeeda"
+    },
+    {
+      "path": "01_model/B2_S29_BASIC.xml",
+      "bytes": 17811,
+      "sha256": "5e42cb0cb8efdb51a63a7dd19817920bb3d5d690c84f01cb440aad60065126a1"
+    },
+    {
+      "path": "01_model/B2_S29_BASIC_props.json",
+      "bytes": 10098,
+      "sha256": "ef7f530b0d2fa85fd9aa03d0c9a1bbfc60c9d133cac2e340fa1ef5e6bf92f270"
+    },
+    {
+      "path": "01_model/B2_S29_props.json",
+      "bytes": 10090,
+      "sha256": "c9ecc55fad5d89f8f6484c2792c33beffab471adac9c12bd41ff549a727ca015"
+    },
+    {
+      "path": "01_model/JOINT_RANGES.csv",
+      "bytes": 1805,
+      "sha256": "7bcb3b56abb82a5fe2327ff8c252c6f600d62fe1492cb43151d9d9fce37ad773"
+    },
+    {
+      "path": "01_model/POSES.csv",
+      "bytes": 1467,
+      "sha256": "54f678f2cab00e5e162a0c7baa62f08c670fe937455e57787deaf344e9c608a9"
+    },
+    {
+      "path": "01_model/REFERENCE_29.json",
+      "bytes": 3022,
+      "sha256": "d5884645a6343cfafb75a9318425a8e6bb04265f02014051f3e19cec69dcd8a9"
+    },
+    {
+      "path": "01_model/TRAJ_CYCLE1.csv",
+      "bytes": 4151907,
+      "sha256": "bbfd731dd042813a1050cb8674a23b25fffc26133bf4b6ddf23f18d701ff5d17"
+    },
+    {
+      "path": "01_model/TRAJ_CYCLE2.csv",
+      "bytes": 4157726,
+      "sha256": "fad627d507439c7407c39acbc52abe91ba387aaeb81aeda003140336403cdf95"
+    },
+    {
+      "path": "01_model/meshes/A1.stl",
+      "bytes": 2222484,
+      "sha256": "28e00977f75a33a1c5a0ffb7689208a13f4cf8006b1cbd758acd031fcc61eb8a"
+    },
+    {
+      "path": "01_model/meshes/A2.stl",
+      "bytes": 2188234,
+      "sha256": "3b5f0ec98f9dcdb3c425fd5a65b876b0ba4b39a0aca25d0a2bb459a266740dfd"
+    },
+    {
+      "path": "01_model/meshes/A3.stl",
+      "bytes": 2176984,
+      "sha256": "06f4c4e1150b863aa2221ee38a9c4a65c47b4126426b8534fed0cd789063db6b"
+    },
+    {
+      "path": "01_model/meshes/A4.stl",
+      "bytes": 2237634,
+      "sha256": "b683c2b622f8528b9680c5b9031532efcee6f0fa1a0ac73104cd18fd39074bae"
+    },
+    {
+      "path": "01_model/meshes/A5.stl",
+      "bytes": 2231334,
+      "sha256": "69f866e5ced6c4cc71bedbbd436ea7ad2ce62a1c54d60e1db47e650e32aeab7d"
+    },
+    {
+      "path": "01_model/meshes/A6.stl",
+      "bytes": 2203534,
+      "sha256": "c51900374b53dc1fdcfebfd7ed037235f7394e93c7a8b65b914c4f6992629c52"
+    },
+    {
+      "path": "01_model/meshes/AGleft.stl",
+      "bytes": 1749484,
+      "sha256": "02295706e03713e9bf4fd7bbf37299f13a5eec65036edf35ddf7036f3b0cdabd"
+    },
+    {
+      "path": "01_model/meshes/AGlink.stl",
+      "bytes": 2197884,
+      "sha256": "283806e24fcf6a5dc88f2f64d7f01620b22e473a93ff65172715b159c7cd2497"
+    },
+    {
+      "path": "01_model/meshes/AGright.stl",
+      "bytes": 1862684,
+      "sha256": "8a7c211a8121e4e688105e4a75c9da5864c9d0883c81935717725e2192155f81"
+    },
+    {
+      "path": "01_model/meshes/B1.stl",
+      "bytes": 1931384,
+      "sha256": "e77e39ec440f1e36a6bba9a87a2280755fe33d37470c6f936766e8a4499616d7"
+    },
+    {
+      "path": "01_model/meshes/B2.stl",
+      "bytes": 2187334,
+      "sha256": "90c8c08265c6ec19fa0715da9d3efc3dda8c56fc29e7195dba3a16cd0a5e5679"
+    },
+    {
+      "path": "01_model/meshes/B3.stl",
+      "bytes": 2178184,
+      "sha256": "9298d5ea1667ccba6ec4ad7d1cb03812b956120368facb8a6d2a4f1f19dbebef"
+    },
+    {
+      "path": "01_model/meshes/B4.stl",
+      "bytes": 2242734,
+      "sha256": "a5d25113e4d10fbc6932895158b1e0ade515bd02ba9731e73b80603cb3d4db9b"
+    },
+    {
+      "path": "01_model/meshes/B5.stl",
+      "bytes": 2236834,
+      "sha256": "91559fa5bf5201c62075645a4b95d47dfcd7b46579036558cbb14d864816db46"
+    },
+    {
+      "path": "01_model/meshes/B6.stl",
+      "bytes": 2202384,
+      "sha256": "f92a0c27ecd15f433aa73b7005ee2b5754b21f74e883ffd2cc91549541dca85b"
+    },
+    {
+      "path": "01_model/meshes/BASE_1.stl",
+      "bytes": 9500084,
+      "sha256": "f781687ec58ddb1dc328ca01110151f2e7943f0839430b9a3944e1f5e2bd2185"
+    },
+    {
+      "path": "01_model/meshes/BASE_2.stl",
+      "bytes": 2691784,
+      "sha256": "c036b29fc2cb24ae0b4e4f6c399b687508890f78484661d655d8f46a67ce920f"
+    },
+    {
+      "path": "01_model/meshes/BGleft.stl",
+      "bytes": 1748984,
+      "sha256": "0cfdc9f99d987b29a415f90797dcfad8fec1454a2210ac3a7eeb891dd02519fb"
+    },
+    {
+      "path": "01_model/meshes/BGlink.stl",
+      "bytes": 2196484,
+      "sha256": "14da1ccaa4a6b9821420f75896084cc0bf9447fffaf21893332c9e66d85bdeca"
+    },
+    {
+      "path": "01_model/meshes/BGright.stl",
+      "bytes": 1862684,
+      "sha256": "61c37e9485f2072151abb47427831a12a55a02bfa1ae0c68db3c35e24e589dee"
+    }
+  ]
+}
