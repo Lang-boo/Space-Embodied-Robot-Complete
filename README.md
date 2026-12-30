@@ -5,7 +5,6 @@
 [![Baseline](https://img.shields.io/badge/Baseline-S29--R%20(2026--12--29)-0b5fff)](01_project/model_inputs/research_inputs.json)
 [![Native CAD](https://img.shields.io/badge/Native%20CAD-SolidWorks%202024-c8102e)](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-native-r1)
 [![Dynamics Bundle](https://img.shields.io/badge/Dynamics%20Bundle-s29--r--dynamics--r1-1f883d)](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-dynamics-r1)
-[![Legacy Archive](https://img.shields.io/badge/Legacy%2012U%20Archive-tag%20preserved-6e7781)](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/archive/legacy-12u-202609)
 [![License](https://img.shields.io/badge/License-Academic%20%2B%20CERN--OHL--W--2.0-555555)](LICENSE)
 
 <p align="center">
@@ -20,7 +19,7 @@
 
 本项目围绕空间机器人学与航天器总体设计的耦合问题展开研究：当两条六自由度机械臂在**自由漂浮（free-floating）航天器**上分别持件、对准、插装并返座时，臂体运动与接触反力会直接激发基座姿态与质心扰动。如何统筹设计**双臂肩根布局、工件存放与锁紧接口、整星质量与惯量分布**，使整星既能完成双臂协同插装任务，又能为后续自由漂浮动力学建模、姿态控制与接触分析提供参数统一、可复核的数字研究平台？
 
-当前 `main` 分支统一以 **B2 双臂在轨服务航天器 `S29-R` 数字样机**作为唯一现行研究基线，目录树按**航天器总体设计、空间机器人学、多体动力学与控制**主线精简整理；早期 12U 立方星 + 单臂 B601 历史提交与完整工作树已原封不动归档于标签 [`archive/legacy-12u-202609`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/archive/legacy-12u-202609)。
+本仓库统一以 **B2 双臂在轨服务航天器 `S29-R` 数字样机**作为现行研究基线，围绕**航天器总体设计、空间机器人学、自由漂浮多体动力学与姿态—机械臂协调控制**主线，组织整星刚体质量惯量参数、验证工具箱、分类文献索引与两套版本化发布包。
 
 > **Abstract (EN):** This repository provides the unified **S29-R digital prototype** of the B2 dual-arm on-orbit servicing spacecraft for space robotics, spacecraft system design, free-floating multibody dynamics, and attitude-manipulator control research. The active `main` branch contains the clean S29-R documentation, bibliography, verification tools, and minimal free-floating benchmark, paired with two versioned GitHub Releases providing the **ready-to-run MuJoCo/URDF dynamics package (`s29-r-dynamics-r1`)** and the **complete native SolidWorks 2024 assemblies (`s29-r-native-r1`)**.
 
@@ -177,7 +176,7 @@ python -B 70_tools/free_floating_demo.py --root S29/00_CURRENT --duration 25.0
 | 控制时序与断电 | 原记录完成两轮到位确认与回停上锁 | 到位确认后延时 5 秒断电的接口要求尚未满足 |
 | 实物与空间环境 | 已完成数字样机设计与原生装配逐件哈希核验 | 尚未开展制造公差实测、实物总装装调、力学/热真空环境试验或飞行鉴定，无加工图集（`.SLDDRW`） |
 
-历史 12U 立方星 + 单臂 B601 阶段的所有旧算例与 Gate 证据已封存至标签 [`archive/legacy-12u-202609`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/archive/legacy-12u-202609)，仅说明其各自历史工况，不作为 S29-R 的现行结论依据；资料治理规范见 [01_project/governance/README.md](01_project/governance/README.md)。
+资料管理规范见 [01_project/governance/README.md](01_project/governance/README.md)（早期 12U 单臂阶段精简归档另存于标签 [`archive/legacy-12u-202609`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/tree/archive/legacy-12u-202609)，与现行 `S29-R` 平台参数相互独立）。
 
 ---
 
