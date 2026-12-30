@@ -1,2 +1,0 @@
-from parts_model import build
-def gen_step():return build('held')[0]

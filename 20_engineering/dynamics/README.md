@@ -1,6 +1,6 @@
 # 自由漂浮双臂系统的模型与参考工况
 
-统一使用 S29-R 交付中的 `01_model`。先核对[35 份输入的相对路径和校验值](../../01_project/model_inputs/research_inputs.json)。连同 `meshes` 和姿态质量文件保留原来相对目录。
+统一使用 S29-R 交付中的 `01_model`（可直接从 [动力学数据包发布页 `s29-r-dynamics-r1`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-dynamics-r1) 下载完整压缩包）。先核对[35 份输入的相对路径和校验值](../../01_project/model_inputs/research_inputs.json)。连同 `meshes` 和姿态质量文件保留原来相对目录。
 
 | 用途 | 质量口径 | 整星质量 | MuJoCo | URDF |
 |---|---|---:|---|---|

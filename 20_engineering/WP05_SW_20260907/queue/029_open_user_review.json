@@ -1,4 +1,0 @@
-{
-  "module": "sw_open_review.py",
-  "worker_exit_after_completion": true
-}

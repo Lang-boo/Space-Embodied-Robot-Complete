@@ -1,7 +1,0 @@
-{
-  "decision": "ABORT",
-  "reasons": [
-    "ACCEPTED_URDF=MISMATCH -> fail-closed ABORT"
-  ],
-  "fail_closed": true
-}
