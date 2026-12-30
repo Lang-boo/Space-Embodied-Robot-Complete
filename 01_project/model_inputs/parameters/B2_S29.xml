@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf8'?>
+<mujoco model="B2_S29">
+  <compiler meshdir="meshes" angle="radian" autolimits="true" inertiafromgeom="false" balanceinertia="false" boundmass="0" boundinertia="0" />
+  <option gravity="0 0 0" integrator="RK4" timestep="0.003" />
+  <custom>
+    <text name="claim_ceiling" data="RESEARCH" />
+    <text name="value_class" data="R" />
+    <text name="config_id" data="B2_S29|wet29_run|PREDICTED" />
+    <text name="permitted_models" data="RIGID_FLOATING_RESEARCH|MS1_SCREEN|POWER_FIRST_PASS_RESEARCH" />
+  </custom>
+  <default>
+    <default class="show"><geom type="mesh" contype="0" conaffinity="0" group="2" mass="0" /></default>
+  </default>
+  <asset>
+    <mesh name="m_A1" file="A1.stl" inertia="shell" />
+    <mesh name="m_A2" file="A2.stl" inertia="shell" />
+    <mesh name="m_A3" file="A3.stl" inertia="shell" />
+    <mesh name="m_A4" file="A4.stl" inertia="shell" />
+    <mesh name="m_A5" file="A5.stl" inertia="shell" />
+    <mesh name="m_A6" file="A6.stl" inertia="shell" />
+    <mesh name="m_AGleft" file="AGleft.stl" inertia="shell" />
+    <mesh name="m_AGlink" file="AGlink.stl" inertia="shell" />
+    <mesh name="m_AGright" file="AGright.stl" inertia="shell" />
+    <mesh name="m_B1" file="B1.stl" inertia="shell" />
+    <mesh name="m_B2" file="B2.stl" inertia="shell" />
+    <mesh name="m_B3" file="B3.stl" inertia="shell" />
+    <mesh name="m_B4" file="B4.stl" inertia="shell" />
+    <mesh name="m_B5" file="B5.stl" inertia="shell" />
+    <mesh name="m_B6" file="B6.stl" inertia="shell" />
+    <mesh name="m_BASE_1" file="BASE_1.stl" inertia="shell" />
+    <mesh name="m_BASE_2" file="BASE_2.stl" inertia="shell" />
+    <mesh name="m_BGleft" file="BGleft.stl" inertia="shell" />
+    <mesh name="m_BGlink" file="BGlink.stl" inertia="shell" />
+    <mesh name="m_BGright" file="BGright.stl" inertia="shell" />
+  </asset>
+  <worldbody>
+    <body name="CUBE_WORLD" pos="0 0 0">
+<geom name="show_BASE_1" class="show" mesh="m_BASE_1" rgba="0.78 0.80 0.83 1" />
+<geom name="show_BASE_2" class="show" mesh="m_BASE_2" rgba="0.78 0.80 0.83 1" />
+      <freejoint name="T_I_C" />
+      <inertial pos="0.20645931816672014 0.2078042283293994 0.19940500842312595" mass="50.166554319041914" diaginertia="2.6613988175380543 10.816313292489371 11.940088595092572" quat="0.68791805634376968 -0.15767254947320752 -0.15777785875177239 0.69066219107935456" />
+      <body name="arm_A__base_link" pos="0.5126335073158579 -0.11458395327543967 0.3071666747137427" quat="0.5984518911689872 0.5636717313441177 0.5565944085876199 0.11971707300458397">
+        <inertial pos="1.5222153184035556e-05 -1.9200767688474248e-05 0.059203096543433878" mass="1.513292573850507" diaginertia="0.0021189947171717741 0.0021475847671135052 0.0032111935322429556" quat="0.00011652769129240164 0.70899765635028311 -0.70521036713084984 -0.00080486164958922446" />
+        <body name="arm_A__link1" pos="-8.416e-05 0.0 0.08465" quat="1.0 0.0 0.0 0.0">
+<geom name="show_A1" class="show" mesh="m_A1" rgba="0.23 0.47 0.75 1" />
+          <joint name="arm_A__joint1" type="hinge" axis="0 0 1" range="-2.8 2.8" />
+          <inertial pos="0.015381145817581456 -0.036690104786274998 0.045795597598995458" mass="1.1233761671925122" diaginertia="0.0011654603594952444 0.0020200761575758113 0.0021529486400854907" quat="0.46964308804266225 0.35587756703933099 0.79118430662651085 0.16374956512872249" />
+          <body name="arm_A__link2" pos="0.020084 0.031625 0.05555" quat="-0.7071054825112363 0.7071080798594735 0.0 0.0">
+<geom name="show_A2" class="show" mesh="m_A2" rgba="0.23 0.47 0.75 1" />
+            <joint name="arm_A__joint2" type="hinge" axis="0 0 -1" range="-3.14 0" />
+            <inertial pos="-0.12468962196675164 -0.0026503918176494817 -0.031992256592060682" mass="1.8670481114452537" diaginertia="0.0019403664435457871 0.018034049111786358 0.018637160249809263" quat="0.60500296722472013 0.79608594036186009 0.0085771031386713686 -0.012042363107221853" />
+            <body name="arm_A__link3" pos="-0.264 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+<geom name="show_A3" class="show" mesh="m_A3" rgba="0.23 0.47 0.75 1" />
+              <joint name="arm_A__joint3" type="hinge" axis="0 0 1" range="-3.14 0" />
+              <inertial pos="0.07538003172838055 -0.033329995923969923 -0.048401454677038977" mass="1.7277442135940793" diaginertia="0.0024790405738287554 0.015941606016385605 0.017156580315556922" quat="0.89562627931721994 -0.4225657286419523 -0.0369791731090513 -0.13388171469569626" />
+              <body name="arm_A__link4" pos="0.2426 -0.054 -0.001625" quat="1.0 0.0 0.0 0.0">
+<geom name="show_A4" class="show" mesh="m_A4" rgba="0.23 0.47 0.75 1" />
+                <joint name="arm_A__joint4" type="hinge" axis="0 0 1" range="-1.87 1.57" />
+                <inertial pos="0.05816312399957415 -0.048311504060212729 -0.031866869664119488" mass="0.60380746239347483" diaginertia="0.00044267383521390984 0.0011231262835563224 0.0012802448833067019" quat="0.65507808957457547 -0.69804914006160923 0.18025527460335697 -0.22607107421393163" />
+                <body name="arm_A__link5" pos="0.078308 -0.0375 -0.03" quat="-0.7071054825112363 0.7071080798594735 0.0 0.0">
+<geom name="show_A5" class="show" mesh="m_A5" rgba="0.23 0.47 0.75 1" />
+                  <joint name="arm_A__joint5" type="hinge" axis="0 0 1" range="-1.57 1.57" />
+                  <inertial pos="-0.0048338926131889079 0.0065676183476346423 0.046990656999000645" mass="0.61091137383764349" diaginertia="0.00042491415449734957 0.00058888610747199642 0.00062490520710655828" quat="0.66140440139744927 0.084517384027411102 0.50622997936181002 -0.54692982877567242" />
+                  <body name="arm_A__link6" pos="0.023692 0.0 0.04" quat="0.7071054825112363 0.0 0.7071080798594735 0.0">
+<geom name="show_A6" class="show" mesh="m_A6" rgba="0.23 0.47 0.75 1" />
+                    <joint name="arm_A__joint6" type="hinge" axis="0 0 1" range="-3.14 3.14" />
+                    <inertial pos="0.0049419820586812822 -0.0053187606342747686 0.039529127764453213" mass="0.7937508197851304" diaginertia="0.00070659906695002097 0.00092324634133834503 0.0011073805348514399" quat="0.67590706333047001 0.70148902456011941 -0.071851747514509415 -0.21424312483900906" />
+                    <body name="arm_A__gripper_link" pos="0.0 0.0 0.18641" quat="-0.7071054825112363 0.0 0.7071080798594735 0.0">
+<geom name="show_AGlink" class="show" mesh="m_AGlink" rgba="0.23 0.47 0.75 1" />
+                      <inertial pos="-0.096132911869879045 -0.0032152903318896503 0.024448059814113566" mass="0.45006966265635351" diaginertia="0.00055364222805897136 0.0010596839007555685 0.00145910591625681" quat="0.74405129547493265 0.045464425907954284 0.66556268532238128 0.036701057006516942" />
+                      <site name="arm_A__PAD_TCP_HOLD" pos="-0.04204585908933925 7.432549752707018e-06 3.7025183000338304e-05" quat="0.4999981633941271 0.5000018365991269 0.499998163394127 0.5000018365991267" />
+                      <site name="T2_PART_A_F03" pos="-0.49204585905677678 -0.08949719568613318 0.63003636766230464" quat="0.70710678118177717 2.5973481633431813e-06 0.70710678118177706 2.5973481651060687e-06" />
+                      <body name="arm_A__gripper_left" pos="-0.042091 2.7531e-05 -1.3031e-05" quat="-0.7071054825112363 0.0 0.0 0.7071080798594735">
+<geom name="show_AGleft" class="show" mesh="m_AGleft" rgba="0.23 0.47 0.75 1" />
+                        <joint name="arm_A__gripper_joint1" type="slide" axis="1 0 0" range="0 0.0715" />
+                        <inertial pos="0.0063549147135740156 -0.025012601287744948 -0.0040781316100514994" mass="0.17928485370945191" diaginertia="6.5285901312692987e-05 0.00010297196889224551 0.00014085549450861692" quat="0.93689390793449845 0.071495682080350662 -0.11696200620784883 0.32161788169025057" />
+                      </body>
+                      <body name="arm_A__gripper_right" pos="-0.042091 -2.7531e-05 1.3031e-05" quat="0.7071054825112363 0.0 0.0 0.7071080798594735">
+<geom name="show_AGright" class="show" mesh="m_AGright" rgba="0.23 0.47 0.75 1" />
+                        <joint name="arm_A__gripper_joint2" type="slide" axis="1 0 0" range="0 0.0715" />
+                        <inertial pos="0.0057748056824168791 0.02737578299682223 -0.0028372753008979847" mass="0.22650244778106765" diaginertia="0.00012063758606564001 0.00015604369480826431 0.00016704448282066215" quat="0.86449188947698707 -0.43333806438333172 0.18750684003544102 -0.17237482393012024" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="arm_B__base_link" pos="0.5126335073158579 0.5145839532754396 0.3071666747137427" quat="0.5984518911689871 -0.563671731344118 0.5565944085876198 -0.11971707300458403">
+        <inertial pos="5.5952480799784974e-06 -1.0649829484728226e-05 0.059197710180974299" mass="1.5133208875596809" diaginertia="0.0021191133921510067 0.0021472516751639185 0.003210856374048113" quat="-0.00060515086040583939 0.70837189704862535 0.70583906938363483 -0.00031208302118380796" />
+        <body name="arm_B__link1" pos="-8.416e-05 0.0 0.08465" quat="1.0 0.0 0.0 0.0">
+<geom name="show_B1" class="show" mesh="m_B1" rgba="0.90 0.55 0.20 1" />
+          <joint name="arm_B__joint1" type="hinge" axis="0 0 1" range="-2.8 2.8" />
+          <inertial pos="0.015809247996922925 -0.036075562959481444 0.045157231893533378" mass="1.1232396111237843" diaginertia="0.0011980792053355982 0.0021485630810820096 0.0022696156678828588" quat="0.77486349282399147 0.13388004656600117 -0.47264525667254875 -0.39783056941998574" />
+          <body name="arm_B__link2" pos="0.020084 0.031625 0.05555" quat="-0.7071054825112363 0.7071080798594735 0.0 0.0">
+<geom name="show_B2" class="show" mesh="m_B2" rgba="0.90 0.55 0.20 1" />
+            <joint name="arm_B__joint2" type="hinge" axis="0 0 -1" range="-3.14 0" />
+            <inertial pos="-0.12446475011295131 -0.0020095734711799776 -0.033646769224984274" mass="1.908766052936411" diaginertia="0.0021410365146109964 0.017932549684900535 0.018657067677651094" quat="0.58899794385697823 0.80807370480577978 0.0047978777509702737 -0.0086769869655570139" />
+            <body name="arm_B__link3" pos="-0.264 0.0 0.0" quat="1.0 0.0 0.0 0.0">
+<geom name="show_B3" class="show" mesh="m_B3" rgba="0.90 0.55 0.20 1" />
+              <joint name="arm_B__joint3" type="hinge" axis="0 0 1" range="-3.14 0" />
+              <inertial pos="0.075437832708485378 -0.032309875195712753 -0.048579338439303628" mass="1.7136224609640114" diaginertia="0.002395180611293546 0.015756495513640688 0.016751844953671668" quat="0.88907828652185461 -0.43419987128636328 -0.03561254379994469 -0.14050629499906922" />
+              <body name="arm_B__link4" pos="0.2426 -0.054 -0.001625" quat="1.0 0.0 0.0 0.0">
+<geom name="show_B4" class="show" mesh="m_B4" rgba="0.90 0.55 0.20 1" />
+                <joint name="arm_B__joint4" type="hinge" axis="0 0 1" range="-1.87 1.57" />
+                <inertial pos="0.057739825642865492 -0.048704740361406429 -0.029914372822791649" mass="0.63801798055342918" diaginertia="0.00045765292227606787 0.001132561870026486 0.001281138954315511" quat="0.64860213467936356 -0.7003351252615384 0.1998623512474354 -0.22113575868259053" />
+                <body name="arm_B__link5" pos="0.078308 -0.0375 -0.03" quat="-0.7071054825112363 0.7071080798594735 0.0 0.0">
+<geom name="show_B5" class="show" mesh="m_B5" rgba="0.90 0.55 0.20 1" />
+                  <joint name="arm_B__joint5" type="hinge" axis="0 0 1" range="-1.57 1.57" />
+                  <inertial pos="-0.0036507886819564933 -0.0053035452196589046 0.047032413434682833" mass="0.59936886284312985" diaginertia="0.00040288058958967888 0.0005793598652845737 0.00060789509694234912" quat="0.67350147573957309 -0.086165705960370903 0.58787999291428839 0.43973667941628913" />
+                  <body name="arm_B__link6" pos="0.023692 0.0 0.04" quat="0.7071054825112363 0.0 0.7071080798594735 0.0">
+<geom name="show_B6" class="show" mesh="m_B6" rgba="0.90 0.55 0.20 1" />
+                    <joint name="arm_B__joint6" type="hinge" axis="0 0 1" range="-3.14 3.14" />
+                    <inertial pos="-0.0031269564084361102 0.0027452113176043816 0.040087549661277068" mass="0.79921906791117447" diaginertia="0.0007170536759126731 0.00072918632648970977 0.00085203537174311384" quat="0.27549125085763343 -0.026766868315939094 0.67338948507191509 0.68551783846668402" />
+                    <body name="arm_B__gripper_link" pos="0.0 0.0 0.18641" quat="-0.7071054825112363 0.0 0.7071080798594735 0.0">
+<geom name="show_BGlink" class="show" mesh="m_BGlink" rgba="0.90 0.55 0.20 1" />
+                      <inertial pos="-0.096134852684556654 -0.0032280310162720914 0.024448663920381978" mass="0.45001081289401879" diaginertia="0.00055289460066784007 0.001059619311911301 0.0014583205773244594" quat="0.74406790805118861 0.045206120563851468 0.66557895901497166 0.036386868351662674" />
+                      <site name="arm_B__PAD_TCP_HOLD" pos="-0.04204585908933925 7.432549752707018e-06 3.7025183000338304e-05" quat="0.4999981633941271 0.5000018365991269 0.499998163394127 0.5000018365991267" />
+                      <site name="T2_PART_B_F03" pos="-0.42372778014577439 -0.31049751588581576 0.67362134666078821" quat="0.66913060635433208 2.4578533704141291e-06 0.74314482547239136 2.7297239387334764e-06" />
+                      <body name="arm_B__gripper_left" pos="-0.042091 2.7531e-05 -1.3031e-05" quat="-0.7071054825112363 0.0 0.0 0.7071080798594735">
+<geom name="show_BGleft" class="show" mesh="m_BGleft" rgba="0.90 0.55 0.20 1" />
+                        <joint name="arm_B__gripper_joint1" type="slide" axis="1 0 0" range="0 0.0715" />
+                        <inertial pos="0.00635491471337204 -0.025012601287810562 -0.0040781316095449393" mass="0.17928485370945121" diaginertia="6.5285901312666831e-05 0.00010297196889224434 0.00014085549450858369" quat="0.93689390793426297 0.071495682080867456 -0.1169620062077012 0.32161788169087546" />
+                      </body>
+                      <body name="arm_B__gripper_right" pos="-0.042091 -2.7531e-05 1.3031e-05" quat="0.7071054825112363 0.0 0.0 0.7071080798594735">
+<geom name="show_BGright" class="show" mesh="m_BGright" rgba="0.90 0.55 0.20 1" />
+                        <joint name="arm_B__gripper_joint2" type="slide" axis="1 0 0" range="0 0.0715" />
+                        <inertial pos="0.0057748056826186665 0.027375782996977571 -0.0028372753003849988" mass="0.22650244778108433" diaginertia="0.00012063758606562602 0.00015604369480825989 0.00016704448282067505" quat="0.86449188947727618 -0.4333380643832771 0.18750684003512025 -0.17237482392915635" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="arm_A__joint1__tau" joint="arm_A__joint1" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_A__joint2__tau" joint="arm_A__joint2" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_A__joint3__tau" joint="arm_A__joint3" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_A__joint4__tau" joint="arm_A__joint4" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_A__joint5__tau" joint="arm_A__joint5" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_A__joint6__tau" joint="arm_A__joint6" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_A__gripper_joint1__tau" joint="arm_A__gripper_joint1" gear="1" ctrllimited="true" ctrlrange="-160 160" />
+    <motor name="arm_A__gripper_joint2__tau" joint="arm_A__gripper_joint2" gear="1" ctrllimited="true" ctrlrange="-160 160" />
+    <motor name="arm_B__joint1__tau" joint="arm_B__joint1" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_B__joint2__tau" joint="arm_B__joint2" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_B__joint3__tau" joint="arm_B__joint3" gear="1" ctrllimited="true" ctrlrange="-27 27" />
+    <motor name="arm_B__joint4__tau" joint="arm_B__joint4" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_B__joint5__tau" joint="arm_B__joint5" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_B__joint6__tau" joint="arm_B__joint6" gear="1" ctrllimited="true" ctrlrange="-7 7" />
+    <motor name="arm_B__gripper_joint1__tau" joint="arm_B__gripper_joint1" gear="1" ctrllimited="true" ctrlrange="-160 160" />
+    <motor name="arm_B__gripper_joint2__tau" joint="arm_B__gripper_joint2" gear="1" ctrllimited="true" ctrlrange="-160 160" />
+  </actuator>
+  <keyframe>
+    <key name="PARK_O01" qpos="0 0 0 1 0 0 0 0.7216063792370555 -0.25007077522574755 -0.18345155767712396 0.3168121658220107 -1.4109416206047358 -1.957247129771481 0.01702753138855571 0.01702753138855571 -1.1431906600562858 -0.6544984694978736 -0.14835298641951802 0.2094395102393196 1.3439035240356338 2.059488517353309 0.01702753138855571 0.01702753138855571" />
+    <key name="SERVICE_START" qpos="0 0 0 1 0 0 0 0.4597789941107757 -2.469801667120403 -0.861955141460267 0.3948053141913523 -1.2861460204102533 -1.4242021974533334 0.01702753138855571 0.01702753138855571 -0.46784995683319147 -2.3443018632097985 -0.6828308435377644 0.31584511297282875 1.289424522816153 1.3978023162228417 0.01702753138855571 0.01702753138855571" />
+  </keyframe>
+</mujoco>

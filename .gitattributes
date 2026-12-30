@@ -1,0 +1,12 @@
+# Default LF line endings for repository source and documentation files
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.cff text eol=lf
+*.bib text eol=lf
+*.html text eol=lf
+
+# Preserve exact frozen byte digests (SHA-256) for S29-R model parameter files (must appear last to override wildcards)
+01_project/model_inputs/parameters/* -text
+01_project/model_inputs/parameters/README.md text eol=lf

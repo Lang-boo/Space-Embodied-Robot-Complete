@@ -1,0 +1,468 @@
+<?xml version='1.0' encoding='utf8'?>
+<robot name="B2_S29">
+  <link name="CUBE_R2">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/BASE_1.stl" />
+      </geometry>
+      <material name="mat_base">
+        <color rgba="0.78 0.80 0.83 1" />
+      </material>
+    </visual>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/BASE_2.stl" />
+      </geometry>
+      <material name="mat_base">
+        <color rgba="0.78 0.80 0.83 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.20645931816672014 0.2078042283293994 0.19940500842312595" rpy="0 0 0" />
+      <mass value="50.166554319041914" />
+      <inertia ixx="11.028717164831072" iyy="2.6615229636711035" izz="11.727560576617822" ixy="0.03161477856210393" ixz="-0.4400923882906689" iyz="0.004852360064678152" />
+    </inertial>
+  </link>
+  <link name="arm_A__base_link">
+    <inertial>
+      <origin xyz="1.5222153184035556e-05 -1.9200767688474248e-05 0.059203096543433878" rpy="0 0 0" />
+      <mass value="1.513292573850507" />
+      <inertia ixx="0.0021475857602860477" iyy="0.002118996565086303" izz="0.0032111906911558852" ixy="1.517613553688965e-07" ixz="1.388841207359585e-06" iyz="-1.0595845574890425e-06" />
+    </inertial>
+  </link>
+  <link name="arm_A__link1">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A1.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.015381145817581456 -0.036690104786274998 0.045795597598995458" rpy="0 0 0" />
+      <mass value="1.1233761671925122" />
+      <inertia ixx="0.0020384799983421747" iyy="0.0015815551160016424" izz="0.0017184500428127289" ixy="0.00017864100349231722" ixz="-0.00022134877685979623" iyz="0.00038896642675153225" />
+    </inertial>
+  </link>
+  <link name="arm_A__link2">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A2.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.12468962196675164 -0.0026503918176494817 -0.031992256592060682" rpy="0 0 0" />
+      <mass value="1.8670481114452537" />
+      <inertia ixx="0.0019544813852441847" iyy="0.018593894436092207" izz="0.018063199983805022" ixy="1.9831744350912823e-05" ixz="0.00047681005544368202" iyz="0.00015509317163983589" />
+    </inertial>
+  </link>
+  <link name="arm_A__link3">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A3.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.07538003172838055 -0.033329995923969923 -0.048401454677038977" rpy="0 0 0" />
+      <mass value="1.7277442135940793" />
+      <inertia ixx="0.0035005394522956979" iyy="0.016070427645813776" izz="0.016006259807661807" ixy="0.0027431708969747675" ixz="-0.0022853421308283699" iyz="0.0011000836367806245" />
+    </inertial>
+  </link>
+  <link name="arm_A__link4">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A4.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.05816312399957415 -0.048311504060212729 -0.031866869664119488" rpy="0 0 0" />
+      <mass value="0.60380746239347483" />
+      <inertia ixx="0.0006990312410527829" iyy="0.0010279377203674782" izz="0.0011190760406566732" ixy="0.00038267314564799132" ixz="-4.8452516587776072e-05" iyz="2.4445359574845702e-05" />
+    </inertial>
+  </link>
+  <link name="arm_A__link5">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A5.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0048338926131889079 0.0065676183476346423 0.046990656999000645" rpy="0 0 0" />
+      <mass value="0.61091137383764349" />
+      <inertia ixx="0.00059887293072741817" iyy="0.0005381151436099213" izz="0.0005017173947385648" ixy="-2.5426595282271078e-05" ixz="-4.0087249618643366e-06" iyz="-9.1058227975414189e-05" />
+    </inertial>
+  </link>
+  <link name="arm_A__link6">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/A6.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0049419820586812822 -0.0053187606342747686 0.039529127764453213" rpy="0 0 0" />
+      <mass value="0.7937508197851304" />
+      <inertia ixx="0.00077771487133573012" iyy="0.0010452264421369395" izz="0.00091428462966713659" ixy="0.00014313572952778401" ixz="3.9172314718484167e-05" iyz="-1.8137834447126379e-05" />
+    </inertial>
+  </link>
+  <link name="arm_A__gripper_link">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/AGlink.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.096132911869879045 -0.0032152903318896503 0.024448059814113566" rpy="0 0 0" />
+      <mass value="0.45006966265635351" />
+      <inertia ixx="0.0014478635582736864" iyy="0.0010531171210361777" izz="0.00057145136576148485" ixy="-1.3951135075979918e-05" ixz="9.9254606252502852e-05" iyz="5.6684749159863825e-05" />
+    </inertial>
+  </link>
+  <link name="arm_A__gripper_left">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/AGleft.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0063549147135740156 -0.025012601287744948 -0.0040781316100514994" rpy="0 0 0" />
+      <mass value="0.17928485370945191" />
+      <inertia ixx="8.2009176020756856e-05" iyy="9.1692285195155932e-05" izz="0.00013541190349764269" ixy="-1.5536365455667185e-05" ixz="-1.3965735134560159e-05" iyz="-1.34822304796652e-05" />
+    </inertial>
+  </link>
+  <link name="arm_A__gripper_right">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/AGright.stl" />
+      </geometry>
+      <material name="mat_A">
+        <color rgba="0.23 0.47 0.75 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0057748056824168791 0.02737578299682223 -0.0028372753008979847" rpy="0 0 0" />
+      <mass value="0.22650244778106765" />
+      <inertia ixx="0.00013169635771128555" iyy="0.00015368982133130116" izz="0.00015833958465197965" ixy="1.7756990461895515e-05" ixz="8.2729805142643197e-06" iyz="1.3227594731881643e-06" />
+    </inertial>
+  </link>
+  <link name="arm_B__base_link">
+    <inertial>
+      <origin xyz="5.5952480799784974e-06 -1.0649829484728226e-05 0.059197710180974299" rpy="0 0 0" />
+      <mass value="1.5133208875596809" />
+      <inertia ixx="0.0021472531016900592" iyy="0.0021191139427663408" izz="0.0032108543969066399" ixy="-1.013715992606685e-07" ixz="1.3788355018118397e-06" iyz="-4.5488863002200679e-07" />
+    </inertial>
+  </link>
+  <link name="arm_B__link1">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B1.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.015809247996922925 -0.036075562959481444 0.045157231893533378" rpy="0 0 0" />
+      <mass value="1.1232396111237843" />
+      <inertia ixx="0.0021805321462887457" iyy="0.0016271708680849007" izz="0.0018085549399268204" ixy="0.00015003861974489583" ixz="-0.00019335523049554949" iyz="0.000452658958112613" />
+    </inertial>
+  </link>
+  <link name="arm_B__link2">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B2.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.12446475011295131 -0.0020095734711799776 -0.033646769224984274" rpy="0 0 0" />
+      <mass value="1.908766052936411" />
+      <inertia ixx="0.0021472965165263529" iyy="0.018589074360292199" izz="0.017994283000344065" ixy="4.4730009148593328e-05" ixz="0.00031249565750915247" iyz="0.00021030058081860018" />
+    </inertial>
+  </link>
+  <link name="arm_B__link3">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B3.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.075437832708485378 -0.032309875195712753 -0.048579338439303628" rpy="0 0 0" />
+      <mass value="1.7136224609640114" />
+      <inertia ixx="0.00349791624921603" iyy="0.015724972590730042" izz="0.015680632238659835" ixy="0.0028477864420229718" ixz="-0.002336088180060248" iyz="0.0010250733401415365" />
+    </inertial>
+  </link>
+  <link name="arm_B__link4">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B4.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.057739825642865492 -0.048704740361406429 -0.029914372822791649" rpy="0 0 0" />
+      <mass value="0.63801798055342918" />
+      <inertia ixx="0.00072429841220257455" iyy="0.0010156632632790073" izz="0.0011313920711364825" ixy="0.00038389440672184356" ixz="-3.3155783132431072e-05" iyz="1.1897291944834056e-05" />
+    </inertial>
+  </link>
+  <link name="arm_B__link5">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B5.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0036507886819564933 -0.0053035452196589046 0.047032413434682833" rpy="0 0 0" />
+      <mass value="0.59936886284312985" />
+      <inertia ixx="0.00059292041490447561" iyy="0.00054824823415211533" izz="0.00044896690276001092" ixy="1.9690581516532393e-05" ixz="-5.928352757519716e-06" iyz="8.0496331246076138e-05" />
+    </inertial>
+  </link>
+  <link name="arm_B__link6">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/B6.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.0031269564084361102 0.0027452113176043816 0.040087549661277068" rpy="0 0 0" />
+      <mass value="0.79921906791117447" />
+      <inertia ixx="0.00073421828890814548" iyy="0.00083585554906264988" izz="0.00072820153617470114" ixy="4.2034996812291202e-05" ixz="-4.2415755753323116e-07" iyz="1.2252222132146408e-05" />
+    </inertial>
+  </link>
+  <link name="arm_B__gripper_link">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/BGlink.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.096134852684556654 -0.0032280310162720914 0.024448663920381978" rpy="0 0 0" />
+      <mass value="0.45001081289401879" />
+      <inertia ixx="0.0014470775977279571" iyy="0.0010531377654836626" izz="0.00057061912669198033" ixy="-1.3914468374031443e-05" ixz="9.9258893104399969e-05" iyz="5.636327088331759e-05" />
+    </inertial>
+  </link>
+  <link name="arm_B__gripper_left">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/BGleft.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.00635491471337204 -0.025012601287810562 -0.0040781316095449393" rpy="0 0 0" />
+      <mass value="0.17928485370945121" />
+      <inertia ixx="8.2009176020772604e-05" iyy="9.1692285195119693e-05" izz="0.00013541190349760252" ixy="-1.553636545568936e-05" ixz="-1.3965735134527153e-05" iyz="-1.3482230479709158e-05" />
+    </inertial>
+  </link>
+  <link name="arm_B__gripper_right">
+    <visual>
+      <geometry>
+        <mesh filename="meshes/BGright.stl" />
+      </geometry>
+      <material name="mat_B">
+        <color rgba="0.90 0.55 0.20 1" />
+      </material>
+    </visual>
+    <inertial>
+      <origin xyz="0.0057748056826186665 0.027375782996977571 -0.0028372753003849988" rpy="0 0 0" />
+      <mass value="0.22650244778108433" />
+      <inertia ixx="0.00013169635771120844" iyy="0.0001536898213313731" izz="0.0001583395846519793" ixy="1.7756990461855735e-05" ixz="8.2729805142823174e-06" iyz="1.3227594732051998e-06" />
+    </inertial>
+  </link>
+  <joint name="arm_A__mount" type="fixed">
+    <parent link="CUBE_R2" />
+    <child link="arm_A__base_link" />
+    <origin xyz="0.51263350731585788 -0.11458395327543967 0.3071666747137427" rpy="1.8765750104086685 0.56004897693561828 1.1426707262512323" />
+  </joint>
+  <joint name="arm_A__joint1" type="revolute">
+    <parent link="arm_A__base_link" />
+    <child link="arm_A__link1" />
+    <origin xyz="-8.416E-05 0 0.08465" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8" upper="2.8" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_A__joint2" type="revolute">
+    <parent link="arm_A__link1" />
+    <child link="arm_A__link2" />
+    <origin xyz="0.020084 0.031625 0.05555" rpy="-1.5708 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="0" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_A__joint3" type="revolute">
+    <parent link="arm_A__link2" />
+    <child link="arm_A__link3" />
+    <origin xyz="-0.264 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="0" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_A__joint4" type="revolute">
+    <parent link="arm_A__link3" />
+    <child link="arm_A__link4" />
+    <origin xyz="0.2426 -0.054 -0.001625" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.87" upper="1.57" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_A__joint5" type="revolute">
+    <parent link="arm_A__link4" />
+    <child link="arm_A__link5" />
+    <origin xyz="0.078308 -0.0375 -0.03" rpy="-1.5708 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_A__joint6" type="revolute">
+    <parent link="arm_A__link5" />
+    <child link="arm_A__link6" />
+    <origin xyz="0.023692 0 0.04" rpy="0 1.5708 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_A__gripper_joint" type="fixed">
+    <parent link="arm_A__link6" />
+    <child link="arm_A__gripper_link" />
+    <origin xyz="0 0 0.18641" rpy="0 -1.5708 0" />
+  </joint>
+  <joint name="arm_A__gripper_joint1" type="prismatic">
+    <parent link="arm_A__gripper_link" />
+    <child link="arm_A__gripper_left" />
+    <origin xyz="-0.042091 2.7531E-05 -1.3031E-05" rpy="0 0 -1.5708" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.0715" effort="160" velocity="15" />
+  </joint>
+  <joint name="arm_A__gripper_joint2" type="prismatic">
+    <parent link="arm_A__gripper_link" />
+    <child link="arm_A__gripper_right" />
+    <origin xyz="-0.042091 -2.7531E-05 1.3031E-05" rpy="0 0 1.5708" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.0715" effort="160" velocity="15" />
+  </joint>
+  <joint name="arm_B__mount" type="fixed">
+    <parent link="CUBE_R2" />
+    <child link="arm_B__base_link" />
+    <origin xyz="0.5126335073158579 0.5145839532754396 0.3071666747137427" rpy="-1.8765750104086685 0.5600489769356183 -1.1426707262512323" />
+  </joint>
+  <joint name="arm_B__joint1" type="revolute">
+    <parent link="arm_B__base_link" />
+    <child link="arm_B__link1" />
+    <origin xyz="-8.416E-05 0 0.08465" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.8" upper="2.8" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_B__joint2" type="revolute">
+    <parent link="arm_B__link1" />
+    <child link="arm_B__link2" />
+    <origin xyz="0.020084 0.031625 0.05555" rpy="-1.5708 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="0" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_B__joint3" type="revolute">
+    <parent link="arm_B__link2" />
+    <child link="arm_B__link3" />
+    <origin xyz="-0.264 0 0" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="0" effort="27" velocity="50" />
+  </joint>
+  <joint name="arm_B__joint4" type="revolute">
+    <parent link="arm_B__link3" />
+    <child link="arm_B__link4" />
+    <origin xyz="0.2426 -0.054 -0.001625" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.87" upper="1.57" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_B__joint5" type="revolute">
+    <parent link="arm_B__link4" />
+    <child link="arm_B__link5" />
+    <origin xyz="0.078308 -0.0375 -0.03" rpy="-1.5708 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_B__joint6" type="revolute">
+    <parent link="arm_B__link5" />
+    <child link="arm_B__link6" />
+    <origin xyz="0.023692 0 0.04" rpy="0 1.5708 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="7" velocity="200" />
+  </joint>
+  <joint name="arm_B__gripper_joint" type="fixed">
+    <parent link="arm_B__link6" />
+    <child link="arm_B__gripper_link" />
+    <origin xyz="0 0 0.18641" rpy="0 -1.5708 0" />
+  </joint>
+  <joint name="arm_B__gripper_joint1" type="prismatic">
+    <parent link="arm_B__gripper_link" />
+    <child link="arm_B__gripper_left" />
+    <origin xyz="-0.042091 2.7531E-05 -1.3031E-05" rpy="0 0 -1.5708" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.0715" effort="160" velocity="15" />
+  </joint>
+  <joint name="arm_B__gripper_joint2" type="prismatic">
+    <parent link="arm_B__gripper_link" />
+    <child link="arm_B__gripper_right" />
+    <origin xyz="-0.042091 -2.7531E-05 1.3031E-05" rpy="0 0 1.5708" />
+    <axis xyz="1 0 0" />
+    <limit lower="0" upper="0.0715" effort="160" velocity="15" />
+  </joint>
+  <link name="arm_A__PAD_TCP_HOLD" />
+  <joint name="arm_A__pad_tcp_hold" type="fixed">
+    <parent link="arm_A__gripper_link" />
+    <child link="arm_A__PAD_TCP_HOLD" />
+    <origin xyz="-0.042045859089339249 7.432549752707018e-06 3.7025183000338304e-05" rpy="1.5707963267948968 -7.3464099994424714e-06 1.5707963267948963" />
+  </joint>
+  <link name="T2_PART_A_F03">
+  </link>
+  <joint name="nominal_noslip_hold_A" type="fixed">
+    <parent link="arm_A__PAD_TCP_HOLD" />
+    <child link="T2_PART_A_F03" />
+    <origin xyz="-0.089500000000001551 0.62999999999999967 -0.44999999996743756" rpy="-2.8261664256307954e-15 9.8607613152626528e-31 -1.5707963267948959" />
+  </joint>
+  <link name="arm_B__PAD_TCP_HOLD" />
+  <joint name="arm_B__pad_tcp_hold" type="fixed">
+    <parent link="arm_B__gripper_link" />
+    <child link="arm_B__PAD_TCP_HOLD" />
+    <origin xyz="-0.042045859089339249 7.432549752707018e-06 3.7025183000338304e-05" rpy="1.5707963267948968 -7.3464099994424714e-06 1.5707963267948963" />
+  </joint>
+  <link name="T2_PART_B_F03">
+  </link>
+  <joint name="nominal_noslip_hold_B" type="fixed">
+    <parent link="arm_B__PAD_TCP_HOLD" />
+    <child link="T2_PART_B_F03" />
+    <origin xyz="-0.31050000000059486 0.67358660255626934 -0.38168192105643511" rpy="-1.6500040363008463e-12 0.104719755119692 -1.5707963267947962" />
+  </joint>
+</robot>

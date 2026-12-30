@@ -1,0 +1,17 @@
+﻿joint,actuator,unit,numerical_limit,lower,upper,axis,physical,xml_previous,xml_applied,urdf_velocity_prior,urdf_previous,urdf_applied
+arm_A__joint1,arm_A__joint1__tau,N m,27.0,-2.8,2.8,0 0 1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_A__joint2,arm_A__joint2__tau,N m,27.0,-3.14,0.0,0 0 -1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_A__joint3,arm_A__joint3__tau,N m,27.0,-3.14,0.0,0 0 1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_A__joint4,arm_A__joint4__tau,N m,7.0,-1.87,1.57,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_A__joint5,arm_A__joint5__tau,N m,7.0,-1.57,1.57,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_A__joint6,arm_A__joint6__tau,N m,7.0,-3.14,3.14,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_A__gripper_joint1,arm_A__gripper_joint1__tau,N,160.0,0.0,0.0715,1 0 0,unknown,100.0,160.0,15.0,100.0,160.0
+arm_A__gripper_joint2,arm_A__gripper_joint2__tau,N,160.0,0.0,0.0715,1 0 0,unknown,100.0,160.0,15.0,100.0,160.0
+arm_B__joint1,arm_B__joint1__tau,N m,27.0,-2.8,2.8,0 0 1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_B__joint2,arm_B__joint2__tau,N m,27.0,-3.14,0.0,0 0 -1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_B__joint3,arm_B__joint3__tau,N m,27.0,-3.14,0.0,0 0 1,unknown,27.0,27.0,50.0,27.0,27.0
+arm_B__joint4,arm_B__joint4__tau,N m,7.0,-1.87,1.57,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_B__joint5,arm_B__joint5__tau,N m,7.0,-1.57,1.57,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_B__joint6,arm_B__joint6__tau,N m,7.0,-3.14,3.14,0 0 1,unknown,7.0,7.0,200.0,7.0,7.0
+arm_B__gripper_joint1,arm_B__gripper_joint1__tau,N,160.0,0.0,0.0715,1 0 0,unknown,100.0,160.0,15.0,100.0,160.0
+arm_B__gripper_joint2,arm_B__gripper_joint2__tau,N,160.0,0.0,0.0715,1 0 0,unknown,100.0,160.0,15.0,100.0,160.0

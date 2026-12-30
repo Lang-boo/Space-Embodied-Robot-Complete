@@ -34,6 +34,7 @@ $$
 - 若飞轮转子已按实际转速作为刚体参与求和，不能再叠加同一份轮动量。若转子随基座的惯量已合入机体，只补尚未计入的相对自旋动量。
 - 同一集合内的抓持力和座面接触力成对计入。若只分析机械臂，夹爪与工件的相互作用就要列为外载。固定基座对照还要计入支座反力矩。
 - 每一段对照 $H_O(t)-H_O(t_0)$ 与同段外力矩对时间的积分。若存在冲量，计入对应的角冲量，避免与时程积分重复。地磁卸载等外力矩存在时，应报告收支残差。回放 CSV 缺少完整动量审计需要的各体状态和外载。
+- **直接取用整星与 21 刚体惯量参数**：各刚体的质量 $m_i$、局部质心与局部质心惯量 $I_i$（标准张量定义 $I_{xy} = -\int xy\,\mathrm{d}m$）已直接收录于主分支 [内置参数目录](../../01_project/model_inputs/parameters/README.md)、[质量与惯量工程速查单](../../01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) 与 [参数总表 CSV](../../01_project/model_inputs/spacecraft_dynamics_summary.csv)；任意关节角下的合成质心与惯量张量可由 [mass_inertia_calculator.py](../../70_tools/mass_inertia_calculator.py) 直接解算。
 
 ## 3　接触段单独取数
 

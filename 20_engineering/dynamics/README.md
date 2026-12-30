@@ -7,7 +7,7 @@
 | 名义任务基线 | `PREDICTED`，含设计增长 | 68.413695 kg | `B2_S29.xml` | `B2_S29.urdf` |
 | 质量敏感性对照 | `BASIC`，基础设计值 | 59.502783 kg | `B2_S29_BASIC.xml` | `B2_S29_BASIC.urdf` |
 
-这两套质量取自设计账。使用同后缀的 `*_props.json`，并按姿态读取 `REFERENCE_29.json` 的质心和惯量。关节限位、执行器限制与关节零点分别核对。装配界面的配合读数包含偏置。
+这两套质量取自设计账。使用同后缀的 `*_props.json`，并按姿态读取 `REFERENCE_29.json` 的质心和惯量。主分支已在 [01_project/model_inputs/parameters/](../../01_project/model_inputs/parameters/README.md) 直接内置全部 13 份文本参数与 URDF/MJCF 模型文件（`SHA-256` 与清单完全一致），并配套整理了 [质量与惯量工程速查单](../../01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md)、[扁平化参数总表 CSV](../../01_project/model_inputs/spacecraft_dynamics_summary.csv) 及 [任意姿态惯量求解器](../../70_tools/mass_inertia_calculator.py)。关节限位、执行器限制与关节零点分别核对。装配界面的配合读数包含偏置。
 
 ## 从原始记录转入控制研究
 

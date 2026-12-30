@@ -8,12 +8,21 @@
 
 ## 选择质量口径
 
-| 口径 | 整星质量 | 自由漂浮模型 | 结构描述 |
-|---|---:|---|---|
-| 含增长，名义对照 | 68.413695 kg | `01_model/B2_S29.xml` | `01_model/B2_S29.urdf` |
-| 基础，质量敏感性对照 | 59.502783 kg | `01_model/B2_S29_BASIC.xml` | `01_model/B2_S29_BASIC.urdf` |
+| 口径 | 整星质量 | 星体平台本体 | 左臂 `Arm A` | 右臂 `Arm B` | 自由漂浮模型 | 结构描述 |
+|---|---:|---:|---:|---:|---|---|
+| 含增长，名义对照 (`PREDICTED`) | `68.413695 kg` | `50.166554 kg` | `9.095788 kg` | `9.151353 kg` | [B2_S29.xml](parameters/B2_S29.xml) | [B2_S29.urdf](parameters/B2_S29.urdf) |
+| 基础，质量敏感性对照 (`BASIC`) | `59.502783 kg` | `43.933676 kg` | `7.763698 kg` | `7.805409 kg` | [B2_S29_BASIC.xml](parameters/B2_S29_BASIC.xml) | [B2_S29_BASIC.urdf](parameters/B2_S29_BASIC.urdf) |
 
 每个算例应配套使用同一口径的质量、质心和惯量。`REFERENCE_29.json` 分列停放与作业起点两种姿态。两个模型共用 `01_model/meshes/` 的 20 个 STL。零件网格只用于显示，动力学参数取自对应模型的惯性定义。
+
+### 主分支内置质量与转动惯量速查入口
+
+为方便航天动力学与控制直接建模，本目录已在 `main` 分支直接提供完整刚体惯性参数与任意姿态求解入口（其中 `parameters/` 下 13 份模型与参数文件的 `SHA-256` 与 `research_inputs.json` 逐字节一致）：
+
+- **[质量、质心与三轴转动惯量工程速查单](MASS_INERTIA_DATASHEET_CN.md)**：一页汇总星体平台与整星各典型姿态的 `Ixx, Iyy, Izz`、惯性积 `Ixy, Ixz, Iyz`、主惯量 `I1, I2, I3`、张量符号约定、双臂安装矩阵 $T_{CA}, T_{CB}$、执行器限幅及全部 21 连杆明细。
+- **[机器可读动力学参数总表 CSV](spacecraft_dynamics_summary.csv)**：包含整星 10 组标准姿态、分系统汇总及 21 个独立刚体的 76 行扁平数据表，可直接导入 MATLAB / Simulink / Python / Excel。
+- **[内置 13 份原始参数与 URDF/MJCF 目录](parameters/README.md)**：含 `B2_S29_props.json`、`B2_S29_BASIC_props.json`、`REFERENCE_29.json`、`ARM_FRAMES.json`、`POSES.csv`、`ACTUATOR_LIMITS.csv` 等原文件。
+- **[零依赖任意姿态质心与惯量求解器](../../70_tools/mass_inertia_calculator.py)**：仅依赖 Python 标准库，可一键输出任意 12 自由度关节角下的整星/分系统质心与 3×3 惯量张量。
 
 ## 接入约定
 

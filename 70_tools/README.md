@@ -6,6 +6,7 @@
 
 | 研究问题 | 入口 | 输出 |
 |---|---|---|
+| 整星与各分系统的质量、质心及三轴转动惯量 (`Ixx, Iyy, Izz`) 如何随双臂姿态变化 | [任意姿态质量与惯量求解](mass_inertia_calculator.py) | 无需外部下载，直接输出星体平台、左右机械臂与整星在 10 组标准姿态或任意关节角下的质量、质心、3×3 惯量矩阵与三主惯量（支持 Markdown / CSV / JSON） |
 | 每轮哪个时刻偏角最大，换参考姿态后是否变化 | [分段回放](replay.py) | 每轮 17 段的采样极值、时间、CSV 行号和离线交互页 |
 | 两臂的关节读数对应怎样的机体坐标 | [双臂运动学](kinematics/arm_chain.py) | 两套安装变换、各连杆位姿、夹爪滑块和名义工具中心 |
 | 如何给极值时刻配图 | [按记录出图](render_pose.py) | 一张整星视图和两张同尺度的臂部局部图 |
@@ -18,6 +19,8 @@
 
 ```sh
 python -B -m unittest discover -s 70_tools/tests
+python -B 70_tools/mass_inertia_calculator.py --self-test
+python -B 70_tools/mass_inertia_calculator.py --pose ALL --format markdown
 python -B 70_tools/replay.py --root "<S29-R交付目录>"
 python -B 70_tools/replay.py --root "<S29-R交付目录>" --out 70_tools/local_outputs/analysis
 ```

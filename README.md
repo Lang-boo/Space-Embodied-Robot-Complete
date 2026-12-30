@@ -31,13 +31,30 @@
 | 维度 | 参数 / 定义 | 依据入口 |
 |---|---|---|
 | 统一数字样机基线 | `S29-R`（2026-12-29 交付） | [模型输入清单](01_project/model_inputs/research_inputs.json) |
-| 整星质量口径 | 含增长名义 `68.413695 kg`；基础对照 `59.502783 kg` | [模型说明](01_project/model_inputs/README.md) |
+| 整星质量口径 | 含增长名义 `68.413695 kg`；基础对照 `59.502783 kg` | [质量与惯量速查单](01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) · [模型说明](01_project/model_inputs/README.md) |
 | 双臂布局与运动学 | 左右对称双 6-DOF 机械臂（对称面 `Y = 200 mm`，臂根间距 `629.168 mm`），每臂配 2 自由度平行夹爪 | [任务与设计依据](01_project/design_basis/README.md) |
 | 动力学参考系与模型 | MJCF 自由基座 `CUBE_WORLD`（`T_I_C`）；URDF 根连杆 `CUBE_R2`；21 刚体惯性等价与 20 份显示 STL | [模型与参考工况](20_engineering/dynamics/README.md) |
 | 轻量动力学与轨迹包 | Release `s29-r-dynamics-r1`（35 份模型/STL/双轮轨迹 + `INVENTORY.csv`，解压即跑复现程序） | [下载动力学数据包](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-dynamics-r1) |
 | 整星原生装配（`B2_MOTION.zip`） | SolidWorks 2024：`B2_S29_MOTION.SLDASM`（1 总装、176 子装配、1,770 零件含 `AX_B2.SLDPRT`） | [装配与配合说明](20_engineering/solidworks/README.md) |
 | 工件交接装配（`B2_HANDOFF.zip`） | SolidWorks 2024：`B2_HANDOFF.SLDASM`（1 总装、63 子装配、497 零件，独立解压，560 个同名共享件） | [装配与配合说明](20_engineering/solidworks/README.md) |
 | 名义连续双周期任务 | 连续两轮取件 → 插装 → 保持 → 退出 → 返座 → 回停（`4,713,424` 步，回放采样 `11,787` 行） | [参考回放核对](10_research/validation/README.md) |
+
+### 2.1 质量、质心与三轴转动惯量速查（`Ix, Iy, Iz`）
+
+主分支直接内置 `S29-R` 全部 21 个刚体（星体平台 1 体 + 左右机械臂各 10 体）的精确惯性参数与模型定义（[01_project/model_inputs/parameters/](01_project/model_inputs/parameters/README.md)，与发布包 `SHA-256` 逐字节一致）。下表给出机体系 `CUBE_WORLD` 下的核心速查值（完整 21 连杆明细、安装变换矩阵、76 行 CSV 与符号定义见 **[质量与惯量工程速查单](01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md)** 及 **[spacecraft_dynamics_summary.csv](01_project/model_inputs/spacecraft_dynamics_summary.csv)**）：
+
+| 质量口径 | 对象 / 典型姿态 | 质量 `m` (kg) | 质心 `[X, Y, Z]` (mm) | `Ixx` (kg·m²) | `Iyy` (kg·m²) | `Izz` (kg·m²) | `[Ixy, Ixz, Iyz]` (kg·m²) | 主惯量 `[I1, I2, I3]` (kg·m²) |
+|---|---|---:|---|---:|---:|---:|---|---|
+| **`PREDICTED`**（名义） | 星体平台本体（不含双臂） | `50.166554` | `[206.459, 207.804, 199.405]` | `11.028717` | `2.661523` | `11.727561` | `[+0.031615, -0.440092, +0.004852]` | `[2.6614, 10.8163, 11.9401]` |
+| **`PREDICTED`**（名义） | 左臂 `Arm A` / 右臂 `Arm B`（各 10 体） | `9.095788` / `9.151353` | 随关节角变化（双臂合计 `18.247141 kg`，占整星 `26.67%`） | — | — | — | 见 [21 刚体明细](01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) | — |
+| **`PREDICTED`**（名义） | **整星 · 停放上锁态 `PARK_O01`** | **`68.413695`** | `[324.773, 205.685, 219.808]` | **`14.682656`** | **`5.577926`** | **`17.940963`** | `[-0.016518, -0.927520, -0.017907]` | `[5.5779, 14.4372, 18.1865]` |
+| **`PREDICTED`**（名义） | **整星 · 作业起始态 `SVC00`** | **`68.413695`** | `[333.227, 208.964, 220.406]` | **`12.611054`** | **`6.065311`** | **`16.394548`** | `[-0.022088, -0.865826, -0.048462]` | `[6.0650, 12.4225, 16.5834]` |
+| **`BASIC`**（基础对照） | 星体平台本体（不含双臂） | `43.933676` | `[207.558, 208.526, 198.979]` | `9.648802` | `2.334358` | `10.260317` | `[+0.030561, -0.384492, +0.008424]` | `[2.3342, 9.4635, 10.4458]` |
+| **`BASIC`**（基础对照） | 左臂 `Arm A` / 右臂 `Arm B`（各 10 体） | `7.763698` / `7.805409` | 随关节角变化（双臂合计 `15.569107 kg`，占整星 `26.17%`） | — | — | — | 见 [21 刚体明细](01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) | — |
+| **`BASIC`**（基础对照） | **整星 · 停放上锁态 `PARK_O01`** | **`59.502783`** | `[323.254, 206.328, 218.919]` | **`12.784742`** | **`4.823521`** | **`15.579807`** | `[-0.010315, -0.801065, -0.014135]` | `[4.8235, 12.5715, 15.7931]` |
+| **`BASIC`**（基础对照） | **整星 · 作业起始态 `SVC00`** | **`59.502783`** | `[331.972, 209.455, 219.533]` | **`11.008702`** | **`5.261106`** | **`14.273192`** | `[-0.012576, -0.749260, -0.041259]` | `[5.2609, 10.8450, 14.4371]` |
+
+> 注：所有惯量分量均绕对应对象的总质心并在机体系 `CUBE_WORLD` 下表达，采用标准刚体动力学张量定义 $\mathbf{H}_{\mathrm{CoM}} = \mathbf{I}_{\mathrm{CoM}}\boldsymbol{\omega}$（非对角元 $I_{xy} = -\int xy\,\mathrm{d}m$ 已含负号）；因展开太阳翼沿 `±Y` 延伸，故 $I_{xx}, I_{zz} \gg I_{yy}$。任意 12 自由度关节角下的实时整星惯量可直接由 `python -B 70_tools/mass_inertia_calculator.py` 计算。
 
 <p align="center">
   <img src="docs/figures/s29r_dual_arm_pose.png" alt="S29-R Dual-Arm Pose Visualization from 70_tools/render_pose.py" width="84%">
@@ -71,7 +88,7 @@ dual-arm-servicing-spacecraft/
 |---|---|---|
 | 1 | 一次双臂在轨装配任务如何约束整星总体架构与论文结构 | [研究范围与论文结构](01_project/README.md) |
 | 2 | 双臂安装、工件取放、返座定位与接口约束如何设计 | [任务与设计依据](01_project/design_basis/README.md) |
-| 3 | 如何获取同一构型的质量、质心、惯量、坐标系与单位约定 | [模型输入说明](01_project/model_inputs/README.md) · [35 份输入清单](01_project/model_inputs/research_inputs.json) |
+| 3 | 如何获取同一构型的质量、质心、惯量、坐标系与单位约定 | [质量与惯量速查单](01_project/model_inputs/MASS_INERTIA_DATASHEET_CN.md) · [参数总表 CSV](01_project/model_inputs/spacecraft_dynamics_summary.csv) · [内置参数](01_project/model_inputs/parameters/README.md) · [模型输入说明](01_project/model_inputs/README.md) · [35 份输入清单](01_project/model_inputs/research_inputs.json) |
 | 4 | 如何分析自由漂浮基座反作用、双臂协同运动与接触阶段 | [自由漂浮动力学方法](01_project/methods/README.md) |
 
 ### 3.2 动力学、控制、文献与工具
@@ -127,7 +144,9 @@ python -B .\restore_native.py --output B2_S29R --extract
 仓库核心校验与运动学分析程序仅依赖 **Python 3.10+ 标准库**；下载 [`s29-r-dynamics-r1`](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-dynamics-r1) 解压为 `S29/00_CURRENT` 后，可直接运行全部复现命令：
 
 ```bash
-# 1. 无需外部数据：运行四元数自测、自由漂浮基准自测与 11 项单元测试
+# 1. 无需外部下载：校验内置 21 刚体惯量参数、计算全姿态整星惯量表并运行 14 项单元测试
+python -B 70_tools/mass_inertia_calculator.py --self-test
+python -B 70_tools/mass_inertia_calculator.py --pose ALL --format markdown
 python -B 10_research/validation/check_reference.py --self-test
 python -B 70_tools/free_floating_demo.py --self-test
 python -B -m unittest discover -s 70_tools/tests -v
