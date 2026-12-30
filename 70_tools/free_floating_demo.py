@@ -1,16 +1,22 @@
-"""Minimal S29-R free-floating dual-arm coupling and attitude-PD benchmark.
+"""Minimal S29-R unactuated free-floating vs. RW attitude-controlled benchmark.
 
-Compares two rigid-body, contact-free cases on the frozen S29-R MuJoCo model
+Compares two rigid-body, contact-free modes on the frozen S29-R MuJoCo model
 (`01_model/B2_S29.xml` or `B2_S29_BASIC.xml`) while both 6-DOF arms track an
 initial segment of `01_model/TRAJ_CYCLE1.csv`:
-  1. `free_floating`: zero external base torque (pure inertial reaction).
-  2. `rw_pd_controlled`: triaxial attitude PD stabilization clamped to the
-     RW400 torque envelope (40 mN*m per axis).
+  1. `free_floating`: unactuated free-floating mode (zero external/wheel base
+     torque; total system angular momentum conserved).
+  2. `rw_pd_controlled`: reaction-wheel attitude-controlled, translation-free
+     mode using an ideal triaxial PD proxy clamped to the 4x AAC Hyperion
+     RW400-50 (3 orthogonal + 1 skewed) pseudo-inverse guaranteed envelope
+     (9.24 mN*m torque / 57.7 mN*m*s momentum; single-wheel datasheet rating:
+     +/-8 mN*m conservative torque, +/-50 mN*m*s at 5000 rpm; array optimal
+     along body axes: 12.62 mN*m / 78.9 mN*m*s).
 
 Use `--self-test` for a zero-dependency unit check without MuJoCo or external
 model files. Full runs require `mujoco` and the S29-R `01_model/` package.
-This minimal rigid benchmark does not include workpiece contact or flexible
-appendage modes.
+This simplified single-rate benchmark does not model individual wheel rotor
+spin dynamics, low-rate (1-10 Hz) ADCS discretization, workpiece contact, or
+flexible solar-array modes.
 """
 from __future__ import annotations
 
@@ -79,8 +85,9 @@ def _load_trajectory(csv_path: Path, max_time_s: float):
 
 
 def run_benchmark(root: Path, model_kind: str, duration_s: float,
-                  kp_att: float, kd_att: float, rw_tau_max_nm: float) -> dict:
-    """Run paired free-floating vs. reaction-wheel PD benchmark in MuJoCo."""
+                  kp_att: float, kd_att: float, rw_tau_max_nm: float,
+                  rw_h_max_nms: float = 0.0577) -> dict:
+    """Run paired unactuated free-floating vs. RW attitude-controlled benchmark."""
     import numpy as np
     import mujoco
 
@@ -142,6 +149,7 @@ def run_benchmark(root: Path, model_kind: str, duration_s: float,
         peak_trans_mm = 0.0
         peak_rw_tau_mnm = 0.0
         peak_rw_h_mnms = 0.0
+        rw_saturated = False
         max_arm_track_deg = 0.0
 
         for k in range(steps):
@@ -157,6 +165,17 @@ def run_benchmark(root: Path, model_kind: str, duration_s: float,
             if mode == "rw_pd_controlled":
                 err = np.asarray(quat_error_vec(q_base, q_zero), dtype=float)
                 tau_base_body = np.clip(-kp_att * err - kd_att * omega_body, -rw_tau_max_nm, rw_tau_max_nm)
+                # Enforce triaxial angular momentum saturation envelope
+                for ax in range(3):
+                    dh = -tau_base_body[ax] * dt
+                    if abs(h_wheel[ax] + dh) > rw_h_max_nms:
+                        rw_saturated = True
+                        if dh > 0.0:
+                            allowed = max(0.0, rw_h_max_nms - h_wheel[ax])
+                            tau_base_body[ax] = -allowed / dt
+                        elif dh < 0.0:
+                            allowed = max(0.0, rw_h_max_nms + h_wheel[ax])
+                            tau_base_body[ax] = allowed / dt
                 # Convert body-frame control torque to world frame for xfrc_applied
                 R_world_body = data.xmat[base_body_id].reshape(3, 3)
                 data.xfrc_applied[base_body_id, 3:6] = R_world_body @ tau_base_body
@@ -190,6 +209,7 @@ def run_benchmark(root: Path, model_kind: str, duration_s: float,
             "max_arm_tracking_error_deg": round(max_arm_track_deg, 4),
             "peak_rw_axis_torque_mNm": round(peak_rw_tau_mnm, 4),
             "peak_rw_axis_momentum_mNms": round(peak_rw_h_mnms, 4),
+            "rw_momentum_saturated": rw_saturated,
             "final_system_angmom_mNms": round(h_sys_final_mnms, 6),
         }
 
@@ -199,7 +219,13 @@ def run_benchmark(root: Path, model_kind: str, duration_s: float,
         "mass_kg": round(float(np.sum(model.body_mass)), 6),
         "duration_s": duration_s,
         "timestep_s": dt,
-        "scope_note": "Rigid-body contact-free benchmark for base-manipulator inertial coupling.",
+        "rw_array_model": "4x AAC Hyperion RW400-50 (3 orthogonal + 1 skewed)",
+        "rw_axis_torque_cap_mNm": round(rw_tau_max_nm * 1e3, 4),
+        "rw_axis_momentum_cap_mNms": round(rw_h_max_nms * 1e3, 4),
+        "scope_note": (
+            "Single-rate rigid-body contact-free proxy; excludes individual wheel "
+            "rotor spin dynamics, 1-10 Hz ADCS delay, contact, and flexible modes."
+        ),
         "cases": results,
     }
 
@@ -212,7 +238,18 @@ def main() -> None:
     parser.add_argument("--duration", type=float, default=15.0, help="Simulation duration in seconds")
     parser.add_argument("--kp-att", type=float, default=12.0, help="Attitude PD proportional gain (N*m/rad)")
     parser.add_argument("--kd-att", type=float, default=8.0, help="Attitude PD derivative gain (N*m*s/rad)")
-    parser.add_argument("--rw-max-mnm", type=float, default=40.0, help="Per-axis RW torque clamp (mN*m)")
+    parser.add_argument(
+        "--rw-max-mnm",
+        type=float,
+        default=9.24,
+        help="Per-axis RW torque clamp in mN*m (default: 9.24, 4x RW400-50 pseudo-inverse guarantee)",
+    )
+    parser.add_argument(
+        "--rw-h-max-mnms",
+        type=float,
+        default=57.7,
+        help="Per-axis RW angular momentum cap in mN*m*s (default: 57.7, 4x RW400-50 pseudo-inverse guarantee)",
+    )
     args = parser.parse_args()
 
     if args.self_test:
@@ -227,6 +264,7 @@ def main() -> None:
         args.kp_att,
         args.kd_att,
         args.rw_max_mnm * 1e-3,
+        args.rw_h_max_mnms * 1e-3,
     )
     print(json.dumps(report, indent=2))
 
