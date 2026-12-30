@@ -53,7 +53,7 @@
 | **`BASIC`**（基础对照） | **整星 · 停放上锁态 `PARK_O01`** | **`59.502783`** | `[323.254, 206.328, 218.919]` | **`12.784742`** | **`4.823521`** | **`15.579807`** | `[-0.010315, -0.801065, -0.014135]` | `[4.8235, 12.5715, 15.7931]` |
 | **`BASIC`**（基础对照） | **整星 · 作业起始态 `SVC00`** | **`59.502783`** | `[331.972, 209.455, 219.533]` | **`11.008702`** | **`5.261106`** | **`14.273192`** | `[-0.012576, -0.749260, -0.041259]` | `[5.2609, 10.8450, 14.4371]` |
 
-> 注：所有惯量分量均绕对应对象的总质心并在机体系 `CUBE_WORLD` 下表达，采用标准刚体动力学张量定义 $\mathbf{H}_{\mathrm{CoM}} = \mathbf{I}_{\mathrm{CoM}}\boldsymbol{\omega}$（非对角元 $I_{xy} = -\int xy\,\mathrm{d}m$ 已含负号）；因展开太阳翼沿 `±Y` 延伸，故 $I_{xx}, I_{zz} \gg I_{yy}$。任意 12 自由度关节角下的实时整星惯量可直接由 `python -B 70_tools/mass_inertia_calculator.py` 计算。
+> 注：所有惯量分量均绕对应对象的总质心并在机体系 `CUBE_WORLD` 下表达，采用标准刚体动力学张量定义 $\mathbf{H}_{\mathrm{CoM}} = \mathbf{I}_{\mathrm{CoM}}\boldsymbol{\omega}$ （非对角元 $I_{xy} = -\int xy\,\mathrm{d}m$ 已含负号）；因展开太阳翼沿 `±Y` 延伸，故 $I_{xx}, I_{zz} \gg I_{yy}$ 。任意 12 自由度关节角下的实时整星惯量可直接由 `python -B 70_tools/mass_inertia_calculator.py` 计算。
 
 <p align="center">
   <img src="docs/figures/s29r_dual_arm_pose.png" alt="S29-R Dual-Arm Pose Visualization from 70_tools/render_pose.py" width="84%">

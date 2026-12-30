@@ -9,9 +9,9 @@
 | 确认拿到的文件属于本版 | [交付校验](verification/README.md) | 先查压缩包，再查模型输入和回放 |
 | 设计论文中的对照实验 | [研究方法](../10_research/README.md) | 固定比较量及其单位，逐项改变控制条件 |
 
-**本机使用**　在本目录打开 `local_guide.md`。查零件时直接打开 `solidworks/parts.html`。这两个本机入口连接原始交付文件。
+**本机使用**：在本目录打开 `local_guide.md`。查零件时直接打开 `solidworks/parts.html`。这两个本机入口连接原始交付文件。
 
-**资料获取**　[原生装配发布页](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-native-r1)提供整星和交接两套 SolidWorks 原生装配。五个 STEP 交换包、动力学网格和完整时程另行保存。原生件用于核对装配关系，复算仍需同版动力学数据。
+**资料获取**：[原生装配发布页](https://github.com/vehiclewaxberry/dual-arm-servicing-spacecraft/releases/tag/s29-r-native-r1)提供整星和交接两套 SolidWorks 原生装配。五个 STEP 交换包、动力学网格和完整时程另行保存。原生件用于核对装配关系，复算仍需同版动力学数据。
 
 两轮名义任务通过 14 项主判据。受力轨迹上仍有局部销槽交体，新轨迹整星分站检查未判定，到位后延时断电要求未满足。引用时应限定到相应数字工况。制造公差、地面试验和飞行条件需分别验证。
 

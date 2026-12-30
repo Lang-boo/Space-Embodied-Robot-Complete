@@ -14,7 +14,7 @@
 
 ### 1.1 整星与分系统质量构成（21 刚体 = 星体平台 1 体 + 左臂 10 体 + 右臂 10 体）
 
-`S29-R` 提供两套配对质量口径：**`PREDICTED`（含设计增长裕度的名义任务基线，推荐默认采用）**与 **`BASIC`（不含增长裕度的基础设计质量，用于质量敏感性与鲁棒控制对照）**。
+`S29-R` 提供两套配对质量口径：**`PREDICTED`（含设计增长裕度的名义任务基线，推荐默认采用）** 与 **`BASIC`（不含增长裕度的基础设计质量，用于质量敏感性与鲁棒控制对照）**。
 
 | 分系统组成 | 刚体数 | 名义口径 `PREDICTED` (kg) | 名义占比 | 基础口径 `BASIC` (kg) | 基础占比 | 包含范围说明 |
 |---|---:|---:|---:|---:|---:|---|
@@ -62,7 +62,7 @@
 
 ### 2.1 机体坐标系 `CUBE_WORLD` / `CUBE_R2`
 
-- **原点与主舱包络**：400 mm 立方主舱体占据机体系 $X \in [0, 0.40]\,\mathrm{m}$、$Y \in [0, 0.40]\,\mathrm{m}$、$Z \in [0, 0.40]\,\mathrm{m}$，因此星体平台质心位于 `[0.2065, 0.2078, 0.1994] m` 附近（接近主舱几何中心 `[0.20, 0.20, 0.20] m`）。
+- **原点与主舱包络**：400 mm 立方主舱体占据机体系 $X \in [0, 0.40]\,\mathrm{m}$ 与 $Y \in [0, 0.40]\,\mathrm{m}$ 及 $Z \in [0, 0.40]\,\mathrm{m}$ 空间，因此星体平台质心位于 `[0.2065, 0.2078, 0.1994] m` 附近（接近主舱几何中心 `[0.20, 0.20, 0.20] m`）。
 - **坐标轴指向**：
   - `+X` 轴：由主舱指向前部双臂作业甲板与工件存放座方向（双臂伸出后整星总质心向 `+X` 移至 `0.322–0.349 m`）；
   - `Y` 轴：左右横向轴，**`Y = 0.200 m` 为整星双臂对称中面**（`Arm A` 位于 `-Y` 侧 `Y = -0.114584 m`，`Arm B` 位于 `+Y` 侧 `Y = +0.514584 m`；两侧展开太阳翼沿 `±Y` 延伸）；
@@ -71,7 +71,7 @@
 
 ### 2.2 惯量矩阵符号定义（接入 MATLAB / Simulink / 自编动力学程序前必读）
 
-本仓库所有文件（`*_props.json`、`REFERENCE_29.json`、`.urdf`、`.xml` 与本速查表）统一采用**标准刚体动力学张量矩阵形式**，即角动量直接由矩阵左乘角速度给出 $\mathbf{H}_{\mathrm{CoM}} = \mathbf{I}_{\mathrm{CoM}}\boldsymbol{\omega}$：
+本仓库所有文件（`*_props.json`、`REFERENCE_29.json`、`.urdf`、`.xml` 与本速查表）统一采用**标准刚体动力学张量矩阵形式**，即角动量直接由矩阵左乘角速度给出 $\mathbf{H}_{\mathrm{CoM}} = \mathbf{I}_{\mathrm{CoM}}\boldsymbol{\omega}$ ，其矩阵与积分定义为：
 
 $$
 \mathbf{I}_{\mathrm{CoM}} =
@@ -88,20 +88,20 @@ I_{zz} &= \int (x^2 + y^2)\,\mathrm{d}m, & I_{yz} &= -\int yz\,\mathrm{d}m.
 \end{aligned}
 $$
 
-> **符号防错提醒**：本表中的非对角元 `Ixy, Ixz, Iyz` **已经包含负号**（例如 `PREDICTED` 停放态 `Ixz = -0.927520 kg·m²`，对应正积分 $+\int xz\,\mathrm{d}m = +0.927520\,\mathrm{kg\cdot m^2}$）。直接将 `3×3` 矩阵 `I_com_kgm2` 代入欧拉动力学方程 $\mathbf{I}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega}\times(\mathbf{I}\boldsymbol{\omega}) = \boldsymbol{\tau}$ 即可；若所用教材或仿真模块定义正惯性积 $J_{xy} = +\int xy\,\mathrm{d}m$ 并在矩阵非对角位置显式写为 $-J_{xy}$，则需对本表 `Ixy, Ixz, Iyz` 取相反数，切勿重复加负号。
+> **符号防错提醒**：本表中的非对角元 `Ixy, Ixz, Iyz` **已经包含负号**（例如 `PREDICTED` 停放态 `Ixz = -0.927520 kg·m²`，对应正积分 $+\int xz\,\mathrm{d}m = +0.927520\,\mathrm{kg\cdot m^2}$ ）。直接将 `3×3` 矩阵 `I_com_kgm2` 代入欧拉动力学方程 $\mathbf{I}\dot{\boldsymbol{\omega}} + \boldsymbol{\omega}\times(\mathbf{I}\boldsymbol{\omega}) = \boldsymbol{\tau}$ 即可；若所用教材或仿真模块定义正惯性积 $J_{xy} = +\int xy\,\mathrm{d}m$ 并在矩阵非对角位置显式写为 $-J_{xy}$ ，则需对本表 `Ixy, Ixz, Iyz` 取相反数，切勿重复加负号。
 
 ### 2.3 多刚体合成与平行轴移轴公式
 
-记第 $i$ 个刚体（$i = 1, \dots, 21$）在机体坐标系 `CUBE_WORLD` 下的连杆姿态旋转矩阵为 $\mathbf{R}_i$、连杆原点位置为 $\mathbf{p}_i$，其局部质心与局部质心惯量分别为 $\mathbf{c}_i$ 和 $\mathbf{I}_{\mathrm{local},i}$，则机体系下各体质心 $\mathbf{r}_i = \mathbf{p}_i + \mathbf{R}_i\mathbf{c}_i$，系统总质量 $M = \sum_i m_i$，总质心 $\mathbf{r}_{\mathrm{CoM}} = \frac{1}{M}\sum_i m_i\mathbf{r}_i$，绕系统总质心的合成惯量张量为：
+记第 $i$ 个刚体（其中 $i = 1, \dots, 21$ ）在机体坐标系 `CUBE_WORLD` 下的连杆姿态旋转矩阵为 $\mathbf{R}_i$ 且连杆原点位置为 $\mathbf{p}_i$ ，其局部质心与局部质心惯量分别为 $\mathbf{c}_i$ 和 $\mathbf{I}_{\mathrm{local},i}$ ，则机体系下各体质心为 $\mathbf{r}_i = \mathbf{p}_i + \mathbf{R}_i\mathbf{c}_i$ ，系统总质量为 $M = \sum_i m_i$ ，总质心为 $\mathbf{r}_{\mathrm{CoM}} = \frac{1}{M}\sum_i m_i\mathbf{r}_i$ ，绕系统总质心的合成惯量张量为：
 
 $$
-\mathbf{I}_{\mathrm{CoM}} = \sum_{i=1}^{21} \left[ \mathbf{R}_i \mathbf{I}_{\mathrm{local},i} \mathbf{R}_i^\mathsf{T} + m_i \left( \lVert\boldsymbol{\delta}_i\rVert^2 \mathbf{E}_3 - \boldsymbol{\delta}_i \boldsymbol{\delta}_i^\mathsf{T} \right) \right], \qquad \boldsymbol{\delta}_i = \mathbf{r}_i - \mathbf{r}_{\mathrm{CoM}}.
+\mathbf{I}_{\mathrm{CoM}} = \sum_{i=1}^{21} \left[ \mathbf{R}_i \mathbf{I}_{\mathrm{local},i} \mathbf{R}_i^\top + m_i \left( \lVert\boldsymbol{\delta}_i\rVert^2 \mathbf{E}_3 - \boldsymbol{\delta}_i \boldsymbol{\delta}_i^\top \right) \right], \qquad \boldsymbol{\delta}_i = \mathbf{r}_i - \mathbf{r}_{\mathrm{CoM}}.
 $$
 
-若动力学方程选择绕机体坐标系几何原点 $O_C = (0,0,0)^\mathsf{T}$ 建立，只需再做一次平行轴移轴：
+若动力学方程选择绕机体坐标系几何原点 $O_C = (0,0,0)^\top$ 建立，只需再做一次平行轴移轴：
 
 $$
-\mathbf{I}_{O_C} = \mathbf{I}_{\mathrm{CoM}} + M \left( \lVert\mathbf{r}_{\mathrm{CoM}}\rVert^2 \mathbf{E}_3 - \mathbf{r}_{\mathrm{CoM}}\mathbf{r}_{\mathrm{CoM}}^\mathsf{T} \right).
+\mathbf{I}_{O_C} = \mathbf{I}_{\mathrm{CoM}} + M \left( \lVert\mathbf{r}_{\mathrm{CoM}}\rVert^2 \mathbf{E}_3 - \mathbf{r}_{\mathrm{CoM}}\mathbf{r}_{\mathrm{CoM}}^\top \right).
 $$
 
 ---
